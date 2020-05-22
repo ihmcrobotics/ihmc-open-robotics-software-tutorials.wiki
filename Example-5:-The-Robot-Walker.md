@@ -17,9 +17,6 @@ This walking controller is obviously far from being natural looking, dynamic, or
 
 Thanks for reading through this tutorial and exploring some of our work. The IHMC is always working on innovative projects in the robotics field, and if you enjoyed exploring this set of controllers, dig through our archive of open source software available here on github. 
 
-In addition to providing these control frameworks, the IHMC Whole-Body Controller Core also comes with a set of feedback controllers that are available independently from the active control mode. PID controllers allow for controlling the robot joints directly using `JointspaceFeedbackController`, or control the robot end-effector in taskspace using `OrientationFeedbackController`/`PointFeedbackController`/`SpatialFeedbackController`. It also allows for controlling the robot's center of mass using `CenterOfMassFeedBackController`. In the simulation we are about to observe, the robot is controlled by using a `JointspaceFeedbackCommand` which triggers a set of `JointspaceFeedbackController`s.
-
-
-If you are interested in using the IHMC Whole Body Controller Core we recommend looking at the [What's Next?](https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/What's-Next%3F-Making-a-Project-from-Scratch-and-Depending-on-IHMC-Software) wiki page.
+If you are interested in using the IHMC Whole Body Controller Core we recommend looking at [Your Turn! Make a Project From Scratch using IHMC Open Source Software](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Your-Turn!-Make-a-Project-From-Scratch-using-IHMC-Open-Source-Software).
 
 The IHMC Robotics Team
