@@ -18,7 +18,7 @@ Once the import completes, you should see a Robot Arm Two project in the package
 
 Now would be a good time to examine the code to fully understand how the the overall project is working.
 
-Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS simulation. If you press the Simulate button, ![SimulateButton](https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/images/SCS-SimulateButton.png) you should more or less see the same view as in the previous simulation:
+Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS simulation. If you press the Simulate button, you should more or less see the same view as in the previous simulation:
 
 ![7DoFArmOne](https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/images/SCS-7DoFArmTwo.gif)
 
