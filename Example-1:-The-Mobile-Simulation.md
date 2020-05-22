@@ -14,14 +14,14 @@ Now we are ready to simulate the mobile. Open the file `MobileSimulation.java`:
 
 In the newly opened Java editor, right click anywhere on the code then in the context menu select "Run As" > "Java Application":
 
-![RunAsSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-RunAs1.png)
+![Screenshot from 2020-05-22 15-23-08](https://user-images.githubusercontent.com/44913703/82707115-0d68ca00-9c41-11ea-854f-8a7bd2873fad.png)
 
 Soon enough, SCS should appear:
 
-![MobileSimulationSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/SCS-MobileSimulation1.png)
+![Screenshot from 2020-05-22 15-20-52](https://user-images.githubusercontent.com/44913703/82707178-25d8e480-9c41-11ea-8f71-275cc34f5ec4.png)
 
 Click on the Simulate button to see the mobile animate:  
-![SimulateButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/images/SCS-SimulateButton.png)
+![SCS-SimulateButton](https://user-images.githubusercontent.com/44913703/82707202-34bf9700-9c41-11ea-8192-5027004454ea.png)
 
 When the simulation is done (the simulation time is set to `30s`), you can scrub through the simulation frames by left-clicking into a graph (e.g. the `t` time graph) holding down the mouse button and dragging left or right.
 
