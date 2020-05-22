@@ -117,7 +117,7 @@ This specification is necessary for smooth progression through this tutorial. Op
 ![SetGradleVersionSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-SetGradleVersion.png)
 
 ## Import the mobile simulation project
-Now it's time to go back to the Java perspective. In the top right corner click on the button: ![JavaPerspectiveButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-JavaPerspectiveButton.png).
+Now it's time to go back to the Java perspective. In the top right corner of the screen click on the button: ![JavaPerspectiveButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-JavaPerspectiveButton.png).
 
 Start by importing the first simulation so we can get to know the Simulation Construction Set (SCS), our interactive GUI.
 Go to: File > Import...
