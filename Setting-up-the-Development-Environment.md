@@ -5,13 +5,13 @@ This setup was tested with
 
 Note: There are some additional instructions and shortcuts for Ubuntu users on this page that are unnecessary for Windows users.
 
-## Install Java
+## Step 1 Option 1: Install Java
 If Java is already installed on your machine, ensure that it is at least Java 8. If you need to install Java, download it here: [Java 8 Download](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). (**Ubuntu users** please check the Ubuntu specific instructions for a package source alternative)
 
 ### Ubuntu 16.04/18.04
 
-#### OpenJDK
-You may decide to **skip everything else in the "Install Java" section** and install OpenJDK.
+#### Step 1 Option 2: OpenJDK
+You may decide to **skip everything in the "Install Java" section** and install OpenJDK.
 For 16.04, simply run the following in a terminal:
 
 ```sh
@@ -26,7 +26,7 @@ sudo apt-get install openjdk-11-jdk openjfx
 
 This will install OpenJDK and JavaFX on your system which will be fine for running everything in this tutorial. This option will require you to trust some additional certificates during the installation of Eclipse later.
 
-#### Oracle JDK
+####Step 1 Option 3: Oracle JDK
 
 If you would rather install the Oracle JDK from the website above do not execute the `apt-get` shortcut-command and follow these steps:
 
@@ -76,7 +76,7 @@ Depending on the version of Java installed, you might need to force a specific v
     apt purge libopenjfx*
     ```
 
-## Install Eclipse
+## Step 2: Install Eclipse
 Everything in this project will require Eclipse, a free IDE that supports GUI integration.
 Download Eclipse here: [Eclipse Download](https://eclipse.org/downloads/). When the eclipse installer window pops up, make sure to pick "Eclipse IDE for Java Developers".
 
@@ -92,28 +92,28 @@ cd eclipse-installer
 ./eclipse-inst
 ```
 
-After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the launcher and select `Lock to Launcher` to be able to easily start Eclipse again. If you skip this step you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
+After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select `Lock to Launcher` to be able to easily start Eclipse again. If you skip this step you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
 
 ## Setting up Git
 In the top right corner, click on the "Open Perspective" button:
 
-![OpenPerspectiveSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-OpenPerspective.png)
+[OpenPerspectiveSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-OpenPerspective.png)
 
-Select Git. The layout will change to include several new views, one of which is "Git Repositories". We need to clone this repository to access our tutorial materials; get the clone link and copy it: https://github.com/ihmcrobotics/dynamic-walking-2018.git
+Select Git. The layout will change to include several new views, one of which is "Git Repositories". We need to clone this repository to access our tutorial materials; get the clone link and copy it: https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials
 In Eclipse, select "Clone a Git repository", a pop-up window should show up with the address to the repo already populated. Note, that you can leave the `Authentication` block blank since the repository is public.
 
-![ClonePopupSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-ClonePopup1.png)
+[ClonePopupSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-ClonePopup1.png)
 
 In the third step of this process, make sure the repo is cloned at the desired location. The repo can be cloned inside the eclipse workspace directory. This is the directory you selected when starting up eclipse (e.g. `/home/georg/eclipse-workspace` on Ubuntu or `C:\Users\georg\eclipse-workspace` on Windows).
 
-![ClonePopupSnapshot2](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-ClonePopup2.png)
+[ClonePopupSnapshot2](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-ClonePopup2.png)
 
 Your Git Repositories view should look like this:
 
 ![GitRepositoriesViewSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-GitRepositoriesView1.png)
 
 ## Specify Gradle version
-This specification is neccessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 4.10.3 as shown below:
+This specification is necessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 5.6.4 as shown below:
 ![SetGradleVersionSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-SetGradleVersion.png)
 
 ## Import the mobile simulation project
