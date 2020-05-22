@@ -34,4 +34,4 @@ Resources concerning control theory concepts relevant to this tutorial are liste
 [Task Space Control, Inverse Kinematics, and Whole Body Control](https://www.ncbi.nlm.nih.gov/books/NBK299036/
 )  
 
-Let's get started with the [Setting Up The Development Environment](https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/Step-1-Setting-up-the-development-environment) wiki page!
+Let's get started with the [Setting Up The Development Environment](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-up-the-Development-Environment) wiki page!
