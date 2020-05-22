@@ -21,7 +21,7 @@ Soon enough, SCS should appear:
 ![MobileSimulationSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/SCS-MobileSimulation1.png)
 
 Click on the Simulate button to see the mobile animate:  
-![SimulateButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/SCS-SimulateButton.png)
+![SimulateButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/images/SCS-SimulateButton.png)
 
 When the simulation is done (the simulation time is set to `30s`), you can scrub through the simulation frames by left-clicking into a graph (e.g. the `t` time graph) holding down the mouse button and dragging left or right.
 
