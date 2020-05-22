@@ -2,11 +2,12 @@ Now that we are familiar with the SCS, we can introduce the IHMC whole-body Cont
 
 First, follow the same project import steps from before to import the `robot-arm-two` project into our workspace (File > Import; Existing Gradle Project):
 
-![ImportPopup4](images/Eclipse-ImportPopup4.png)
+![ImportPopup4](https://user-images.githubusercontent.com/44913703/82695422-ac35fc00-9c2a-11ea-9d19-4e8f786b4e83.png)
 
-Once the import completes, you should see a Robot Arm Two project in the package explorer. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS simulation. If you press the Simulate button, ![SimulateButton](images/SCS-SimulateButton.png) you should more or less see the same view as in the previous simulation:
+Once the import completes, you should see a Robot Arm Two project in the package explorer. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS simulation. If you press the Simulate button, ![SimulateButton](
+https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/images/SCS-SimulateButton.png) you should more or less see the same view as in the previous simulation:
 
-![7DoFArmOne](images/SCS-7DoFArmTwo.gif)
+![7DoFArmOne](https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/images/SCS-7DoFArmTwo.gif)
 
 Note that in this example we reuse the `RobotArmOne`. Here is the new set of classes you should see in this project:
 
@@ -26,6 +27,6 @@ In the simulation we just observed, the robot is controlled by using a `Jointspa
 
 As part of a user-friendly feedback process, the WBCC creates tons of `YoVariable`s that are available via the Simulation Construction Set GUI. This allows to do things like monitor the tracking of individual objectives and ensure that every stage inside the controller core is behaving as expected. As an example, let's observe the tracking of the elbow pitch joint. For this, add a new graph. Search for the elbow pitch desired position variable: `desiredPositionElbowPitch` and drag it to the new graph, then do the same with the variable `q_elbowPitch` which represents the current joint position. The same variables are available for monitoring the joint velocity tracking: `desiredVelocityElbowPitch` and `qd_elbowPitch`.
 
-Feel free to study the code and play with the Simulation Construction Set GUI. When you are ready, let's go on with the next step that introduces how to achieve an objective in taskspace [Step 5](https://github.com/ihmcrobotics/dynamic-walking-tutorial-2018/wiki/Step-5-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Task-Space).
+Feel free to study the code and play with the Simulation Construction Set GUI. When you are ready, let's go on with the next example that introduces how to achieve an objective in taskspace [Example 4: Using the IHMC Whole Body Controller Core to Control the Robot Arm in Task Space](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-4:-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Task-Space).
 
 
