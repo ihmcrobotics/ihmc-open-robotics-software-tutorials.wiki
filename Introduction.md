@@ -1,6 +1,6 @@
-Welcome to the "IHMC Robotics: Dynamic Walking Tutorial 2018" on the IHMC Whole-body Controller Core (WBCC)!
+Welcome to the IHMC Open Robotics Software Tutorials!
 
-This tutorial is a basic overview of the IHMC software developed in the pursuit of modeling efficient and dynamic walking movement. Our hope is that an understanding of the whole-body controller core’s structure, as provided by this tutorial, will allow others to use and adapt this software to their own projects.
+These tutorials will give a basic overview of the IHMC software developed in pursuit of modeling efficient and dynamic walking movement. Our hope is that this tutorial set will provide an understanding of the whole-body controller core’s structure that we use here at IHMC, and will allow others to use and adapt this software to their own projects.
 
 Once introduced to the Simulation Construction Set, a user interface that provides real time 3D observation, we will analyze the components and format of a standard PID controller. This is the industry’s most commonly used control system but, as with any stand-alone system, it has its shortcomings. So in the second half of the tutorial, we transition to the whole-body controller core.
 
