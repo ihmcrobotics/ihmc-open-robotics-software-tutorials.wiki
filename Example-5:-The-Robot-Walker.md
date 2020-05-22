@@ -2,7 +2,7 @@ In this final example we will be looking at a bipedal robot simulation as it mov
 
 Once the project is imported, run the `RobotWalkerFourSimulation` class to obtain the following simulation:
 
-![RobotWalkerGif](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/SCS-RobotWalkerFour.gif)
+![SCS-RobotWalkerFour](https://user-images.githubusercontent.com/44913703/82708108-1bb7e580-9c43-11ea-97d5-963cbde6b5dc.gif)
 
 To make the robot to start walking, search for the variable `walk` in the Simulation Construction Set GUI and set it to 1.
 
