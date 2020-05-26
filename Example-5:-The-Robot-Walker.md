@@ -25,7 +25,7 @@ Now let's run the `RobotWalkerFourSimulation` class to obtain the following simu
 
 ![SCS-RobotWalkerFour](https://user-images.githubusercontent.com/44913703/82708108-1bb7e580-9c43-11ea-97d5-963cbde6b5dc.gif)
 
-To make the robot to start walking, search for the variable `walk` in the Simulation Construction Set GUI and set it to 1. To see the state transitions, look up `stateMachineCurrentState` and click on the variable. In the very bottom left of the SCS GUI, you should see the state name, and by monitoring the current state, you can see the transitions between states. 
+To make the robot to start walking, search for the variable `walk` in the Simulation Construction Set GUI and set it to 1. To follow the robot as it moves out of frame, use the "A", "D", "W", and "S" keys to move the frame left, move the frame right, zoom in to the frame, and zoom out of the frame respectively. To see the state transitions, look up `stateMachineCurrentState` and click on the variable. In the very bottom left of the SCS GUI, you should see the state name, and by monitoring the current state, you can see the transitions between states. 
 
 ![currentState](https://user-images.githubusercontent.com/44913703/82926768-48bb0f80-9f45-11ea-9f21-063b69ec2763.png)
 
