@@ -4,22 +4,28 @@ Once the import completes, you should have a Robot Arm Four project in the packa
 
 1. `M2Robot.java` creates the physical model of the simulated robot.
 2. `RobotWalkerFour.java` converts the simulated robot from `M2Robot` into an "inverse dynamics robot". As you may recall from our Example 2 description, an inverse dynamics robot represents the same robot as the simulated robot but offers a different set of features.
-3. `RobotWalkerFourController.java` 
-4. `RobotWlakerFourOptimizationSettings.java` contains all of the relevant parameters for configuring the optimization solver.
-5. `RobotWalkerFourSimulation.java` uses the IHMC WBCC to implement a controller for achieving quasi-static walking using the `M2Robot` model. As always, this file sets up and starts the simulation environment.
+3. `RobotWalkerFourOptimizationSettings.java` contains all of the relevant parameters for configuring the optimization solver.
+4. `RobotWalkerFourSimulation.java` as always, sets up and starts the simulation environment.
+5. `RobotWalkerFourController.java` implements a small controller that uses the IHMC WBCC to make the `M2Robot` achieve quasi-static walking. In this controller, we use an additional set of features with respect to the previous examples: `PlaneContactStateCommand` requests the controller core to use a rigid-body for supporting the body weight (controls which foot is going to support the robot weight at a given time), `CenterOfMassFeedbackControlCommand` controls the robot's center of mass position, `SpatialAccelerationCommand` directly controls the rigid-body acceleration, and `StateMachine` creates a state machine framework that manages the different possible states of the robot and sets transitions to go from one controller to another. In this example, there are 5 states different states the robot could be in:
+- `STANDING`: double support phase (both legs are supporting the robot) that maintains the robot's standing position.
+- `TRANSFER_TO_LEFT`: double support phase that moves the center of mass from the right foot to the left foot.
+- `TRANSFER_TO_RIGHT`: double support phase that moves the center of mass from the left foot to the right foot.
+- `LEFT_SUPPORT`: single support phase (only the left leg is supporting the robot) where the center of mass stays still while the right leg is swung to the desired footstep location.
+- `RIGHT_SUPPORT`: single support phase (only the right leg is supporting the robot) where the center of mass stays still while the left leg is swung to the desired footstep location.
 
-Now, run the `RobotWalkerFourSimulation` class to obtain the following simulation:
+The transitions between states are displayed through the following diagram:
+
+![newStateMachine](https://user-images.githubusercontent.com/44913703/82925090-e103c500-9f42-11ea-8dbb-3af387268769.png)
+
+Notice how the simulation starts in the `STANDING` state. As soon as the variable `walk` is set to true in the simulation GUI, the state machine will leave the `STANDING` state and transition into the `TRANSFER_TO_LEFT` state, causing the robot to start walking. The transitions from that point forward all happen "automatically" in the code once the needed changes in the state are completed. When the current state becomes `RIGHT_SUPPORT`, the machine transitions back to the `TRANSFER_TO_LEFT` state in order to create the continuous walking motion.
+
+Now would be a good time to examine the code to fully understand how the the overall project is working.
+
+Now let's run the `RobotWalkerFourSimulation` class to obtain the following simulation:
 
 ![SCS-RobotWalkerFour](https://user-images.githubusercontent.com/44913703/82708108-1bb7e580-9c43-11ea-97d5-963cbde6b5dc.gif)
 
 To make the robot to start walking, search for the variable `walk` in the Simulation Construction Set GUI and set it to 1.
-
-Below is a basic list of how our whole body controller has been changed to support the walking algorithm simulation model. 
-
-1. The state machine framework using `StateMachine`. This framework allows for the management of multiple sub-controllers.  In this example, these controllers may include: one for standing, one for transferring the robot weight from one leg to the other, and one for swinging the leg. Using transition conditions, the state machine switches automatically from one controller to the next as necessary.   
-2. The geometry framework based on `ReferenceFrame`. This is a simple but powerful geometric tool, as it allows us to clearly define reference frames. As we saw before, one has its origin anchored to the center of mass of the robot, which simplifies things like defining a 3D point's coordinates in a given reference frame using `FramePoint3D`. The coordinates of this point can then be easily transformed such that the same point is expressed in a different frame, converted using `FramePoint3D.changeFrame(ReferenceFrame)`.
-3. We use the command `PlaneContactStateCommand` to control which foot is going to supporting the robot weight at a given time.
-4. And as indicated by the name, `CenterOfMassFeedbackControlCommand` controls the robot's center of mass position.
 
 This walking controller is obviously far from being natural looking, dynamic, or robust, but its implementation is very simple and a great starting point for those interested in creating more complex controllers! 
 
