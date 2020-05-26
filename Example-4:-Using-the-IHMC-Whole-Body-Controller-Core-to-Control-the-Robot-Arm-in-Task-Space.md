@@ -10,6 +10,8 @@ Once the import completes, you should have a Robot Arm Three project in the pack
 
 We are reusing the model and optimization parameters from the previous exercise (the build files establish a link between the previous project and the current one). 
 
+Now would be a good time to examine the code to fully understand how the the overall project is working.
+
 If you launch the `RobotArmThreeSimulation.java` class (Right Click -> Run As -> Java Application), you should see a familiar SCS simulation. However, if you press the Simulate button  you should see a different simulation from before: The robot arm will trace a trajectory through task space as animated in the simulation GUI:
 
 ![7DoFArmThree](https://raw.githubusercontent.com/wiki/ihmcrobotics/dynamic-walking-tutorial-2018/images/SCS-7DoFArmThree.gif)
