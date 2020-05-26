@@ -30,19 +30,7 @@ SCS should launch after a moment and present you with the simulation GUI. If you
 
 Unlike the previous example, we now have a controller class: `RobotArmOneController`, which implements the interface `RobotController`, which controls the robot arm movement. The `RobotConbtroller.doControl()` method is called every simulation tick, which can be implemented to do Proportional-Derivative (PD) control on each joint separately to calculate the position, velocity, acceleration, and torque of each joint. In this example, these PD controllers are used to get the shoulder yaw joint and the elbow pitch joint to follow two sine wave trajectories.
 
-Feel free to play with some of the parameters. For reference, the notation of variable is as follows: 
-
-For the joint state: 
-- q: position or angle of a joint
-- qd or qDot: linear or angular velocity
-- qdd: acceleration of the joint
-- tau: torque at the joint
-
-For PD control gains:
-- k or kp: proportional gain (stiffness)
-- b or kd: derivative gain (dampening)
-
-Click `New Graph` to create a graph in which we can plot both the desired and the actual shoulder yaw joint angle. Now, look for the variables `desiredPositionShoulderYaw` and `q_shoulderYaw` and drag them to the new plot. They both should describe a sine wave with the joint angle closely following the desired value. Next, look for the variable `kpShoulderYaw` and reduce it by a factor of `10`. You should see the tracking get worse as you decrease the gain. You can also change the value of `kdShoulderYaw`.
+Feel free to play with some of the parameters. Click `New Graph` to create a graph in which we can plot both the desired and the actual shoulder yaw joint angle. Now, look for the variables `desiredPositionShoulderYaw` and `q_shoulderYaw` and drag them to the new plot. They both should describe a sine wave with the joint angle closely following the desired value. Next, look for the variable `kpShoulderYaw` and reduce it by a factor of `10`. You should see the tracking get worse as you decrease the gain. You can also change the value of `kdShoulderYaw`.
 
 ![SCS-7DoFArmOne_Tracking](https://user-images.githubusercontent.com/44913703/82707439-ab5c9480-9c41-11ea-8079-3350bfedb60e.png)
 
