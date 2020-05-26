@@ -41,7 +41,7 @@ sudo mv ~/Downloads/jdk-8u171-linux-x64.tar.gz .
 sudo tar zxf jdk-8u171-linux-x64.tar.gz
 ```
 
-This will install Java to your system. To use it, you must execute the following commands:
+This will install Java to your system. To use it, you must execute the following commands in a terminal:
 
 ```
 sudo update-alternatives --install "/usr/bin/java" "java" "/usr/java/jdk1.8.0_171/bin/java" 1
@@ -51,7 +51,7 @@ sudo update-alternatives --set java /usr/java/jdk1.8.0_171/bin/java
 sudo update-alternatives --set javac /usr/java/jdk1.8.0_171/bin/javac
 sudo update-alternatives --set javaws /usr/java/jdk1.8.0_171/bin/javaws
 ```
-You can test if the setup was successful by running `javac -version` and `java -version` and making sure the commands exist and display the correct version of Java.
+You can test if the setup was successful by running `javac -version` and `java -version` in terminal and making sure the commands exist and display the correct version of Java.
 
 ##### JavaFX
 
@@ -67,8 +67,7 @@ Depending on the version of Java installed, you might need to force a specific v
     ```sh
     apt install libopenjfx-java=8u161-b12-1ubuntu2 libopenjfx-java-doc=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 openjfx=8u161-b12-1ubuntu2 openjfx-source=8u161-b12-1ubuntu2
     ```
-
-    Note that the JavaFX update version (8u161) does not need to perfectly match the JDK version.
+    in terminal. Note that the JavaFX update version (8u161) does not need to perfectly match the JDK version.
 
     You may need to purge your existing OpenJFX installation:
 
@@ -84,7 +83,7 @@ Download Eclipse here: [Eclipse Download](https://eclipse.org/downloads/). When 
 When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. Once that's done, close the "Welcome" tab. Feel free to close the "Task List" and the "Outline" views as well to clear some space on your monitor.
 
 ### Ubuntu 16.04/18.04
-To run the installer after the download execute the following commands:
+To run the installer after the download execute the following commands in a terminal:
 
 ```
 cd ~/Downloads
