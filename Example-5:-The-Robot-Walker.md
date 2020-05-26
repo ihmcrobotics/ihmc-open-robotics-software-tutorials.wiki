@@ -1,6 +1,14 @@
 In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait. We will need access to the project file `robot-walker-four` which, at this point, we are confident you can figure out how to import :)
 
-Once the project is imported, run the `RobotWalkerFourSimulation` class to obtain the following simulation:
+Once the import completes, you should have a Robot Arm Four project in the package explorer. The files included in this project should be as follows:
+
+1. `M2Robot.java` creates the physical model of the simulated robot.
+2. `RobotWalkerFour.java` converts the simulated robot from `M2Robot` into an "inverse dynamics robot". As you may recall from our Example 2 description, an inverse dynamics robot represents the same robot as the simulated robot but offers a different set of features.
+3. `RobotWalkerFourController.java` 
+4. `RobotWlakerFourOptimizationSettings.java` contains all of the relevant parameters for configuring the optimization solver.
+5. `RobotWalkerFourSimulation.java` uses the IHMC WBCC to implement a controller for achieving quasi-static walking using the `M2Robot` model.
+
+Now, run the `RobotWalkerFourSimulation` class to obtain the following simulation:
 
 ![SCS-RobotWalkerFour](https://user-images.githubusercontent.com/44913703/82708108-1bb7e580-9c43-11ea-97d5-963cbde6b5dc.gif)
 
