@@ -6,7 +6,7 @@ Once the import completes, you should have a Robot Arm Four project in the packa
 2. `RobotWalkerFour.java` converts the simulated robot from `M2Robot` into an "inverse dynamics robot". As you may recall from our Example 2 description, an inverse dynamics robot represents the same robot as the simulated robot but offers a different set of features.
 3. `RobotWalkerFourController.java` 
 4. `RobotWlakerFourOptimizationSettings.java` contains all of the relevant parameters for configuring the optimization solver.
-5. `RobotWalkerFourSimulation.java` uses the IHMC WBCC to implement a controller for achieving quasi-static walking using the `M2Robot` model.
+5. `RobotWalkerFourSimulation.java` uses the IHMC WBCC to implement a controller for achieving quasi-static walking using the `M2Robot` model. As always, this file sets up and starts the simulation environment.
 
 Now, run the `RobotWalkerFourSimulation` class to obtain the following simulation:
 
