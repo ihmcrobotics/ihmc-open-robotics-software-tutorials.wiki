@@ -1,4 +1,4 @@
-In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait. We will need access to the project file `robot-walker-four` which, at this point, we are confident you can figure out how to import ;)
+In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait. We will need access to the project file `robot-walker-four` which, at this point, we are confident you can figure out how to import :)
 
 Once the project is imported, run the `RobotWalkerFourSimulation` class to obtain the following simulation:
 
