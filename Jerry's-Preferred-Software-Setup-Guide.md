@@ -7,4 +7,5 @@ If you already have things installed on your computer, first uninstall Eclipse, 
 ## Step 2: Use Windows 10 Operating System
 This guide assumes you use the Windows 10 operating system. There are a few things that are specific to Windows in the setup. If you are using a different operating system, then one of the other setup guides will be a better place to start.
 ## Step 3: Install Java JDK
-Find the download link [here](https://www.azul.com/downloads/zulu-community/?architecture=x86-64-bit&package=jdk).
+Find the download link [here](https://www.azul.com/downloads/zulu-community/?architecture=x86-64-bit&package=jdk). Use the filter options to input the following parameters.
+
