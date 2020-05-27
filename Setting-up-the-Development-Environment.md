@@ -77,12 +77,13 @@ Depending on the version of Java installed, you might need to force a specific v
     ```
 
 ## Step 2: Install Eclipse
+### Windows 10/Ubuntu 16.04/Option 1 for Ubuntu 18.04
 Everything in this project will require Eclipse, a free IDE that supports GUI integration.
 Download Eclipse here: [Eclipse Download](https://eclipse.org/downloads/). When the eclipse installer window pops up, make sure to pick "Eclipse IDE for Java Developers".
 
 When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. Once that's done, close the "Welcome" tab. Feel free to close the "Task List" and the "Outline" views as well to clear some space on your monitor.
 
-### Ubuntu 16.04/18.04
+### Ubuntu 16.04/Ubuntu 18.04
 To run the installer after the download execute the following commands in a terminal:
 
 ```
@@ -92,7 +93,10 @@ cd eclipse-installer
 ./eclipse-inst
 ```
 
-After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select `Lock to Launcher` to be able to easily start Eclipse again. If you skip this step you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
+After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select `Lock to Launcher` for Ubuntu 16.04 or `Add to Favorites` for Ubuntu 18.04 to be able to easily start Eclipse again. If you skip this step, you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
+
+### Option 2 for Ubuntu 18.04
+Open "Ubuntu Software" and search for Eclipse. Ensure you choose "Eclipse IDE for Software Developers" and install the application. Once installed, launch the application. You can right click the icon in the dock/launcher and select `Add to Favorites` to be able to easily start Eclipse again. If you skip this step, you can run Eclipse by clicking on "Activities" in the top left of your computer and search "Eclipse". Click on the icon to launch.
 
 ## Step 3: Setting up Git
 In the top right corner, click on the "Open Perspective" button:
