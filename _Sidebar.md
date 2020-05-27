@@ -1,5 +1,5 @@
 * Whole Body Controller Core Introduction
-  * Introduction
+  * ![Introduction](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Introduction)
   * Setting up the Development Environment
   * Examples
     * Example 1: The Mobile Simulation
