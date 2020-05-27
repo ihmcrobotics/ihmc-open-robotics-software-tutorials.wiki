@@ -65,15 +65,15 @@ Depending on the version of Java installed, you might need to force a specific v
 
     Install version 8 by running 
     ```sh
-    apt install libopenjfx-java=8u161-b12-1ubuntu2 libopenjfx-java-doc=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 openjfx=8u161-b12-1ubuntu2 openjfx-source=8u161-b12-1ubuntu2
+    sudo apt install libopenjfx-java=8u161-b12-1ubuntu2 libopenjfx-java-doc=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 openjfx=8u161-b12-1ubuntu2 openjfx-source=8u161-b12-1ubuntu2
     ```
     in terminal. Note that the JavaFX update version (8u161) does not need to perfectly match the JDK version.
 
     You may need to purge your existing OpenJFX installation:
 
     ```sh
-    apt purge openjfx*
-    apt purge libopenjfx*
+    sudo apt purge openjfx*
+    sudo apt purge libopenjfx*
     ```
 
 ## Step 2: Install Eclipse
