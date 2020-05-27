@@ -26,12 +26,4 @@ We will briefly outline the purpose of each control framework, and observe how t
 
 Resources concerning control theory concepts relevant to this tutorial are listed below. These materials are not affiliated with the IHMC and all intellectual work belongs to the respective authors.
 
-[Introduction to Control Theory]( https://www.slideshare.net/MohammudHanifDewan/basic-control-theory)  
-[PID Controllers](https://www.autonomousrobotslab.com/pid-control.html)  
-[Task Space]( https://www.sciencedirect.com/topics/engineering/task-space
-)   
-[Joint Space](https://robotics.stackexchange.com/questions/2422/is-configuration-space-same-as-joint-space)   
-[Task Space Control, Inverse Kinematics, and Whole Body Control](https://www.ncbi.nlm.nih.gov/books/NBK299036/
-)  
-
 Let's get started with [Setting Up The Development Environment](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-up-the-Development-Environment)!
