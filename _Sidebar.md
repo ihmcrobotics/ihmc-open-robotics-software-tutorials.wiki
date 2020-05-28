@@ -7,3 +7,4 @@
     * [Example 4: Using the IHMC Whole Body Controller Core to Control the Robot Arm in Task Space](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-4:-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Task-Space)
     * [Example 5: The Robot Walker](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-5:-The-Robot-Walker)
   * [Additional Outside Sources](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Additional-Outside-Sources)
+* [Jerry's Preferred Software Setup Guide](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Jerry's-Preferred-Software-Setup-Guide)
