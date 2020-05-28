@@ -1,4 +1,4 @@
-* Setting Up Your Workspace 
+* [Setting Up Your Workspace](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-Up-Your-Workspace) 
   * [Getting Started with Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse)
   * [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines)
 * [Whole Body Controller Core Introduction](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Whole-Body-Controller-Core-Introduction)
