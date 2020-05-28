@@ -93,17 +93,12 @@ The code that will be cloned for `repository-group` will be enough to run most t
 ![image2019-3-21_12-35-28](https://user-images.githubusercontent.com/44913703/83173750-fe6d9600-a0de-11ea-9ae0-d5ff06451e75.png)
 
 2. Make the directory on your computer  C:\repos\ Note: If you have a big and fast extra drive at D: or somewhere else, you can also put it there.
-3. In a Web Browser log into your account at stash.ihmc.us 
-4. Click on Repositories→View All Public Repositories
-
-![image2019-3-21_12-48-24](https://user-images.githubusercontent.com/44913703/83173844-1a713780-a0df-11ea-94db-3bdaa8745d87.png)
-
-5. Find and Click on Repository Group. It should take you here: https://stash.ihmc.us/projects/LIBS/repos/repository-group/browse
-6. Click the Clone button.
+3. Go to the `repsoFind and Click on Repository Group. It should take you here: https://stash.ihmc.us/projects/LIBS/repos/repository-group/browse
+4. Click the Clone button.
 
 ![image2019-3-21_12-50-28](https://user-images.githubusercontent.com/44913703/83173928-3bd22380-a0df-11ea-9e52-a944168abd7d.png)
 
-7. In the box that pops up, highlight the URL and do CTRL-C to copy it.
+5. In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 ![image2019-3-21_12-52-2](https://user-images.githubusercontent.com/44913703/83173935-3e347d80-a0df-11ea-85f0-a6ee873dd519.png)
 
@@ -211,111 +206,7 @@ As people update software, you need to pull the new software. You should do this
 12. Make sure there are no compile errors. Check the Problems View Tab. Errors will be in red. There will be a lot of warnings. But if any errors, find Jerry to help fix them.
 13. Run what you have been running to make sure it still works as expected. If not, someone's commit may have broken your code. There are ways to revert to old versions that will be described below. For now find someone knowledgeable to help you if you think someone broke things.
 
-## Step 13: Fixing global git ignore files 
-Git in eclipse can have trouble with ignoring obj graphics files, since it thinks they are obj compiled c files. Therefore:
-
-1. Search for any files named gitignore_global.txt on your drive. One example place to look is C:\Users\JerryPratt\Documents
-2. If you find any, see if they contain *.obj
-3. If so, delete that line and save.
-
-![image2019-3-26_12-23-34](https://user-images.githubusercontent.com/44913703/83185801-2665f500-a0f1-11ea-90ed-745b74ec95b6.png)
-
-## Step 14: Step 13: Setup for Multiple Screen Operation
-You'll want to use 2-3 monitors for Eclipse. If you only use 1 monitor for your computer, get a second monitor or more. If you don't think it is important, consider a different line of work. 
-
-1. If you don't have two monitors or more monitors, get them and get them set up. Four is preferable if your computer can handle them.
-2. If you don't have a good keyboard and mouse, get them and get them set up. 
-3. If you don't have a good desk and ergonomic setup that you like, get it and get it set up.
-4. Start Eclipse. 
-5. Click on the Java Perspective Button in the upper right (or do Window->Perspective→Open Perspective→Other and Select the Java(default) perspective).
-6. There should be a bunch of views and such showing up. Click and drag on the Bar containing the Problems, Javadoc, and Declaration View tabs and drag it to another monitor. A new window will show up with just those tabs in it. 
-
-![image2019-3-27_13-48-43](https://user-images.githubusercontent.com/44913703/83186501-38946300-a0f2-11ea-996c-4b15b4431c7c.png)
-
-7. Drag the other bars into the new window; all except for the cod bar. Leave that in the original window. Maximize the new window and rearrange the bars nicely and sizing the various sections the way you like them. Below is how Jerry sets it up:
-
-![image2019-3-27_13-52-14](https://user-images.githubusercontent.com/44913703/83186528-434ef800-a0f2-11ea-9f12-1cbd65888d06.png)
-
-8.  If you don't have the following views, they might be helpful: Package Explorer, Problems, Console, Progress, Tasks, Breakpoints, JUnit, Debug, Play around and look through the other potential views and see if they would be good to put in the second window.
-9. Only the Code Tabs should be in the first window. Anything else move out to the second window.
-10. On the Perspective Button in the upper right, right click and select Save As...  Give it a good name, like JerryJava.
-11. Close the original Java Perspective Button by right clicking on it and select close.
-12. Close Eclipse and Restart it and make sure that it defaults to your new perspective.
-13. Repeat the process above with the Git Perspective. For this one I like to do 3 windows. One with Code, Search Console, Etc. and the Git Repositories. One with only the history view tab. And one with Git Staging Tab. 
-
-![image2019-3-27_13-58-9](https://user-images.githubusercontent.com/44913703/83186547-4ba73300-a0f2-11ea-80ef-33f39ad55cdb.png)
-
-14. Save that perspective with a good name and close the original Git perspective. Restart eclipse and make sure that the perspectives are set up correctly.
-15. If you ever accidentally mess up a window, you can right click on the perspective and Select "Reset". That will bring it back to the state in which you last saved it. 
-16. IF you make more changes later, remember to right click and Save As... to save your perspective.
-
-## Step 15: Git through Eclipse
+## Step 13: Git through Eclipse
 1. The instructions here are pretty good: [Eclipse EGit VCS Plugin](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin)
-2. Follow them the best you can. Ask Jerry or Duncan for help. If you find errors on that page, fix them.
+2. Follow them the best you can. If you find errors on that page, fix them.
 
-## Step 16: JavaFX, SceneBuilder, etc. 
-If you are going to do any GUI layout, it is best to use good tools. SceneBuilder is one of these. You'll need to incorporate JavaFX into Eclipse.
-
-1. Read over the instructions [here](https://www.eclipse.org/efxclipse/install.html)
-2. Install e(fx)clipse by running Eclipse and going to Help→Eclipse Marketplace and searching for JavaFX.
-
-![image2019-7-10_10-13-35](https://user-images.githubusercontent.com/44913703/83186925-e99afd80-a0f2-11ea-8c05-deeed729d93c.png)
-
-3. Click on Install. Accept licenses. Etc. Restart Eclipse.
-
-The following is to configure Eclipse for using SceneBuilder that is GUI design tool. If you think you will not be designing GUIs, then you can skip the following and jump to Step 17.
-
-1. Download and Install SceneBuilder for Java 8 Windows 64 bit install from Gluon [here](https://gluonhq.com//products/scene-builder/).
-2. It'll automatically run. Kill it.
-3. In Eclipse, go to Window->Preferences→JavaFX and enter where the SceneBuilder executable got installed. 
-
-![image2019-7-10_10-21-37](https://user-images.githubusercontent.com/44913703/83187504-e0f6f700-a0f3-11ea-8ab2-2ff0f5674e92.png)
-
-4. Apply and Close. 
-5. Now you should be able to find a fxml file in the Package Explorer and right click on it and say Open with Scene Builder.
-
-![image2019-7-10_10-23-57](https://user-images.githubusercontent.com/44913703/83187509-e2282400-a0f3-11ea-8152-c37064b6e55a.png)
-
-6. When you get to the point where you might want to do some GUI layout, find a good tutorial and go through it. [Here](https://code.makery.ch/library/javafx-tutorial/) is a good looking one.
-7. There are also lots of video tutorials for SceneBuilder. [Here](https://www.youtube.com/watch?v=FLkOX4Eez6o&feature=emb_logo) is a good playlist of JavaFX in general, with Scene Builder about 34 into the list. 
-8. To see some good examples of JavaFX in action, install and Run Ensemble8. You can run it from a WebStart application by clicking on the link on [here](https://www.oracle.com/technetwork/java/javase/overview/javafx-samples-2158687.html). You can also get an executable jar file from there. 
-
-## Step 17:  Stash Username and Password in Gradle Properties
-1. In order to install some of the closed source software, you need to have your Stash username and password in a file on your computer.
-2. Find and open in a text editor $HOME/.gradle/gradle.properties, where $HOME is where Windows puts your files. For example, C:\Users\jerry\.gradle\gradle.properties
-3. If that file does not exist, create it.
-4. Add the line: artifactoryUsername=jpratt (substituting your username) and the line artifactoryPassword=password (substituting your password).
-
-## Step 18: Running the Atlas "Whole Enchilada" Simulation
-1. As in the steps above for cloning a repository, clone the additional following repositories. Make sure to put them all in the repository-group location: [ihmc-internal-software](https://stash.ihmc.us/scm/icsl/ihmc-internal-software.git), [impulse-series-4-controller](https://stash.ihmc.us/scm/icsl/impulse-series-4-controller.git), [atlas-hardware-drivers](https://stash.ihmc.us/scm/icsl/atlas-hardware-drivers.git), and [atlas-user-interface](https://stash.ihmc.us/scm/icsl/atlas-user-interface.git).
-2. Do Gradle Refresh and build the project. These will each take a few minutes. 
-3. Check the Problems Tab when done building to see if any errors. If so, try to figure them out and if cannot, make sure to go over all the previous instructions to make sure you didn't do anything wrong. If still can't figure it out, ask Jerry to fix these instructions.
-4. Go to [DDS Domain ID Registry](https://confluence.ihmc.us/display/HOWTO/DDS+Domain+ID+Registry) and find your Domain ID. If not listed, choose a new one and add it. Make sure different than others or you will break stuff.
-5. Run NetworkParametersCreator. Set most of the things to localhost (127.0.0.1) as in the picture, with ROS master URL http://127.0.0.1:11311. Set the RTPSDomainID on the bottom to be the one assigned to you (replace -1). 
-
-![image2019-7-13_22-49-47](https://user-images.githubusercontent.com/44913703/83189509-c2462f80-a0f6-11ea-8e33-ed362e474f81.png)
-
-6. Click Save.
-7. Run AtlasObstacleCourseDemo. This will bring up a Launch window. Drop down DEFAULT on the location. Make sure the following check boxes are checked: Simulation, SensorModule, NetworkProcessor. Click OK.
-8. This will bring up an SCS simulation with Atlas. Make sure it seems to be running ok, by plotting t.
-9. Run AtlasOperatorUserInterface. Wait for it to come up and make sure you can see the camera view on the left side.
-10. Play around with the interface. 
-
-    *   Click the third button on the LIDAR Control buttons to show LIDAR. 
-    *   Once LIDAR shows up some, right click on the ground in the right viewport to have some footsteps show up. Click space to take the footsteps.
-    *   Play around by clicking things and figuring it out. You can't break things. That's the beauty of simulation.
-11. Run LidarBasedREAStandaloneLauncher. This will run REA and bring up a GUI. Use the middle mouse wheel to zoom out. 
-12. Watch and be amazed as Planar Regions appear. Click on the Octree tab and the clear button to erase them and watch them form again.
-13. In AtlasOperatorUserInerface click the third LIDAR button again to hide LIDAR points and click the fifth button to show the planar regions. Be amazed as they show up in the UI!
-14. Click on the SNAP button on Footstep Controls. Now when you right click on a planar region, the footsteps should snap to the planar region.
-15. AtlasOperatorUserInterface is the interface we used for the DRC and still use a lot for many things. You can keep it running as you try the things below, but if you're computer lags, you also can kill it but keep REA running.
-16. Run AtlasFootstepPlannerUI. Another GUI will pop up. Make sure "Accept New Planar Regions" check box is clicked in the Main tab. Zoom out and center on the robot and planar regions. Use Shift-Click to center and ASDW to navigate.
-17. Click on Place Goal. Place the Goal and the heading direction in the UI somewhere. Click Compute Path. Be amazed as footstep path is generated. Click on send plan to send it.
-18. Play around more. Once you are comfortable, find when someone is running a robot next and ask them to give you a lesson on how to operate it. Practice in sim first.
-19. If your sims are sluggish and you are going to be doing a lot of development, probably should get a faster computer. To speed some things up, do the following:
-
-    *   In AtlasObstacleCourseDemo, set recordFrequencySpeedup = 10 (or even 100 if you wish) and AtlasRobotVersion version = AtlasRobotVersion.ATLAS_UNPLUGGED_V5_NO_HANDS;
-    *   *** Do not check those changes in to the repository. Only change them locally. ***
-    *   If you want to walk on stairs or partial contacts, set addExtraContactPoints = true; Otherwise, keep it false.
-    *   Set SwingTime lower (say 0.6) and TransferTime (say 0.1) in the GUIs.
-21. Run AtlasBehaviorUIAndModule. Play around with the behaviors.
