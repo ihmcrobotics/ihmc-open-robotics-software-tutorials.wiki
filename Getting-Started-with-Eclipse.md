@@ -1,10 +1,13 @@
-This guide is Jerry's preferred software setup guide. It is what he uses whenever he sets up a new computer. I make updates each time I set things up again. If you are using it and anything is out of date, let me know and I'll work with you to update it. The intent is to document in a detailed manner every single step required. This should allow new folks to be up and running from a fresh computer in about 2 hours. This guide assumes you have a new 64 bit computer with Windows installed, but nothing else.
+## Introduction
+
+Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The intent for this document is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date, ask on the #help-desk Slack channel for help. For the general public, if you are using it and anything is out of date, post an issue on the Github page and we will try to work with you to update it. Let's get started! 
 
 ## Step 1: Start from a Fresh 64 bit Windows Computer
-If you already have things installed on your computer, first uninstall Eclipse, Java JDK, any Git or Gradle you might have installed. This guide might work if you have those things installed but probably better chance and better setup if you uninstall old versions first.
+If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
 ## Step 2: Use Windows 10 Operating System
 This guide assumes you use the Windows 10 operating system. There are a few things that are specific to Windows in the setup. If you are using a different operating system, then one of the other setup guides will be a better place to start.
-## Step 3: Install Java JDK
+## Step 3: Install Java JDK and JavaFX
+**Important note: Without JavaFX, the workspace will not compile.**
 1. Find the download link [here](https://www.azul.com/downloads/zulu-community/?architecture=x86-64-bit&package=jdk). Use the filter options to input the following parameters.
 
 ![image (2) 1](https://user-images.githubusercontent.com/44913703/83160929-6a470300-a0cd-11ea-966f-53e695d78767.png)
@@ -19,14 +22,14 @@ This guide assumes you use the Windows 10 operating system. There are a few thin
 
 ## Step 4: Set `JAVA_HOME`
 
-Use [this link](https://javatutorial.net/set-java-home-windows-10) to set `JAVA_HOME` and ensure it was set up correctly. Do all the steps. The variable value should be the path to your Java JDK directory, which if done the same as in this guide, should be the following.
+Use [this link](https://javatutorial.net/set-java-home-windows-10) to get steps to set `JAVA_HOME` and ensure it was set up correctly. Do all the steps. The variable value should be the path to your Java JDK directory, which if done the same as in this guide, should be the following.
 
 ![{F0E08F54-8441-4760-BD98-AB2E3399F4EA} png](https://user-images.githubusercontent.com/44913703/83164403-cca20280-a0d1-11ea-8711-e7b7d9249024.jpg)
 
-## Step 5: Install Eclipse
+## Step 5: Install Eclipse 2020-03
 Eclipse is an IDE (Integrated Development Environment). It is where you write and launch Java code. It has some nice plugins that allow you to do just about everything you need from Eclipse itself and rarely need to do anything from outside of Eclipse. This guide tries to do everything it can from inside Eclipse when possible.
 
-1. Go to the Eclipse [Download page](https://www.eclipse.org/downloads/)
+1. Go to the Eclipse [Download page](https://www.eclipse.org/downloads/).
 2. Find the Download 64 bit button for the most recent version. As of May 2020 it was Eclipse IDE 2020-03. Whatever the most recent is will likely work for the following instructions. 
 3. Click on the "Download 64 bit" button. 
 4. Click on "Download". `eclipse-inst-win64.exe` should download to your computer and show up in the bottom of your browser, or the downloads directory for your browser.
@@ -44,7 +47,7 @@ Choose "Yes" and go to the place you extracted the Java JDK download into (`C:Pr
 
 On the next screen, the "Java 1.8+ VM" path should already be found. Set the Installation Folder to C:\eclipse\java-2020-03 (change the 2020-03 to the version you are installing). 
 
-Note: You may have to create that directory using the File Explorer first if it is telling you it cannot write to that folder. Select to create a start menu entry and a desktop shortcut. Click on Install.
+**Note: You may have to create that directory using the File Explorer first if it is telling you it cannot write to that folder. Select to create a start menu entry and a desktop shortcut. Click on Install.**
 
 ![eclipse install real](https://user-images.githubusercontent.com/44913703/83168183-b2b6ee80-a0d6-11ea-812f-f1b66b572eef.jpg)
 
@@ -57,8 +60,8 @@ Click on Launch when it is done. It will ask you for a workspace location. Type 
 A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. But for now, X out of it, or click the Workbench arrow to get into eclipse. Exit Eclipse for now. We'll get back to it in a bit. Find the Eclipse launching icon, right click on it, and pin it to the taskbar on the bottom of your screen so you can quickly launch it later.
 
 ## Step 6: Make Changes for Long Paths in Windows
-- Follow the instructions #1 and #2 at [Long Paths in Windows](https://confluence.ihmc.us/display/HOWTO/Long+Paths+in+Windows).
-- You can skip #3 (Set Git’s core.longpaths = true) Seems like this is no longer necessary if you follow the instructions above.Reboot to make sure all changes have taken place.
+1. Follow the instructions #1 and #2 at [Long Paths in Windows](https://confluence.ihmc.us/display/HOWTO/Long+Paths+in+Windows).
+2. Reboot to make sure all changes have taken place.
 
 ## Step 7: Fix Some Eclipse Settings
 Some of these settings are required to do anything. Some will make your life easier. 
@@ -79,10 +82,6 @@ Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these d
 4. In Preferences, under Java→Compiler→Errors/Warnings, expand Deprecated and restricted API. Change "Forbidden reference (access rules)" from "Error" to "Ignore". Click Apply. Accept doing a full build if it asks you. Then click Apply and Close.
 
 ![restrict api ](https://user-images.githubusercontent.com/44913703/83171078-2c50db80-a0db-11ea-8c3e-65fc31a07112.jpg)
-
-5. Open Preferences again and under General→Keys, click on Binding to sort on order of binding. Find F11, which by default is set to Debug. Change that one to CTRL-F11 by clicking in the binding box and hitting those keys. This will show that there is a conflict with Run. Select Run and change it from CTRL-F11 to F11. This will make it easy to run things repeatedly by just hitting F11. Select Apply and Close.
-
-![pre key change ](https://user-images.githubusercontent.com/44913703/83172304-0298b400-a0dd-11ea-9b92-b959b13742a8.jpg)
 
 6. Open Preferences again and select Run/Debug→Launching. Select Always on Save required dirty editors before launching; Select Always launch the previously launched application. Should look like this. Select Apply and Close.
 
