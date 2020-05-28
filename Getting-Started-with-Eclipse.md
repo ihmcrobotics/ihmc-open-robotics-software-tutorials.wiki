@@ -83,12 +83,10 @@ Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these d
 
 ![restrict api ](https://user-images.githubusercontent.com/44913703/83171078-2c50db80-a0db-11ea-8c3e-65fc31a07112.jpg)
 
-6. Open Preferences again and select Run/Debug→Launching. Select Always on Save required dirty editors before launching; Select Always launch the previously launched application. Should look like this. Select Apply and Close.
-
-![final preferences change ](https://user-images.githubusercontent.com/44913703/83172652-8652a080-a0dd-11ea-968c-df338248c30e.jpg)
-
 ## Step 8: Clone IHMC Code Repositories
-In this guide, we will do everything under a repository-group. This will make it easy to get all the projects set up nicely. The code that will be cloned will be enough to run most things. However, if you start to develop on a lot of projects at that point you will need to become more of an expert in git, repositories, etc. For now, do the following.
+In this guide, we will do everything under a `repository-group`. The only purpose of the `repository-group` is to make it easy to get all the projects set up nicely. There is no actual code in repository-group. It sets up the framework for installing code from other repositories underneath it. The Gradle script for `repository-group` will clone necessary repositories for the projects beneath it and bundle them together cohesively. In other words, other projects will be cloned within `repository-group` and will then be treated as one code base in Eclipse. 
+
+The code that will be cloned for `repository-group` will be enough to run most things. However, if you start to develop on a lot of projects at that point you will need to become more of an expert in git, repositories, etc. For now, do the following.
 
 1. Run Eclipse. Open the Git Perspective. You can do this either by going to Window->Perspective→Open Perspective→Other... and Choosing Git, or clicking on the Open Perspective Button in the top right corner and choosing Git.
 
@@ -117,7 +115,7 @@ In this guide, we will do everything under a repository-group. This will make it
 
 ![image2019-3-21_12-54-50](https://user-images.githubusercontent.com/44913703/83179675-f0704300-a0e7-11ea-9893-15a22a489c7f.png)
 
-10. Set the local directory to C:\repos\repository-group. Hit Finish.  repository-group should load on your computer. There is no actual code in repository-group. It sets up the framework for installing code underneath it that will then be treated as one code base in Eclipse.
+10. Set the local directory to C:\repos\repository-group. Hit Finish.  repository-group should load on your computer. 
 
 ![image2019-3-21_12-56-25](https://user-images.githubusercontent.com/44913703/83179733-07af3080-a0e8-11ea-9e0c-bed5862c6f8e.png)
 
