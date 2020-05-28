@@ -21,12 +21,9 @@ This guide assumes you use the Windows 10 operating system. There are a few thin
 
 ## Step 4: Set `JAVA_HOME`
 
-Use [this link](https://javatutorial.net/set-java-home-windows-10) to set `JAVA_HOME` and ensure it was set up correctly. Do all the steps. 
-1. Right click on "This PC" and select "Properties". Then choose "Advanced system settings" in the left sidebar. Under "System variables" click the "New…" button and enter `JAVA_HOME` as "Variable name" and the path to your Java JDK directory under "Variable value".
+Use [this link](https://javatutorial.net/set-java-home-windows-10) to set `JAVA_HOME` and ensure it was set up correctly. Do all the steps. The variable value should be the path to your Java JDK directory, which if done the same as in this guide, should be the following.
 
 ![{F0E08F54-8441-4760-BD98-AB2E3399F4EA} png](https://user-images.githubusercontent.com/44913703/83164403-cca20280-a0d1-11ea-8711-e7b7d9249024.jpg)
-
-2. Now we need to update our system PATH. In “Environment Variables” window under “System variables” select Path and click on “Edit…”. In “Edit environment variable” window click “New...” and type in  `%JAVA_HOME%\bin`.
 
 ## Step 5: Install Eclipse
 Eclipse is an IDE (Integrated Development Environment). It is where you write and launch Java code. It has some nice plugins that allow you to do just about everything you need from Eclipse itself and rarely need to do anything from outside of Eclipse. This guide tries to do everything it can from inside Eclipse when possible.
