@@ -254,5 +254,10 @@ As IHMC employees update software, you need to pull the new software. You should
 1. The instructions here are pretty good: [Eclipse EGit VCS Plugin](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin).
 2. Follow them the best you can. For IHMC employees, if you find errors on that page, fix them.
 
-## Step 15 (Optional) Extra Setup Guidelines 
+## Step 15 (IHMC Employees Only): Additional Setup 
+Please follow [this link](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Temporary-Employee-Only-Page) to get additional necessary set up guidelines specifically for IHMC employees.
+
+## Step 16 (Optional) Extra Setup Guidelines 
+**[Level: Git/Eclipse Intermediate]**
+
 Check out the [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines) for more tips and tricks about setting up your software environment.
