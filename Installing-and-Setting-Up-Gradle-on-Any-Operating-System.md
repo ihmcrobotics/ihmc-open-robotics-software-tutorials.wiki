@@ -1,0 +1,34 @@
+## Introduction 
+Welcome! The purpose of this page is to give a step-by-step guide to set up Gradle on a Windows 10. 
+
+1. Go to [this link](https://gradle.org/releases/) to download the Gradle version. Choose "v5.6.4 binary-only". 
+
+![gradle binary only](https://user-images.githubusercontent.com/44913703/83296545-95595180-a1b6-11ea-89cf-69d179590a90.jpg)
+
+2. Unzip them by right clicking and choose "Extract All". 
+
+![rsz_extract_all_1](https://user-images.githubusercontent.com/44913703/83296702-d0f41b80-a1b6-11ea-8360-d565ebce6cae.jpg)
+
+3. Place them in your Windows machine at any specific location, for example, `C:\Program Files\`. Allow any access necessary.
+
+![extract files](https://user-images.githubusercontent.com/44913703/83296534-91c5ca80-a1b6-11ea-82df-ff3c158380b6.jpg)
+
+3. Right click on "This PC" and click "Properties". In the left sidebar, click"Advanced system settings". Choose the "Advanced" tab. Then, click on "Environmental Variables...". 
+
+![environment variables](https://user-images.githubusercontent.com/44913703/83296551-968a7e80-a1b6-11ea-9f5b-b28b78ec630b.jpg)
+
+4. Under the "System Variables" section, click "New..". Set "Variable name" to `GRADLE_HOME` and set "Variable value" to the path to the unzipped Gradle folder. Click "OK".
+
+![a whole lot](https://user-images.githubusercontent.com/44913703/83297811-d81c2900-a1b8-11ea-8628-bbf55788e704.jpg)
+
+5. Under the "System variables" section, select `Path` and click "Edit". Choose "New" and add `%GRADLE_HOME%\bin`. 
+
+![gradle home](https://user-images.githubusercontent.com/44913703/83297816-da7e8300-a1b8-11ea-97f9-110aff4d4723.jpg)
+
+6. To check that configuration was done properly, open up a "Command Prompt" and type the command `gradle -v`. If it shows this message, it means that Gradle is not configured on the Windows machine. 
+
+![term incorrect](https://user-images.githubusercontent.com/44913703/83297817-dbafb000-a1b8-11ea-8eb0-506e29c1c857.jpg)
+
+Ensure you did all the steps correctly. If you are still have issues, post an issue on the Github page and we will try to assist you. If it shows this message (the version of the Gradle), then it was configured correctly. Congrats! You are all set.
+
+![term correct](https://user-images.githubusercontent.com/44913703/83297821-df433700-a1b8-11ea-95f4-b8756a3fb809.jpg)
