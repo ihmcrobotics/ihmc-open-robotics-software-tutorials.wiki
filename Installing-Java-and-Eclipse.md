@@ -55,7 +55,7 @@ sudo apt purge openjfx*
 sudo apt purge libopenjfx*
 ```
 
-## Step 4: Install Eclipse 2020-03
+## Step 3: Install Eclipse 2020-03
 **[Level: Eclipse Beginner]**
 
 Eclipse is an IDE (Integrated Development Environment). It is where you write and launch Java code. It has some nice plugins that allow you to do just about everything you need from Eclipse itself and rarely need to do anything from outside of Eclipse. This guide tries to do everything it can from inside Eclipse when possible.
