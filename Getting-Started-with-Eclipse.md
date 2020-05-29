@@ -2,11 +2,11 @@
 
 Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The purpose of this page is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date/you are running into errors, ask on the #help-desk Slack channel for help. For the general public, if you are using it and anything is out of date/you are running into errors, post an issue on the Github page and we will try to work with you to update it. Let's get started! 
 
-## Step 1: Start from a Fresh 64 bit Windows Computer
+## Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10 Operating System
 If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
-## Step 2: Use Windows 10 Operating System
+
 This guide assumes you use the Windows 10 operating system. There are a few things that are specific to Windows in the setup. If you are using a different operating system, then one of the other setup guides will be a better place to start.
-## Step 3: Install Java JDK and JavaFX 
+## Step 2: Install Java JDK and JavaFX 
 **[Level: Java Beginner]**
 
 **Important note: Without JavaFX, the workspace will not compile.**
@@ -22,14 +22,14 @@ This guide assumes you use the Windows 10 operating system. There are a few thin
 
 ![extract (2)](https://user-images.githubusercontent.com/44913703/83282514-4fdd5a00-a19f-11ea-8323-9d8d311e1b78.jpg)
 
-## Step 4: Set `JAVA_HOME`
+## Step 3: Set `JAVA_HOME`
 **[Level: Java Beginner]**
 
 Use [this link](https://javatutorial.net/set-java-home-windows-10) to get steps to set `JAVA_HOME` and ensure it was set up correctly. Do all the steps. The variable value should be the path to your Java JDK directory, which if done the same as in this guide, should be the following.
 
 ![java_home (2)](https://user-images.githubusercontent.com/44913703/83282605-77342700-a19f-11ea-91f6-ffbaba8d70fe.jpg)
 
-## Step 5: Install Eclipse 2020-03
+## Step 4: Install Eclipse 2020-03
 **[Level: Eclipse Beginner]**
 
 Eclipse is an IDE (Integrated Development Environment). It is where you write and launch Java code. It has some nice plugins that allow you to do just about everything you need from Eclipse itself and rarely need to do anything from outside of Eclipse. This guide tries to do everything it can from inside Eclipse when possible.
@@ -64,13 +64,13 @@ Click on Launch when it is done. It will ask you for a workspace location. Type 
 
 A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. But for now, X out of it, or click the Workbench arrow to get into eclipse. Exit Eclipse for now. We'll get back to it in a bit. Find the Eclipse launching icon, right click on it, and pin it to the taskbar on the bottom of your screen so you can quickly launch it later.
 
-## Step 6: Make Changes for Long Paths in Windows
+## Step 5: Make Changes for Long Paths in Windows
 **[Level: Java Intermediate]**
 
 1. Follow the instructions #1 and #2 at [Long Paths in Windows](https://confluence.ihmc.us/display/HOWTO/Long+Paths+in+Windows).
 2. Reboot to make sure all changes have taken place.
 
-## Step 7: Fix Some Eclipse Settings
+## Step 6: Fix Some Eclipse Settings
 **[Level: Java Intermediate]**
 
 Some of these settings are required to do anything. Some will make your life easier. 
@@ -92,7 +92,7 @@ Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these d
 
 ![warnings](https://user-images.githubusercontent.com/44913703/83283589-14dc2600-a1a1-11ea-88f4-f69c11b2809d.jpg)
 
-## Step 8: Clone IHMC Code Repositories
+## Step 7: Clone IHMC Code Repositories
 **[Level: Git/Bitbucket Beginner]**
 
 In this guide, we will do everything under a `repository-group`. The only purpose of the `repository-group` is to make it easy to get all the projects set up nicely. There is no actual code in repository-group. It sets up the framework for installing code from other repositories underneath it. The Gradle script for `repository-group` will clone necessary repositories for the projects beneath it and bundle them together cohesively. In other words, other projects will be cloned within `repository-group` and will then be treated as one code base in Eclipse. 
@@ -138,7 +138,7 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 ![open source 2](https://user-images.githubusercontent.com/44913703/83284242-178b4b00-a1a2-11ea-8665-7e93591adf52.jpg)
 
-## Step 9: Specify Gradle Version 
+## Step 8: Specify Gradle Version 
 **[Level: Eclipse Beginner]**
 
 Anytime you clone a repo or import new code, you need to import gradle project so that Eclipse knows about your code and sets up everything nicely. 
@@ -149,7 +149,7 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 
 2. Finish by selecting "Apply and Close".
 
-## Step 10: Import the Project
+## Step 9: Import the Project
 **[Level: Eclipse Beginner]**
 
 1. Run Eclipse. In Eclipse, go to File→Import → Gradle → Existing Gradle Project. Click Next. Click Next if the Gradle Welcome Page shows up.
@@ -186,7 +186,7 @@ gradle --info --stacktrace
 
 If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please reach out to us with your issue.
 
-## Step 11: Run SpringFlamingoSimulation and AtlasFlatGroundWalkingTrack
+## Step 10: Run SpringFlamingoSimulation and AtlasFlatGroundWalkingTrack
 **[Level: Eclipse Beginner]**
 
 1. If Eclipse is not running, start it up.
@@ -203,6 +203,12 @@ If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please re
 
 ![atlas](https://user-images.githubusercontent.com/44913703/83279521-d8a5c700-a19a-11ea-8222-a59f47ef6773.jpg)
 
+## Step 11: Git through Eclipse
+**[Level: Git/Eclipse Expert]**
+
+1. Use [these instructions](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin) to learn more about the Eclipse EGit VCS Plugin.
+2. Follow them the best you can. For IHMC employees, if you find errors on that page, fix them.
+
 ## Step 12 (Optional for General Public): Apply IHMC Code Style
 **[Level: Eclipse Beginner]**
 
@@ -217,7 +223,7 @@ If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please re
 
 ![format 2](https://user-images.githubusercontent.com/44913703/83285432-d1cf8200-a1a3-11ea-860e-cb9fd02fbf95.png)
 
-## Step 13: (Optional for General Public) Pulling New Software
+## Step 13 (Optional for General Public): Pulling New Software
 **[Level: Git/Bitbucket/Eclipse Beginner]**
 
 As IHMC employees update software, you need to pull the new software. You should do this often. When programming new stuff, you should do it several times a day. If just using other stuff you should do it each day you use it. You want to stay up to date with the develop branch. The following instructions show how to stay up to date on develop. Later will show you how to do your own branch and keep it up to date with other code and check new things in.
@@ -248,18 +254,12 @@ As IHMC employees update software, you need to pull the new software. You should
 12. Make sure there are no compile errors. Check the Problems View Tab. Errors will be in red. There will be a lot of warnings. But if any errors, find Jerry to help fix them.
 13. Run what you have been running to make sure it still works as expected. If not, someone's commit may have broken your code. There are ways to revert to old versions that will be described below. For now find someone knowledgeable to help you if you think someone broke things.
 
-## Step 14: Git through Eclipse
-**[Level: Git/Eclipse Expert]**
-
-1. Use [these instructions](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin) to learn more about the Eclipse EGit VCS Plugin.
-2. Follow them the best you can. For IHMC employees, if you find errors on that page, fix them.
-
-## Step 15 (IHMC Employees Only): Additional Setup 
+## Step 14 (IHMC Employees Only): Additional Setup 
 **[Level: Git/Eclipse Intermediate]**
 
 Please follow [this link](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Temporary-Employee-Only-Page) to get additional necessary set up guidelines specifically for IHMC employees.
 
-## Step 16 (Optional): Extra Setup Guidelines 
+## Step 15 (Optional for All): Extra Setup Guidelines 
 **[Level: Git/Eclipse Intermediate]**
 
 Check out the [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines) for more tips and tricks about setting up your software environment.
