@@ -251,7 +251,7 @@ As IHMC employees update software, you need to pull the new software. You should
 ## Step 14: Git through Eclipse
 **[Level: Git/Eclipse Expert]**
 
-1. The instructions here are pretty good: [Eclipse EGit VCS Plugin](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin)
+1. The instructions here are pretty good: [Eclipse EGit VCS Plugin](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin).
 2. Follow them the best you can. For IHMC employees, if you find errors on that page, fix them.
 
 ## Step 15 (Optional) Extra Setup Guidelines 
