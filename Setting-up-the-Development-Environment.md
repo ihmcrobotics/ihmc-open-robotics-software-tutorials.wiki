@@ -2,7 +2,7 @@
 Welcome! The purpose of this page is to set up the first example in your software environment. Let's get started!
 
 ## Step 1: Install Java 8, JavaFX 8, and Eclipse 
-1. If you haven't yet installed Java or Eclipse, please visit [Installing Java and Eclipse]() to get a step-by-step guide before continuing with the next steps.
+1. If you haven't yet installed Java or Eclipse, please visit [Installing Java and Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-Java-and-Eclipse) to get a step-by-step guide before continuing with the next steps.
 
 ## Step 2: Setting up Git
 Open up Eclipse. In the top right corner, click on the "Open Perspective" button:
