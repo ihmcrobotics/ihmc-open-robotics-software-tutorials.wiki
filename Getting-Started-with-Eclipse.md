@@ -172,6 +172,20 @@ Make sure there are no compile errors. Check the Problems View Tab in the Java P
 
 ![image (1)](https://user-images.githubusercontent.com/44913703/83181900-24993300-a0eb-11ea-9623-4afc17e76f76.png)
 
+8. (Optional) If you are still having errors, try to configure Gradle on the Windows platform by following [these steps](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle-on-Windows-10). Then, open "Command Prompt" and follow the path into `repository-group`. If you set it up the same way in this guide, run this command to get into `repository-group`.
+
+```sh
+cd repos\repository-group
+```
+
+Then run this command to build the repository. 
+
+```sh
+gradle --info --stacktrace
+``` 
+
+If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please reach out to us with your issue.
+
 ## Step 11: Run SpringFlamingoSimulation and AtlasFlatGroundWalkingTrack
 **[Level: Eclipse Beginner]**
 
@@ -240,3 +254,5 @@ As IHMC employees update software, you need to pull the new software. You should
 1. The instructions here are pretty good: [Eclipse EGit VCS Plugin](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin)
 2. Follow them the best you can. For IHMC employees, if you find errors on that page, fix them.
 
+## Step 15 (Optional) Extra Setup Guidelines 
+Check out the [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines) for more tips and tricks about setting up your software environment.
