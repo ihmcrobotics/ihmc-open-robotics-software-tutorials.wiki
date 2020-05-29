@@ -1,4 +1,5 @@
-## Temporary Employee Only Page Until I Make it in Confluence 
+## Introduction
+The purpose of this page is to place some additional information for software setup that is specific to IHMC employees.
 
 ## Pushing Code onto Bitbucket
 At IHMC, we use Bitbucket for version control of our project repositories. We use Github to mirror the repositories in Bitbucket, but we want to push our work to Bitbucket, not Github. If you are unfamiliar with how to push onto Bitbucket, I invite you to check out [this link](https://confluence.atlassian.com/bitbucket/push-updates-to-a-repository-221449525.html). 
