@@ -105,7 +105,7 @@ cd eclipse-installer
 ./eclipse-inst
 ```
 5. When the window pops up, choose the first option (Eclipse IDE for Java Developers).
-6. When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. Once that's done, close the "Welcome" tab. Feel free to close the "Task List" and the "Outline" views as well to clear some space on your monitor.
+6. When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace (we recommend FIX) Once that's done, close the "Welcome" tab. Feel free to close the "Task List" and the "Outline" views as well to clear some space on your monitor.
 7. After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select `Lock to Launcher` to be able to easily start Eclipse again. If you skip this step, you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
 
 ### Ubuntu 18.04
