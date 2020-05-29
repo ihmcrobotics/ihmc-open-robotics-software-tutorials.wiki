@@ -2,32 +2,28 @@
 
 Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The purpose of this page is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date/you are running into errors, ask on the #help-desk Slack channel for help. For the general public, if you are using it and anything is out of date/you are running into errors, post an issue on the Github page and we will try to work with you to update it. Let's get started! 
 
-## Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10 Operating System
+## Step 1: Start from a Fresh 64 bit Windows Computer using Ubuntu 18.04
 If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
 
-This guide assumes you use the Windows 10 operating system. There are a few things that are specific to Windows in the setup. If you are using a different operating system, then one of the other setup guides will be a better place to start.
-## Step 2: Install Java JDK and JavaFX 
+This guide assumes you use the Ubuntu 18.04 operating system. There are a few things that are specific to Ubuntu 18.04 in the setup. If you are using a different operating system, then one of the other setup guides will be a better place to start.
+## Step 2: Install Java JDK
 **[Level: Java Beginner]**
 
 **Important note: Without JavaFX, the workspace will not compile.**
-1. Find the download link [here](https://www.azul.com/downloads/zulu-community/?architecture=x86-64-bit&package=jdk). Use the filter options to input the following parameters.
+1. Install OpenJDK. Run the following in a terminal: 
 
-![download](https://user-images.githubusercontent.com/44913703/83281385-a6e22f80-a19d-11ea-85e2-e2d9455c608b.png)
+```sh
+sudo apt-get install openjdk-11-jdk openjfx
+```
+To ensure java was installed, run the following in a terminal:
 
-2. Create a folder called `Java` in Program Files, so the path should be `C:Program Files/Java/`.
+```sh
+java -version
+```
 
-![java folder](https://user-images.githubusercontent.com/44913703/83281719-1fe18700-a19e-11ea-91ab-cde1c92920bc.jpg)
+The java version installed should appear.
 
-3. Now, right click on the Java JDK download and choose "Extract All". Choose the directory just created to unzip into (`C:Program Files/Java/`). 
-
-![extract (2)](https://user-images.githubusercontent.com/44913703/83282514-4fdd5a00-a19f-11ea-8323-9d8d311e1b78.jpg)
-
-## Step 3: Set `JAVA_HOME`
-**[Level: Java Beginner]**
-
-Use [this link](https://javatutorial.net/set-java-home-windows-10) to get steps to set `JAVA_HOME` and ensure it was set up correctly. Do all the steps. The variable value should be the path to your Java JDK directory, which if done the same as in this guide, should be the following.
-
-![java_home (2)](https://user-images.githubusercontent.com/44913703/83282605-77342700-a19f-11ea-91f6-ffbaba8d70fe.jpg)
+This will install OpenJDK and JavaFX on your system which will be fine for running everything in this tutorial. This option will require you to trust some additional certificates during the installation of Eclipse later.
 
 ## Step 4: Install Eclipse 2020-03
 **[Level: Eclipse Beginner]**
