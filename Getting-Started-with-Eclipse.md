@@ -1,6 +1,6 @@
 ## Introduction
 
-Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The intent for this document is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date, ask on the #help-desk Slack channel for help. For the general public, if you are using it and anything is out of date, post an issue on the Github page and we will try to work with you to update it. Let's get started! 
+Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The purpose of this page is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date/you are running into errors, ask on the #help-desk Slack channel for help. For the general public, if you are using it and anything is out of date/you are running into errors, post an issue on the Github page and we will try to work with you to update it. Let's get started! 
 
 ## Step 1: Start from a Fresh 64 bit Windows Computer
 If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
@@ -93,39 +93,42 @@ The code that will be cloned for `repository-group` will be enough to run most t
 ![image2019-3-21_12-35-28](https://user-images.githubusercontent.com/44913703/83173750-fe6d9600-a0de-11ea-9ae0-d5ff06451e75.png)
 
 2. Make the directory on your computer  C:\repos\ Note: If you have a big and fast extra drive at D: or somewhere else, you can also put it there.
-3. Go to the `repsoFind and Click on Repository Group. It should take you here: https://stash.ihmc.us/projects/LIBS/repos/repository-group/browse
-4. Click the Clone button.
+
+3. The IHMC repositories are on both Github and Bitbucket. We push our work to Bitbucket, and then mirror it on Github. Thus, you can clone `repository-group` from either location. To clone from Github, go to [this link](https://github.com/ihmcrobotics/repository-group) and click on the green "Clone or Download" button. Then, click on the boxed button in order to copy the link. 
+
+![repo group](https://user-images.githubusercontent.com/44913703/83205027-09dab480-a113-11ea-981e-4b6d7d144bb8.jpg)
+
+To clone from Bitbucket, go to [this link](https://stash.ihmc.us/projects/LIBS/repos/repository-group/browse) and click on the Clone button. 
 
 ![image2019-3-21_12-50-28](https://user-images.githubusercontent.com/44913703/83173928-3bd22380-a0df-11ea-9e52-a944168abd7d.png)
 
-5. In the box that pops up, highlight the URL and do CTRL-C to copy it.
+In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 ![image2019-3-21_12-52-2](https://user-images.githubusercontent.com/44913703/83173935-3e347d80-a0df-11ea-85f0-a6ee873dd519.png)
 
-8. Go back to Eclipse. Make sure you are still in the Git Perspective. Click on the Clone Git Repository Button
+4. Go back to Eclipse. Make sure you are still in the Git Perspective. Click on the Clone Git Repository Button.
 
 ![image2019-3-21_12-39-32](https://user-images.githubusercontent.com/44913703/83179654-e77f7180-a0e7-11ea-9313-ac63a8bc5ae9.png)
 
-9. Fill in your stash username and password. Click on the store in secure store button Hit Next.
+5. A pop-up window should show up with the address to the repo already populated (If not, paste the URL copied into the URI blank in the `Location` block). Note that you can leave the `Authentication` block blank since the repository is public. Hit Next.
 
 ![image2019-3-21_12-54-50](https://user-images.githubusercontent.com/44913703/83179675-f0704300-a0e7-11ea-9893-15a22a489c7f.png)
 
-10. Set the local directory to C:\repos\repository-group. Hit Finish.  repository-group should load on your computer. 
+6. Set the local directory to C:\repos\repository-group. Hit Finish.  repository-group should load on your computer. 
 
 ![image2019-3-21_12-56-25](https://user-images.githubusercontent.com/44913703/83179733-07af3080-a0e8-11ea-9e0c-bed5862c6f8e.png)
 
-11. Go back to your browser and back to the stash.ihmc.us page. Click on Repositories→View All Public Repositories again and this time find IHMC Open Source Libraries / IHMC Open Robotics Software. It will send you [here](https://stash.ihmc.us/projects/LIBS/repos/ihmc-open-robotics-software/browse).
-12. Click on the clone button as above and CTRL-C [this URL](https://stash.ihmc.us/scm/libs/ihmc-open-robotics-software.git).
-13. Go back to Eclipse. Make sure you are still in the Git Perspective. Click on the Clone Git Repository Button. The info should be automatically entered. Your stash user name and password should still be filled in. Click Next twice.
+7. Now we need to clone the IHMC Open Robotics Software. To clone from Github, go to [this link] and follow the same steps as above to clone. To clone from Bitbucket, go to [this](https://stash.ihmc.us/projects/LIBS/repos/ihmc-open-robotics-software/browse) and follow the same steps as above to clone. 
+8. Go back to Eclipse. Make sure you are still in the Git Perspective. Click on the Clone Git Repository Button. The info should be automatically entered. Click Next twice.
 
 ![second final git](https://user-images.githubusercontent.com/44913703/83180485-1b0ecb80-a0e9-11ea-9250-2233f61b0ee9.jpg)
 
-14. Change the location to C:\repos\repository-group\ihmc-open-robotics-software. Click Finish. The software will be pulled. There is quite a bit, so be patient. It'll take about ten minutes to load it all.
+9. Change the location to C:\repos\repository-group\ihmc-open-robotics-software. Click Finish. The software will be pulled. There is quite a bit, so be patient. It'll take about ten minutes to load it all.
 
 ![final git](https://user-images.githubusercontent.com/44913703/83180522-2b26ab00-a0e9-11ea-8035-697bb03cc3a1.jpg)
 
 ## Step 9: Import Gradle Project
-Anytime you clone a repo or import new code, you need to import gradle project so that Eclipse knows about your code and sets up everything nicely. A ton of things go on behind the scenes and several people spent a lot of time making the magic happen.
+Anytime you clone a repo or import new code, you need to import gradle project so that Eclipse knows about your code and sets up everything nicely. 
 
 1. Run Eclipse. In Eclipse, go to File→Import → Gradle → Existing Gradle Project. Click Next. Click Next if the Gradle Welcome Page shows up.
 
@@ -141,8 +144,8 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 
 ![gradle 3](https://user-images.githubusercontent.com/44913703/83181450-873dff00-a0ea-11ea-8cac-fafac027f300.jpg)
 
-5. Click Next. This will process the various Gradle files, jar files, and figure out the directory structure. Then click Finish. This will import the Gradle projects. These steps each take a few minutes. Be patient and count your blessings that you don't have to understand what is going on right now.
-6. Wait until all of the Eclipse messages in the lower right of the Eclipse screen are done. It will do some synchronizing, etc. Be patient. If there are any errors, find Jerry to help fix them.
+5. Click Next. This will process the various Gradle files, jar files, and figure out the directory structure. Then click Finish. This will import the Gradle projects. These steps each take a few minutes. It will take a little while the first time you refresh the Gradle because it is downloading all the JARs necessary and configuring all the dependencies to put the project together. 
+6. Wait until all of the Eclipse messages in the lower right of the Eclipse screen are done. It will do some synchronizing, etc. Be patient. 
 7. Compile the Code. (Project→Build All or CTRL-B). Give it a few minutes to finish compiling. 
 Make sure there are no compile errors. Check the Problems View Tab in the Java Perspective Window of Eclipse (Window->Perspective→Open Perspective→Other... Java(default) and Open.  Or click the J Java button on the top right of the screen.) Errors will be in red. There will be a lot of warnings. But if any errors, find Jerry to help fix them.
 8. If you face the following errors, go to Windows→Preference→Java→Installed JREs and change the location.  
@@ -159,13 +162,12 @@ Make sure there are no compile errors. Check the Problems View Tab in the Java P
 
 5. Push the Simulate button to have it simulate. Hit stop. Then play. Play around with the interface. X it out when done.
 6. To change view in the viewport. Left click to and move the mouse to rotate the model and right click to rotate the camera. Press the mouse wheel and move the mouse up or down to zoom in or out.
-
-![image2019-3-22_9-22-53](https://user-images.githubusercontent.com/44913703/83182138-7e016200-a0eb-11ea-96ac-c7b18d0b69df.png)
-
 7. Play around with plotting variables. Click and drag them from the variable list to a graph window to plot a variable. 8. Double click on the graph to change plotting parameters for the graph.
 9. Open AtlasFlatGroundWalkingTrack.java. Run it as a Java application. Select a robot config when prompted. Search for the YoVariable walkCSG and set it to true (1.0). Hit the simulate button and watch it walk.
 
-## Step 11: Import Java Code Style Format
+![image2019-3-22_9-22-53](https://user-images.githubusercontent.com/44913703/83182138-7e016200-a0eb-11ea-96ac-c7b18d0b69df.png)
+
+## Step 11 (Optional for General Public): Apply IHMC Code Style
 1. Run Eclipse if it isn't running.
 2. Open the Preferences Window (Window→Preferences).
 3. Go to Java→Code Style→Formatter.
@@ -178,7 +180,7 @@ Make sure there are no compile errors. Check the Problems View Tab in the Java P
 ![image2019-3-22_9-30-53](https://user-images.githubusercontent.com/44913703/83183754-fc5f0380-a0ed-11ea-86ac-a8e2b5266235.png)
 
 ## Step 12: Pulling New Software
-As people update software, you need to pull the new software. You should do this often. When programming new stuff, you should do it several times a day. If just using other stuff you should do it each day you use it. You want to stay up to date with the develop branch. The following instructions show how to stay up to date on develop. Later will show you how to do your own branch and keep it up to date with other code and check new things in.
+As IHMC employees update software, you need to pull the new software. You should do this often. When programming new stuff, you should do it several times a day. If just using other stuff you should do it each day you use it. You want to stay up to date with the develop branch. The following instructions show how to stay up to date on develop. Later will show you how to do your own branch and keep it up to date with other code and check new things in.
 
 1. In Eclipse, open the Git  perspective (Button in the top right corner).
 2. Under the Git Repositories tab is listed all your open repositories. 
