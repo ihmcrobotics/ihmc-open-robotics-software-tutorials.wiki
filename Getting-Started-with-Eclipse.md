@@ -6,7 +6,9 @@ Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for t
 If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
 ## Step 2: Use Windows 10 Operating System
 This guide assumes you use the Windows 10 operating system. There are a few things that are specific to Windows in the setup. If you are using a different operating system, then one of the other setup guides will be a better place to start.
-## Step 3: Install Java JDK and JavaFX
+## Step 3: Install Java JDK and JavaFX 
+**[Level: Java Beginner]**
+
 **Important note: Without JavaFX, the workspace will not compile.**
 1. Find the download link [here](https://www.azul.com/downloads/zulu-community/?architecture=x86-64-bit&package=jdk). Use the filter options to input the following parameters.
 
@@ -21,12 +23,15 @@ This guide assumes you use the Windows 10 operating system. There are a few thin
 ![extract (2)](https://user-images.githubusercontent.com/44913703/83282514-4fdd5a00-a19f-11ea-8323-9d8d311e1b78.jpg)
 
 ## Step 4: Set `JAVA_HOME`
+**[Level: Java Beginner]**
 
 Use [this link](https://javatutorial.net/set-java-home-windows-10) to get steps to set `JAVA_HOME` and ensure it was set up correctly. Do all the steps. The variable value should be the path to your Java JDK directory, which if done the same as in this guide, should be the following.
 
 ![java_home (2)](https://user-images.githubusercontent.com/44913703/83282605-77342700-a19f-11ea-91f6-ffbaba8d70fe.jpg)
 
 ## Step 5: Install Eclipse 2020-03
+**[Level: Eclipse Beginner]**
+
 Eclipse is an IDE (Integrated Development Environment). It is where you write and launch Java code. It has some nice plugins that allow you to do just about everything you need from Eclipse itself and rarely need to do anything from outside of Eclipse. This guide tries to do everything it can from inside Eclipse when possible.
 
 1. Go to the Eclipse [Download page](https://www.eclipse.org/downloads/).
@@ -60,10 +65,14 @@ Click on Launch when it is done. It will ask you for a workspace location. Type 
 A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. But for now, X out of it, or click the Workbench arrow to get into eclipse. Exit Eclipse for now. We'll get back to it in a bit. Find the Eclipse launching icon, right click on it, and pin it to the taskbar on the bottom of your screen so you can quickly launch it later.
 
 ## Step 6: Make Changes for Long Paths in Windows
+**[Level: Java Intermediate]**
+
 1. Follow the instructions #1 and #2 at [Long Paths in Windows](https://confluence.ihmc.us/display/HOWTO/Long+Paths+in+Windows).
 2. Reboot to make sure all changes have taken place.
 
 ## Step 7: Fix Some Eclipse Settings
+**[Level: Java Intermediate]**
+
 Some of these settings are required to do anything. Some will make your life easier. 
 
 1. Exit Eclipse if it is running.
@@ -84,6 +93,8 @@ Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these d
 ![warnings](https://user-images.githubusercontent.com/44913703/83283589-14dc2600-a1a1-11ea-88f4-f69c11b2809d.jpg)
 
 ## Step 8: Clone IHMC Code Repositories
+**[Level: Git/Bitbucket Beginner]**
+
 In this guide, we will do everything under a `repository-group`. The only purpose of the `repository-group` is to make it easy to get all the projects set up nicely. There is no actual code in repository-group. It sets up the framework for installing code from other repositories underneath it. The Gradle script for `repository-group` will clone necessary repositories for the projects beneath it and bundle them together cohesively. In other words, other projects will be cloned within `repository-group` and will then be treated as one code base in Eclipse. 
 
 The code that will be cloned for `repository-group` will be enough to run most things. However, if you start to develop on a lot of projects at that point you will need to become more of an expert in git, repositories, etc. For now, do the following.
@@ -128,6 +139,8 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 ![open source 2](https://user-images.githubusercontent.com/44913703/83284242-178b4b00-a1a2-11ea-8665-7e93591adf52.jpg)
 
 ## Step 9: Specify Gradle Version 
+**[Level: Eclipse Beginner]**
+
 Anytime you clone a repo or import new code, you need to import gradle project so that Eclipse knows about your code and sets up everything nicely. 
 
 1. Open the preferences dialog using the menus: Window -> Preferences, then go to Gradle section and select the version 5.6.4.
@@ -137,6 +150,8 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 2. Finish by selecting "Apply and Close".
 
 ## Step 10: Import the Project
+**[Level: Eclipse Beginner]**
+
 1. Run Eclipse. In Eclipse, go to File→Import → Gradle → Existing Gradle Project. Click Next. Click Next if the Gradle Welcome Page shows up.
 
 ![gradle exist](https://user-images.githubusercontent.com/44913703/83284500-515c5180-a1a2-11ea-9860-ce70fcbf302d.jpg)
@@ -158,6 +173,8 @@ Make sure there are no compile errors. Check the Problems View Tab in the Java P
 ![image (1)](https://user-images.githubusercontent.com/44913703/83181900-24993300-a0eb-11ea-9623-4afc17e76f76.png)
 
 ## Step 11: Run SpringFlamingoSimulation and AtlasFlatGroundWalkingTrack
+**[Level: Eclipse Beginner]**
+
 1. If Eclipse is not running, start it up.
 2. Make sure you are in the Java Perspective Window of Eclipse. (Again, Window→Perspective→Open Perspective→Other... Java(default) and Open.  Or click the J Java button on the top right of the screen.)
 3. Open SpringFlamingoSimulation.java. Easiest is CTRL-Shift-T and search for it and open it. Or you can do Navigate→Type and search for it.
@@ -173,6 +190,8 @@ Make sure there are no compile errors. Check the Problems View Tab in the Java P
 ![atlas](https://user-images.githubusercontent.com/44913703/83279521-d8a5c700-a19a-11ea-8222-a59f47ef6773.jpg)
 
 ## Step 12 (Optional for General Public): Apply IHMC Code Style
+**[Level: Eclipse Beginner]**
+
 1. Run Eclipse if it isn't running.
 2. Open the Preferences Window (Window→Preferences).
 3. Go to Java→Code Style→Formatter.
@@ -185,6 +204,8 @@ Make sure there are no compile errors. Check the Problems View Tab in the Java P
 ![format 2](https://user-images.githubusercontent.com/44913703/83285432-d1cf8200-a1a3-11ea-860e-cb9fd02fbf95.png)
 
 ## Step 13: (Optional for General Public) Pulling New Software
+**[Level: Git/Bitbucket/Eclipse Beginner]**
+
 As IHMC employees update software, you need to pull the new software. You should do this often. When programming new stuff, you should do it several times a day. If just using other stuff you should do it each day you use it. You want to stay up to date with the develop branch. The following instructions show how to stay up to date on develop. Later will show you how to do your own branch and keep it up to date with other code and check new things in.
 
 1. In Eclipse, open the Git  perspective (Button in the top right corner).
@@ -195,7 +216,7 @@ As IHMC employees update software, you need to pull the new software. You should
 
 4. The first time you do this for each repository, drop down When pulling: Rebase, click the "Configure upstream for push and pull" check box, and hit Finish.
 
-![format 4](https://user-images.githubusercontent.com/44913703/83285531-fa577c00-a1a3-11ea-8ef9-34804cb04df9.png)
+![pull software](https://user-images.githubusercontent.com/44913703/83285994-da748800-a1a4-11ea-989b-e3955788d49a.png)
 
 5. A window will pop up showing the results. For IHMC employees, if there are any errors mentioned, message in the #help-desk Slack channel. For general public, post a new issue on Github and we will try to help.
 6. Repeat for all of the listed repositories.
@@ -214,6 +235,8 @@ As IHMC employees update software, you need to pull the new software. You should
 13. Run what you have been running to make sure it still works as expected. If not, someone's commit may have broken your code. There are ways to revert to old versions that will be described below. For now find someone knowledgeable to help you if you think someone broke things.
 
 ## Step 14: Git through Eclipse
+**[Level: Git/Eclipse Expert]**
+
 1. The instructions here are pretty good: [Eclipse EGit VCS Plugin](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin)
 2. Follow them the best you can. For IHMC employees, if you find errors on that page, fix them.
 
