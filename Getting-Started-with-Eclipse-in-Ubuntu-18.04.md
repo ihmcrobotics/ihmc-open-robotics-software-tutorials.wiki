@@ -6,14 +6,15 @@ Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for t
 If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
 
 This guide assumes you use the Ubuntu 18.04 operating system. There are a few things that are specific to Ubuntu 18.04 in the setup. If you are using a different operating system, then one of the other setup guides will be a better place to start.
-## Step 2: Install Java JDK
-**[Level: Java Beginner]**
 
+## Step 2: Install Java JDK and JavaFX
+**[Level: Java Beginner]**
 **Important note: Without JavaFX, the workspace will not compile.**
+
 1. Install OpenJDK. Run the following in a terminal: 
 
 ```sh
-sudo apt-get install openjdk-11-jdk openjfx
+sudo apt-get install openjdk-8-jdk openjfx
 ```
 To ensure java was installed, run the following in a terminal:
 
@@ -22,8 +23,6 @@ java -version
 ```
 
 The java version installed should appear.
-
-This will install OpenJDK and JavaFX on your system which will be fine for running everything in this tutorial. This option will require you to trust some additional certificates during the installation of Eclipse later.
 
 ## Step 4: Install Eclipse 2020-03
 **[Level: Eclipse Beginner]**
