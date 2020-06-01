@@ -131,13 +131,19 @@ Some of these settings are required to do anything. Some will make your life eas
 1. Exit Eclipse if it is running.
 2. Edit the -Xms and -Xmx lines in your [eclipse installation directory]/eclipse.ini file (If installed as described above, C:/eclipse/java-2020-03/eclipse/eclipse.ini for Windows 10 and ~/eclipse/java-2020-03/eclipse.ini for Ubuntu 16.04/18.04). 
 
+For Windows:
+
 ![eclipse folder](https://user-images.githubusercontent.com/44913703/83283367-bc0c8d80-a1a0-11ea-8258-f0b776cac160.jpg)
+
+For Ubuntu 16.04/18.04:
+
+![ubuntu eclipse](https://user-images.githubusercontent.com/44913703/83423768-11d77480-a3f1-11ea-83a7-b8d11269c944.png)
 
 Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these depending on RAM capacity, 1g and 4g are good for computers with 16GB of RAM). This will give Eclipse more memory to work with.
 
 ![config settings](https://user-images.githubusercontent.com/44913703/83283424-d21a4e00-a1a0-11ea-8da8-084a4f562a30.jpg)
 
-3. Start Eclipse. Go to Window→Preferences Select the General→Workspace tab. Set the text file encoding to UTF-8 and the New text file line delimiter to Other: Unix.
+3. (Windows Only) Start Eclipse. Go to Window→Preferences Select the General→Workspace tab. Set the text file encoding to UTF-8 and the New text file line delimiter to Other: Unix.
 
 ![edit](https://user-images.githubusercontent.com/44913703/83283531-f7a75780-a1a0-11ea-9bdd-31b71f9549c2.jpg)
 
