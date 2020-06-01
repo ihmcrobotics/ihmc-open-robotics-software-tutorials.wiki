@@ -1,7 +1,7 @@
 * [Setting Up Your Workspace](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-Up-Your-Workspace) 
   * [Getting Started with Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse)
   * [Employee Only Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Employee-Only-Setup-Guidelines)
-  * [Installing and Setting Up Gradle on Windows 10](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle-on-Windows-10)
+  * [Installing and Setting Up Gradle](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle)
   * [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines)
 * [Whole Body Controller Core Introduction](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Whole-Body-Controller-Core-Introduction)
   * [Setting up the Development Environment](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-up-the-Development-Environment)
