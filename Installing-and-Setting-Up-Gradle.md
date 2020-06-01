@@ -1,5 +1,5 @@
 ## Introduction 
-Welcome! The purpose of this page is to give a step-by-step guide to set up Gradle on a Windows 10. 
+Welcome! The purpose of this page is to give a step-by-step guide to set up Gradle with a Windows 10, Ubuntu 16.04, or Ubuntu 18.04 operating system. 
 
 ## Setting Up Gradle on Windows 10
 
@@ -34,3 +34,38 @@ Welcome! The purpose of this page is to give a step-by-step guide to set up Grad
 Ensure you did all the steps correctly. If you are still have issues, post an issue on the Github page and we will try to assist you. If it shows this message (the version of the Gradle), then it was configured correctly. Congrats! You are all set.
 
 ![term correct](https://user-images.githubusercontent.com/44913703/83297821-df433700-a1b8-11ea-95f4-b8756a3fb809.jpg)
+
+## Setting Up Gradle on Ubuntu 16.04/18.04
+
+1. SDKMAN! is a tool for managing parallel versions of multiple software development kits on most Unix-based systems. Install SDKMAN! using the following commands in a terminal:
+
+'''sh 
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+'''
+
+Run the following command in a terminal to ensure installation succeeded. 
+
+'''sh
+sdk version
+'''
+
+If all went well, the version should be displayed like so.
+
+![sdkman](https://user-images.githubusercontent.com/44913703/83425371-359bba00-a3f3-11ea-984c-78c273bbe637.png)
+
+2. To install Gradle, run the following command in a terminal:
+
+'''sh
+sdk install gradle 5.6.4
+'''
+
+Run the following command in a terminal to ensure installation succeeded. 
+
+'''sh
+gradle version
+'''
+
+If all went well, the version should be displayed like so.
+
+![gradle](https://user-images.githubusercontent.com/44913703/83425555-7f84a000-a3f3-11ea-8be5-bcbe4802e54a.png)
