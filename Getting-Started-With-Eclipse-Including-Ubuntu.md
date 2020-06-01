@@ -106,15 +106,16 @@ cd eclipse-installer
 ./eclipse-inst
 ```
 5. When the window pops up, choose the first option (Eclipse IDE for Java Developers).
-6. When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. For the general public, we recommend `/home/YourUsername/eclipse-workspace`. For IHMC employees, we recommend `~/tools/eclipse/workspace`. 
+6. When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. We recommend `/home/YourUsername/eclipse-workspace`.
 7. A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. Feel free to close the "Welcome", "Task List" and the "Outline" views as well to clear some space on your monitor.
 7. After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select `Lock to Launcher` to be able to easily start Eclipse again. If you skip this step, you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
 
 ### Ubuntu 18.04
 1. Open "Ubuntu Software" and search for Eclipse. Ensure you choose "Eclipse IDE for Software Developers" and install the application. 
 2. Once installed, launch the application. 
-3. You can right click the icon in the dock/launcher and select `Add to Favorites` to be able to easily start Eclipse again. If you skip this step, you can run Eclipse by clicking on "Activities" in the top left of your computer and search "Eclipse". Click on the icon to launch. 
-4. A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. But for now, X out of it, or click the Workbench arrow to get into eclipse. Exit Eclipse for now. We'll get back to it in a bit. Find the Eclipse launching icon, right click on it, and pin it to the taskbar on the bottom of your screen so you can quickly launch it later.
+3. When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. We recommend `/home/YourUsername/eclipse-workspace`.
+4. A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. Feel free to close the "Welcome", "Task List" and the "Outline" views as well to clear some space on your monitor.
+5. After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select `Add to Favorites` to be able to easily start Eclipse again. If you skip this step, you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
 
 ## Step 5 (Windows Only): Make Changes for Long Paths in Windows
 **[Level: Java Intermediate]**
