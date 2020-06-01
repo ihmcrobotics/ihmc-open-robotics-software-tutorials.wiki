@@ -15,8 +15,14 @@ In order to install some of the closed source software, you need to have your St
 2. If that file does not exist, create it.
 3. Add the line: artifactoryUsername=jpratt (substituting your username) and the line artifactoryPassword=password (substituting your password).
 
-### Ubuntu 18.04
+### Ubuntu 16.04/18.04
+1. Navigate to your user home directory. 
+2. Show hidden files using the command `ls -a`. Ensure the existence of the file ~/.gradle/gradle.properties. This file's settings will override project and system level settings.
+3. Though most IHMC software is freely available, the proprietary parts will require an IHMC Crowd account. To authenticate, the ihmc-build plugin loads these credentials as Gradle properties. Set them:
 
+`artifactoryUsername=<your_crowd_username>`
+
+`artifactoryPassword=<your_crowd_password>`
 
 ## Running the Atlas "Whole Enchilada" Simulation
 1. Clone the additional following repositories. Make sure to put them all in the `repository-group` location: [ihmc-internal-software](https://stash.ihmc.us/scm/icsl/ihmc-internal-software.git), [impulse-series-4-controller](https://stash.ihmc.us/scm/icsl/impulse-series-4-controller.git), [atlas-hardware-drivers](https://stash.ihmc.us/scm/icsl/atlas-hardware-drivers.git), and [atlas-user-interface](https://stash.ihmc.us/scm/icsl/atlas-user-interface.git). For reference on how to clone the repositories and put them in the `repository-group` location, reference [Getting Started with Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse).
