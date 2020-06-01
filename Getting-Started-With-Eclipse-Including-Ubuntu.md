@@ -43,16 +43,17 @@ sudo apt-get install openjdk-8-jdk openjfx
 sudo apt install openjdk-8-jdk
 sudo apt install openjdk-8-source
 ```
-2. Install JavaFX 8 by running the following in a terminal.
 
-```sh
-sudo apt install libopenjfx-java=8u161-b12-1ubuntu2 libopenjfx-java-doc=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 openjfx=8u161-b12-1ubuntu2 openjfx-source=8u161-b12-1ubuntu2
-```
-3. You may need to purge your existing OpenJFX installation. Do so by running the following in a terminal. 
+2. If you already have a version of JavaFX installed that isn't JavaFX 8, you may need to purge your existing OpenJFX installation. Do so by running the following in a terminal. 
 
 ```sh
 sudo apt purge openjfx*
 sudo apt purge libopenjfx*
+```
+3. Install JavaFX 8 by running the following in a terminal.
+
+```sh
+sudo apt install libopenjfx-java=8u161-b12-1ubuntu2 libopenjfx-java-doc=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 openjfx=8u161-b12-1ubuntu2 openjfx-source=8u161-b12-1ubuntu2
 ```
 
 ## Step 3: Install Eclipse 2020-03
