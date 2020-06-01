@@ -1,6 +1,9 @@
 ## Introduction
 The purpose of this page is to place some additional information for software setup that is specific to IHMC employees.
 
+## Setting Up Git (TODO)
+View this link(https://confluence.ihmc.us/display/HOWTO/Git) for guidance on setting up git for easy usage.
+
 ## Pushing Code onto Bitbucket
 At IHMC, we use Bitbucket for version control of our project repositories. We use Github to mirror the repositories in Bitbucket, but we want to push our work to Bitbucket, not Github. If you are unfamiliar with how to push onto Bitbucket, I invite you to check out [this link](https://confluence.atlassian.com/bitbucket/push-updates-to-a-repository-221449525.html). 
 
