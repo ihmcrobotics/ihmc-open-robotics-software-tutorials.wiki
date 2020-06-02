@@ -119,13 +119,13 @@ cd eclipse-installer
 4. A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. Feel free to close the "Welcome", "Task List" and the "Outline" views as well to clear some space on your monitor.
 5. After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select `Add to Favorites` to be able to easily start Eclipse again. If you skip this step, you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
 
-## Step 5 (Windows Only): Make Changes for Long Paths in Windows
+## Step 4 (Windows Only): Make Changes for Long Paths in Windows
 **[Level: Java Intermediate]**
 
 1. Follow the instructions #1 and #2 at [Long Paths in Windows](https://confluence.ihmc.us/display/PUBLIC/Long+Paths+in+Windows).
 2. Reboot to make sure all changes have taken place.
 
-## Step 6: Fix Some Eclipse Settings
+## Step 5: Fix Some Eclipse Settings
 **[Level: Java Intermediate]**
 
 Some of these settings are required to do anything. Some will make your life easier. 
@@ -157,7 +157,7 @@ Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these d
 
 ![efxclipse](https://user-images.githubusercontent.com/44913703/83551624-305f6d80-a4ce-11ea-8a7a-34ffc44bd9bd.png)
 
-## Step 7: Clone IHMC Code Repositories
+## Step 6: Clone IHMC Code Repositories
 **[Level: Git/Bitbucket Beginner]**
 
 In this guide, we will do everything under a `repository-group`. The only purpose of the `repository-group` is to make it easy to get all the projects set up nicely. There is no actual code in repository-group. It sets up the framework for installing code from other repositories underneath it. The Gradle script for `repository-group` will clone necessary repositories for the projects beneath it and bundle them together cohesively. In other words, other projects will be cloned within `repository-group` and will then be treated as one code base in Eclipse. 
@@ -203,7 +203,7 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 ![open source 2](https://user-images.githubusercontent.com/44913703/83284242-178b4b00-a1a2-11ea-8665-7e93591adf52.jpg)
 
-## Step 8: Specify Gradle Version 
+## Step 7: Specify Gradle Version 
 **[Level: Eclipse Beginner]**
 
 Anytime you clone a repo or import new code, you need to import gradle project so that Eclipse knows about your code and sets up everything nicely. 
@@ -214,7 +214,7 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 
 2. Finish by selecting "Apply and Close".
 
-## Step 9: Import the Project
+## Step 8: Import the Project
 **[Level: Eclipse Beginner]**
 
 1. Run Eclipse. In Eclipse, go to File→Import → Gradle → Existing Gradle Project. Click Next. Click Next if the Gradle Welcome Page shows up.
@@ -251,7 +251,7 @@ gradle --info --stacktrace
 
 If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please reach out to us with your issue.
 
-## Step 10: Run SpringFlamingoSimulation and AtlasFlatGroundWalkingTrack
+## Step 9: Run SpringFlamingoSimulation and AtlasFlatGroundWalkingTrack
 **[Level: Eclipse Beginner]**
 
 1. If Eclipse is not running, start it up.
@@ -268,13 +268,13 @@ If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please re
 
 ![atlas](https://user-images.githubusercontent.com/44913703/83279521-d8a5c700-a19a-11ea-8222-a59f47ef6773.jpg)
 
-## Step 11: Git through Eclipse
+## Step 10: Git through Eclipse
 **[Level: Git/Eclipse Expert]**
 
 1. Use [these instructions](https://confluence.ihmc.us/display/PUBLIC/Eclipse+EGit+VCS+Plugin) to learn more about the Eclipse EGit VCS Plugin.
 2. Follow them the best you can. For IHMC employees, if you find errors on that page, fix them.
 
-## Step 12 (Optional for General Public): Apply IHMC Code Style
+## Step 11 (Optional for General Public): Apply IHMC Code Style
 **[Level: Eclipse Beginner]**
 
 1. Run Eclipse if it isn't running.
@@ -288,7 +288,7 @@ If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please re
 
 ![format 2](https://user-images.githubusercontent.com/44913703/83285432-d1cf8200-a1a3-11ea-860e-cb9fd02fbf95.png)
 
-## Step 13 (Optional for General Public): Pulling New Software
+## Step 12 (Optional for General Public): Pulling New Software
 **[Level: Git/Bitbucket/Eclipse Beginner]**
 
 As IHMC employees update software, you need to pull the new software. You should do this often. When programming new stuff, you should do it several times a day. If just using other stuff you should do it each day you use it. You want to stay up to date with the develop branch. The following instructions show how to stay up to date on develop. Later will show you how to do your own branch and keep it up to date with other code and check new things in.
@@ -319,12 +319,12 @@ As IHMC employees update software, you need to pull the new software. You should
 12. Make sure there are no compile errors. Check the Problems View Tab. Errors will be in red. There will be a lot of warnings. But if any errors, find Jerry to help fix them.
 13. Run what you have been running to make sure it still works as expected. If not, someone's commit may have broken your code. There are ways to revert to old versions that will be described below. For now find someone knowledgeable to help you if you think someone broke things.
 
-## Step 14 (IHMC Employees Only): Additional Setup 
+## Step 13 (IHMC Employees Only): Additional Setup 
 **[Level: Git/Eclipse Intermediate]**
 
 Please follow [this link](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Temporary-Employee-Only-Page) to get additional necessary set up guidelines specifically for IHMC employees.
 
-## Step 15 (Optional for All): Extra Setup Guidelines 
+## Step 14 (Optional for All): Extra Setup Guidelines 
 **[Level: Git/Eclipse Intermediate]**
 
 Check out the [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines) for more tips and tricks about setting up your software environment.
