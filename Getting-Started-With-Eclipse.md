@@ -1,6 +1,6 @@
 ## Introduction
 
-Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The purpose of this page is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date/you are running into errors, ask on the #help-desk Slack channel for help. For the general public, if you are using it and anything is out of date/you are running into errors, post an issue on the Github page and we will try to work with you to update it. Let's get started with installation! 
+Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The purpose of this page is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date/you are running into errors, ask on the #help-desk Slack channel for help. For the general public, if you are using it and anything is out of date/you are running into errors, email us at robotsupport@ihmc.us and we will try to work with you to update it. Let's get started with installation! 
 
 ## Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04 Operating System
 If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
@@ -249,7 +249,7 @@ Then run this command to build the repository.
 gradle --info --stacktrace
 ``` 
 
-If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please reach out to us with your issue.
+If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please reach out to us at robotsupport@ihmc.us with your issue.
 
 ## Step 9: Run SpringFlamingoSimulation and AtlasFlatGroundWalkingTrack
 **[Level: Eclipse Beginner]**
@@ -303,7 +303,7 @@ As IHMC employees update software, you need to pull the new software. You should
 
 ![pull software](https://user-images.githubusercontent.com/44913703/83285994-da748800-a1a4-11ea-989b-e3955788d49a.png)
 
-5. A window will pop up showing the results. For IHMC employees, if there are any errors mentioned, message in the #help-desk Slack channel. For general public, post a new issue on Github and we will try to help.
+5. A window will pop up showing the results. For IHMC employees, if there are any errors mentioned, message in the #help-desk Slack channel. For general public, email us at robotsupport@ihmc.us and we will try to help.
 6. Repeat for all of the listed repositories.
 7. Go to the Java Perspective in Eclipse (Button in top right corner).
 8. Find the Package Explorer Tab. If you can't find it, it might not be open. Do Window→Show View→Package Explorer.
