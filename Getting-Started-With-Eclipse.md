@@ -5,7 +5,8 @@ Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for t
 ## Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04 Operating System
 If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
 
-This guide assumes you use the Windows 10, Ubuntu 16.04, or Ubuntu 18.04 operating system. There are a few things that are specific to these operating systems in the setup. If you are using a different operating system, then one of the other setup guides will be a better place to start.
+This guide assumes you use the Windows 10, Ubuntu 16.04, or Ubuntu 18.04 operating system. There are a few things that are specific to these operating systems in the setup. 
+
 ## Step 2: Install Java JDK and JavaFX 
 **[Level: Java Beginner]**
 
