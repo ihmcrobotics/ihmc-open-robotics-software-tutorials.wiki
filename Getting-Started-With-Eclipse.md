@@ -53,8 +53,8 @@ sudo apt purge libopenjfx*
 3. Install JavaFX 8 by running the following in a terminal. The second command will prevent Ubuntu from automatically updating JavaFX to version 11.
 
 ```sh
-apt install openjfx=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 libopenjfx-java=8u161-b12-1ubuntu2
-apt-mark hold openjfx libopenjfx-jni libopenjfx-java
+sudo apt install openjfx=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 libopenjfx-java=8u161-b12-1ubuntu2
+sudo apt-mark hold openjfx libopenjfx-jni libopenjfx-java
 ```
 
 **Note: For Ubuntu 18.04, there is another necessary step to get JavaFX to properly work in Eclipse, but that step comes later in this guide after the installation of Eclipse.**
