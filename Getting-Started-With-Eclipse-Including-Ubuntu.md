@@ -120,7 +120,7 @@ cd eclipse-installer
 ## Step 5 (Windows Only): Make Changes for Long Paths in Windows
 **[Level: Java Intermediate]**
 
-1. Follow the instructions #1 and #2 at [Long Paths in Windows](https://confluence.ihmc.us/display/HOWTO/Long+Paths+in+Windows).
+1. Follow the instructions #1 and #2 at [Long Paths in Windows](https://confluence.ihmc.us/display/PUBLIC/Long+Paths+in+Windows).
 2. Reboot to make sure all changes have taken place.
 
 ## Step 6: Fix Some Eclipse Settings
@@ -184,7 +184,7 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 ![repo group 2](https://user-images.githubusercontent.com/44913703/83283912-9633b880-a1a1-11ea-9749-c2a71c3e69dc.jpg)
 
-6. Set the local directory to C:\repos\repository-group. Hit Finish.  repository-group should load on your computer. 
+6. Set the local directory to C:\repos\repository-group for Windows and ~\repos\repository-group for Ubuntu 16.04/18.04. Hit Finish.  repository-group should load on your computer. 
 
 ![repo group down](https://user-images.githubusercontent.com/44913703/83284135-eca0f700-a1a1-11ea-9a00-ed0fa7d29915.png)
 
@@ -265,7 +265,7 @@ If you receive a "BUILD SUCCESSFUL", you should be good to go. If not, please re
 ## Step 11: Git through Eclipse
 **[Level: Git/Eclipse Expert]**
 
-1. Use [these instructions](https://confluence.ihmc.us/display/HOWTO/Eclipse+EGit+VCS+Plugin) to learn more about the Eclipse EGit VCS Plugin.
+1. Use [these instructions](https://confluence.ihmc.us/display/PUBLIC/Eclipse+EGit+VCS+Plugin) to learn more about the Eclipse EGit VCS Plugin.
 2. Follow them the best you can. For IHMC employees, if you find errors on that page, fix them.
 
 ## Step 12 (Optional for General Public): Apply IHMC Code Style
