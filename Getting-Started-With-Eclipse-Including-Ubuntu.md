@@ -101,11 +101,11 @@ Choose "Yes" and go to the place you extracted the Java JDK download into (`C:Pr
 
 ```
 cd ~/Downloads
-tar -xf eclipse-inst-linux64.tar.gz
+tar -zxf eclipse-inst-linux64.tar.gz
 cd eclipse-installer
 ./eclipse-inst
 ```
-5. When the window pops up, choose the first option (Eclipse IDE for Java Developers).
+5. When the window pops up, choose the first option (Eclipse IDE for Java Developers). Choose "Install". After installation, click "Launch".
 6. When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. We recommend `/home/YourUsername/eclipse-workspace`.
 7. A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. Feel free to close the "Welcome", "Task List" and the "Outline" views as well to clear some space on your monitor.
 7. After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select `Lock to Launcher` to be able to easily start Eclipse again. If you skip this step, you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
