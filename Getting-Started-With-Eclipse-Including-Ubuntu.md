@@ -231,7 +231,7 @@ Make sure there are no compile errors. Check the Problems View Tab in the Java P
 
 ![image (1)](https://user-images.githubusercontent.com/44913703/83181900-24993300-a0eb-11ea-9623-4afc17e76f76.png)
 
-8. (Optional for Windows Only) If you are still having errors, try to configure Gradle on the Windows platform by following [these steps](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle-on-Windows-10). Then, open "Command Prompt" and follow the path into `repository-group`. If you set it up the same way in this guide, run this command to get into `repository-group`.
+8. (Optional) If you are still having errors, try to configure Gradle on the Windows/Ubuntu 16.04/Ubuntu 18.04 platform by following [these steps](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle). Then, open "Command Prompt"/"Terminal" and follow the path into `repository-group`. If you set it up the same way in this guide, run this command to get into `repository-group`.
 
 ```sh
 cd repos\repository-group
