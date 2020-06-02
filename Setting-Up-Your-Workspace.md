@@ -4,7 +4,9 @@ Welcome! This set of pages will help you set up your software environment with E
 
 [Getting Started with Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse): details every step required to fully set up a software environment with IHMC's software.
 
-[Installing and Setting Up Gradle on Windows 10](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle-on-Windows-10): gives a step-by-step guide to set up Gradle on a Windows 10.
+[Employee Only Additional Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Employee-Only-Additional-Setup-Guidelines): gives some additional information for software setup that is specific to IHMC employees.
+
+[Installing and Setting Up Gradle](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle): gives a step-by-step guide to set up Gradle.
 
 [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines): offers additional set up shortcuts and applications for IHMC software use.
 
