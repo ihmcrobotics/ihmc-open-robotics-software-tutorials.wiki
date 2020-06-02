@@ -41,7 +41,6 @@ sudo apt-get install openjdk-8-jdk openjfx
 
 ```sh
 sudo apt install openjdk-8-jdk
-sudo apt install openjdk-8-source
 ```
 
 2. If you already have a version of JavaFX installed that isn't JavaFX 8, you may need to purge your existing OpenJFX installation. Do so by running the following in a terminal. 
@@ -50,11 +49,14 @@ sudo apt install openjdk-8-source
 sudo apt purge openjfx*
 sudo apt purge libopenjfx*
 ```
-3. Install JavaFX 8 by running the following in a terminal.
+3. Install JavaFX 8 by running the following in a terminal. The second command will prevent Ubuntu from automatically updating JavaFX to version 11.
 
 ```sh
-sudo apt install libopenjfx-java=8u161-b12-1ubuntu2 libopenjfx-java-doc=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 openjfx=8u161-b12-1ubuntu2 openjfx-source=8u161-b12-1ubuntu2
+apt install openjfx=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 libopenjfx-java=8u161-b12-1ubuntu2
+apt-mark hold openjfx libopenjfx-jni libopenjfx-java
 ```
+
+**Note: For Ubuntu 18.04, there is another necessary step to get JavaFX to properly work in Eclipse, but that step comes later in this guide after the installation of Eclipse.**
 
 ## Step 3: Install Eclipse 2020-03
 **[Level: Eclipse Beginner]**
@@ -143,13 +145,17 @@ Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these d
 
 ![config settings](https://user-images.githubusercontent.com/44913703/83283424-d21a4e00-a1a0-11ea-8da8-084a4f562a30.jpg)
 
-3. (Windows Only) Start Eclipse. Go to Window→Preferences Select the General→Workspace tab. Set the text file encoding to UTF-8 and the New text file line delimiter to Other: Unix.
+3. In Preferences, under Java→Compiler→Errors/Warnings, expand Deprecated and restricted API. Change "Forbidden reference (access rules)" from "Error" to "Ignore". Click Apply. Accept doing a full build if it asks you. Then click Apply and Close.
+
+![warnings](https://user-images.githubusercontent.com/44913703/83283589-14dc2600-a1a1-11ea-88f4-f69c11b2809d.jpg)
+
+4. (Windows Only) Start Eclipse. Go to Window→Preferences Select the General→Workspace tab. Set the text file encoding to UTF-8 and the New text file line delimiter to Other: Unix.
 
 ![edit](https://user-images.githubusercontent.com/44913703/83283531-f7a75780-a1a0-11ea-9bdd-31b71f9549c2.jpg)
 
-4. In Preferences, under Java→Compiler→Errors/Warnings, expand Deprecated and restricted API. Change "Forbidden reference (access rules)" from "Error" to "Ignore". Click Apply. Accept doing a full build if it asks you. Then click Apply and Close.
+5. (Ubuntu 18.04 Only) In order to get JavaFX 8 to properly function, you must install e(fx)clipse. In Eclipse in the menu bar, choose "Help"->"Eclipse Marketplace..." In the Search tab, search for e(fx)clipse. Click "Install" and accept all necessary fields.
 
-![warnings](https://user-images.githubusercontent.com/44913703/83283589-14dc2600-a1a1-11ea-88f4-f69c11b2809d.jpg)
+![efxclipse](https://user-images.githubusercontent.com/44913703/83551624-305f6d80-a4ce-11ea-8a7a-34ffc44bd9bd.png)
 
 ## Step 7: Clone IHMC Code Repositories
 **[Level: Git/Bitbucket Beginner]**
