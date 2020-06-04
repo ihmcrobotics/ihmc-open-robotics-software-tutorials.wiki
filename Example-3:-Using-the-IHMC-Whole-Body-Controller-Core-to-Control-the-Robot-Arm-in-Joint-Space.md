@@ -6,11 +6,7 @@ Now that we are familiar with the SCS, we can introduce the IHMC whole-body Cont
 
 Even though this example applies the controller core on a simple system, the procedure for controlling a much more complicated robot system remains extremely similar. 
 
-Let's go ahead and import the project. Follow the same project import steps from before to import the `robot-arm-two` project into our workspace (File > Import; Existing Gradle Project):
-
-![robotarmtwo](https://user-images.githubusercontent.com/44913703/82707758-4c4b4f80-9c42-11ea-9f0d-9c3642a0ae7c.png)
-
-Once the import completes, you should see a Robot Arm Two project in the package explorer. Here is the set of classes you should see in this project:
+Now let's take a look at the `robot-arm-two` project in the package explorer. Here is the set of classes you should see in this project:
 1. `RobotArmTwo.java` reuses the physical model from `RobotArmOne`, but now includes an additional representation of the robot: "inverse dynamics robot model" that is used by the IHMC WBCC. The variable `inverseDynamicsRobot` of type `InverseDynamicsJointsFromSCSRobotGenerator` is a generation tool used by the controller core that can convert the simulated robot into an "inverse dynamics robot", which represents the same robot but offers a different set of features. A `SCSToInverseDynamicsJointMap jointMap` is used to retrieve the joints in the inverse dynamics robot given a joint from the simulated robot. 
 2. `RobotArmTwoOptimizationSettings.java` contains all of the relevant parameters for configuring the optimization solver.
 3. `RobotArmTwoSimulation.java` sets up and starts the simulation environment. The `controlMode` variable of type `WholeBodyControllerCoreMode` in this class allows for the switching between the three control frameworks highlighted above (inverse dynamics, inverse kinematics, and virtual model).
@@ -25,5 +21,3 @@ Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Rig
 Feel free to study the code and play with the SCS GUI. For example, try observing the tracking of the elbow pitch joint. For this, add a new graph. Search for the elbow pitch desired position variable `desiredPositionElbowPitch` and drag it to the new graph, then do the same with the variable `q_elbowPitch` which represents the current joint position. The same variables are available for monitoring the joint velocity tracking: `desiredVelocityElbowPitch` and `qd_elbowPitch`.
 
 When you are ready, let's go on with the next example that introduces how to achieve an objective in taskspace [Example 4: Using the IHMC Whole Body Controller Core to Control the Robot Arm in Task Space](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-4:-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Task-Space).
-
-
