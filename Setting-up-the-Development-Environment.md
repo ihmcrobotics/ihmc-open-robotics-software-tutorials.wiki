@@ -25,23 +25,23 @@ Your Git Repositories view should look like this:
 This specification is necessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 5.6.4 as shown below:
 ![SetGradleVersionSnapshot](https://user-images.githubusercontent.com/44913703/82689544-3e84d280-9c20-11ea-97ef-b7a54e968238.png)
 
-Finish by selected "Apply and Close".
+Finish by selected _Apply and Close_.
 
-## Step 4: Import the mobile simulation project
+## Step 4: Import the whole body controller core project
 Now it's time to go back to the Java perspective. In the top right corner of the screen click on the button: ![JavaPerspectiveButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-JavaPerspectiveButton.png).
 
 Start by importing the first simulation so we can get to know the Simulation Construction Set (SCS), our interactive GUI.
-Go to: File > Import...
-In the new window, select "existing Gradle Project":
+Go to: _File -> Import..._
+In the new window, select _existing Gradle Project_:
 
 ![ImportPopupSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-ImportPopup1.png)
 
-When prompted for the "Project root directory" select the Browse option. Inside your eclipse workspace folder, find and open "ihmc-open-robotics-software-tutorials", inside of which is the file "mobile-simulation":
+When prompted for the _Project root directory_ select the Browse option. Inside your eclipse workspace folder, find and open _ihmc-open-robotics-software-tutorials_, inside of which is the folder _whole-body-controller-core_:
 
-![ImportPopupSnapshot2](https://user-images.githubusercontent.com/44913703/82689581-52303900-9c20-11ea-816d-13588e5afc51.png)
+![newWBCCfolder](https://user-images.githubusercontent.com/44913703/83813675-6e51c280-a683-11ea-8007-653922fab63e.png)
 
-Click OK and then Finish. We use Gradle to manage our dependencies, meaning that it'll find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your "Package Explorer" view should look like this:
+Click _Next_ twice and then _Finish_. We use Gradle to manage our dependencies, meaning that it'll find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your _Package Explorer_ view should look like this:
 
-![PackageExplorerSnapshot1](https://user-images.githubusercontent.com/44913703/82689658-77bd4280-9c20-11ea-9f3b-3e6a0fd9bd19.png)
+![wbcc final](https://user-images.githubusercontent.com/44913703/83813701-7f9acf00-a683-11ea-9e69-b6f3123ea346.png)
 
-Now that you are all set up, it's time to start looking at the examples, starting with [Example 1: The Mobile Simulation!](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation)
+Now that all the examples for this tutorial set are imported, it's time to start looking at the them, starting with [Example 1: The Mobile Simulation!](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation)
