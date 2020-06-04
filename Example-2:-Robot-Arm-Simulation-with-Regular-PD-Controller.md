@@ -1,16 +1,6 @@
 Before introducing the IHMC whole-body controller core, let's go through one more example. The goal here, now that we have worked with the simulation environment SCS, is to introduce the basic concepts behind writing a robot controller. We will implement and manipulate a series of simple joint feedback controllers to control the joint positions of a 7-DoF (Degrees of Freedom) robot arm. To understand a bit more about degrees of freedom and robot arm movement, I invite you to watch this [short video](https://www.youtube.com/watch?reload=9&v=EjvdpkX9fD8) on the topics. 
 
-Now let's import the `robot-arm-one` project in to our Eclipse workspace. This project is in the git repository that we already cloned, so we will be importing it in the same way we imported the `mobile-simulation` project.
-
-File > Import... In the new window, select "existing Gradle Project":
-
-![Eclipse-ImportPopup1](https://user-images.githubusercontent.com/44913703/82707282-5fa9eb00-9c41-11ea-98af-b6f27c6e59c4.png)
-
-Then, for the "Project root directory" select the Browse option and find the "robot-arm-one" folder inside "ihmc-open-robotics-software-tutorials":
-
-![ImportPopupSnapshot3](https://user-images.githubusercontent.com/44913703/82692900-244df300-9c26-11ea-864c-a39eee98aa67.png)
-
-After the import process is complete, you should have one new project in your Package Explorer: `robot-arm-one`. It contains the "meat" of this example. There are four Java files here:
+Now let's look at the `robot-arm-one` project. It contains the "meat" of this example. There are four Java files here:
 
 1. `RobotArmOne.java`, which declares the `RobotArmOne` class. This class represents the physical model of the robot arm, which has a fixed base and 7 degrees of freedom. It creates all the joints and then attaches the links between joints. 
 2. `RobotArmOneController.java`, which declares the feedback controller for the robot arm. 
