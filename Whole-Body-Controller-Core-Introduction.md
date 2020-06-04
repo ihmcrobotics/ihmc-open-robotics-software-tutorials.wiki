@@ -1,4 +1,6 @@
-Welcome to the IHMC Open Robotics Software Tutorials!
+## Introduction 
+
+Welcome to the IHMC Open Robotics Software Tutorial: Whole Body Controller Core Introduction!
 
 These tutorials will give a basic overview of the IHMC software developed in pursuit of modeling efficient and dynamic walking movement. Our hope is that this tutorial set will provide an understanding of the whole-body controller core’s structure that we use here at IHMC, and will allow others to use and adapt this software to their own projects.
 
@@ -24,6 +26,6 @@ Unlike a lone controller, the WBCC has the flexibility to switch between differe
 
 We will briefly outline the purpose of each control framework, and observe how the controller core carries out a command in joint-space and in task-space. The final simulation demonstrates a quasi-static walking gait with a simple bipedal robot. This execution is made possible by the state machine framework, a feature responsible for the transitions between the sub-controllers that perform the micro-actions involved in walking (standing, transferring weight to one leg, and supporting one leg).
 
-Resources concerning control theory concepts relevant to this tutorial are listed below. These materials are not affiliated with the IHMC and all intellectual work belongs to the respective authors.
+Resources concerning control theory concepts relevant to this tutorial can be found on the [Useful Additional Sources](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Useful-Additional-Resources) page. 
 
 Let's get started with [Setting Up The Development Environment](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-up-the-Development-Environment)!
