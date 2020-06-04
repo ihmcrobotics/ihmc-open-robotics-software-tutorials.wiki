@@ -3,6 +3,10 @@
   * [Employee Only Additional Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Employee-Only-Additional-Setup-Guidelines)
   * [Installing and Setting Up Gradle](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle)
   * [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines)
+* [Getting Started with Simulation Construction Set]()
+  * [SCS Tools]()
+  * [Example 1: Simple Pendulum without Controller]()
+  * [Example 2: Simple Pendulum with Controller]()
 * [Whole Body Controller Core Introduction](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Whole-Body-Controller-Core-Introduction)
   * [Setting up the Development Environment](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-up-the-Development-Environment)
   * Examples
