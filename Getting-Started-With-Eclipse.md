@@ -123,7 +123,7 @@ cd eclipse-installer
 ## Step 4 (Windows Only): Make Changes for Long Paths in Windows
 **[Level: Java Intermediate]**
 
-1. Follow the instructions #1 and #2 at [Long Paths in Windows](https://confluence.ihmc.us/display/PUBLIC/Long+Paths+in+Windows).
+1. Follow the instruction #1 at [Long Paths in Windows](https://confluence.ihmc.us/display/PUBLIC/Long+Paths+in+Windows).
 2. Reboot to make sure all changes have taken place.
 
 ## Step 5: Fix Some Eclipse Settings
