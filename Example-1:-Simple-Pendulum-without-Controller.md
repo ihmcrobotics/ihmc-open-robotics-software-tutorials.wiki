@@ -6,7 +6,7 @@
 
 Let's walk through the contents of each file, starting with `SimplePendulumSimulation.java`. 
 
-### SimplePendulumSimulation.java
+#### SimplePendulumSimulation.java
 
 Every SCS simulation requires an instance of `us.ihmc.simulationconstructionset.SimulationConstructionSet` and a thread to run it. IHMC's convention is to create a 'simulation' class which instantiates an instance of `SimulationConstructionSet` and starting a new thread to run it. 
 
@@ -20,7 +20,7 @@ With the import statements, these two lines of code in the constructor, and a ma
 
 Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. Take a look at the comments within `SimplePendulumSimulation.java` to see the other settings that create the simulation parameters and sets its properties. 
 
-### SimplePendulumRobot.java
+#### SimplePendulumRobot.java
 
 Let's add a robot to the mix. Robots in SCS extend the `us.ihmc.simulationconstructionset.Robot` class and are made up of joints and links. The class Robot is included in Simulation Construction Set and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. We will start with creating one of the simplest robots possible: a pendulum.
 
