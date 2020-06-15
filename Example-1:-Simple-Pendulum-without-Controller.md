@@ -18,7 +18,12 @@ Before adding a robot, there are some basic parameters and settings for SCS that
 
 Let's add a robot to the mix. Robots in SCS extend the `us.ihmc.simulationconstructionset.Robot` class and are made up of joints and links. The class Robot is included in Simulation Construction Set and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. We will start with creating one of the simplest robots possible: a pendulum.
 
+![pendulum](https://user-images.githubusercontent.com/44913703/84695233-2303a380-af10-11ea-8439-1c53624cff58.png)
+
 A pendulum is a weight suspended from a pivot so that it can swing freely. When a pendulum is displaced sideways from its resting, equilibrium position, it is subject to a restoring force due to gravity that will accelerate it back toward the equilibrium position. When released, the restoring force combined with the pendulum's mass causes it to oscillate about the equilibrium position, swinging back and forth. The time for one complete cycle, a left swing and a right swing, is called the period. The period depends on the length of the pendulum and also to a slight degree on the amplitude, the width of the pendulum's swing. (Source: Wikipedia)
 
 In order to build this pendulum for our simulation, we will use two SCS objects: one `Link` and one `Joint`.
 
+The `Link` object describes the physical properties (`Mass`, `Center of Mass offset` vector, `Moment of Inertia`, ...) of a rigid body.
+
+The `Joint` object is used to model the connections between links. Joints describes the motion constraint between `Link`s and the physics simulation. SCS provides a variety of `Joint`s used to build robots such as: `FloatingJoint`, `FreeJoint`, `FloatingPlanarJoint`, `PinJoint`, or `SliderJoint`. To represent the pendulum's pivot, we will use a `PinJoint` which is a rotational joint with a single degree of freedom. Pin joints allow rotation around a single axis specified upon creation (the Y-axis in this case). Now, I invite you to take a look at `SimplePendulumRobot.java` for more line-by-line explanation.
