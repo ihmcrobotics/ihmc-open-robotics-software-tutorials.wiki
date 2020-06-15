@@ -46,17 +46,17 @@ Soon enough, SCS should appear:
 
 In the Variable Search field press the space bar. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create a new graph and drag the `q_FulcrumPin` into it. This variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2. Notice that it starts in the initial state we specified: an angle of 90 degrees, which translates to 1.57 in radians. 
 
-(ADD PHOTO FOR IT HERE) 
+![start pend](https://user-images.githubusercontent.com/44913703/84707048-9f53b200-af23-11ea-8b42-893581442cfa.png)
 
-Now, press the _Simulate_ button (INSERT SIMULATE BUTTON). The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
-
-(ADD PHOTO FOR IT HERE) 
-
-Notice how the graph accurately shows the oscillations of the pendulum at each time step.
+Now, press the _Simulate_ button. To see the names of each button, hover over them. For a description of what each button does, I invite you to look through [SCS Tools](). The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
 
 ![pend](https://user-images.githubusercontent.com/44913703/84705113-83024600-af20-11ea-82b0-e9d1cf68aced.png)
 
-Click and drag your mouse cursor on the graph to position the current time stamp to the beginning of the simulation (a black vertical bar should follow your movement as you drag the mouse on the graph and the pendulum should also move) or Press the _Goto In Point_ button (INSERT BUTTON HERE) to rewind to the start of the simulation. If you press the _Play_ button (INSERT BUTTON HERE), the simulation will playback in real-time. Click on the play button, now the pendulum will swing back and forth and stop after 60 seconds. Interestingly you will notice that if you run the same simulation code twice in a row, it will produce the exact same trajectories due to starting from exactly the same initial conditions. If you were to start from slightly different conditions, it should produce different behavior.
+Notice how the graph accurately shows the oscillations of the pendulum at each time step. To get a closer look, click on the _Zoom in_ button (plus sign).
+
+![pend 2](https://user-images.githubusercontent.com/44913703/84707054-a1b60c00-af23-11ea-8585-4069d8be3eee.png)
+
+Click and drag your mouse cursor on the graph to position the current time stamp to the beginning of the simulation (a black vertical bar should follow your movement as you drag the mouse on the graph and the pendulum should also move) or Press the _Goto In Point_ button to rewind to the start of the simulation. If you press the _Play_ button, the simulation will playback in real-time. Click on the _Play_ button, now the pendulum will swing back and forth and stop after 60 seconds. Interestingly you will notice that if you run the same simulation code twice in a row, it will produce the exact same trajectories due to starting from exactly the same initial conditions. If you were to start from slightly different conditions, it should produce different behavior.
 
 ## Experiment with the Simulation
 
