@@ -1,8 +1,14 @@
 ## Open Files
+1. Clone git repository.
+2. Import correct project.
 
-## SimplePendulumSimulation.java
+## Understanding the Contents of the Project
 
-Let's walk through the contents of each file, starting with `SimplePendulumSimulation.java`. Every SCS simulation requires an instance of `us.ihmc.simulationconstructionset.SimulationConstructionSet` and a thread to run it. IHMC's convention is to create a 'simulation' class which instantiates an instance of `SimulationConstructionSet` and starting a new thread to run it. 
+Let's walk through the contents of each file, starting with `SimplePendulumSimulation.java`. 
+
+### SimplePendulumSimulation.java
+
+Every SCS simulation requires an instance of `us.ihmc.simulationconstructionset.SimulationConstructionSet` and a thread to run it. IHMC's convention is to create a 'simulation' class which instantiates an instance of `SimulationConstructionSet` and starting a new thread to run it. 
 
 ```
 sim = new SimulationConstructionSet();
@@ -14,7 +20,7 @@ With the import statements, these two lines of code in the constructor, and a ma
 
 Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. Take a look at the comments within `SimplePendulumSimulation.java` to see the other settings that create the simulation parameters and sets its properties. 
 
-## SimplePendulumRobot.java
+### SimplePendulumRobot.java
 
 Let's add a robot to the mix. Robots in SCS extend the `us.ihmc.simulationconstructionset.Robot` class and are made up of joints and links. The class Robot is included in Simulation Construction Set and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. We will start with creating one of the simplest robots possible: a pendulum.
 
@@ -26,4 +32,36 @@ In order to build this pendulum for our simulation, we will use two SCS objects:
 
 The `Link` object describes the physical properties (`Mass`, `Center of Mass offset` vector, `Moment of Inertia`, ...) of a rigid body.
 
-The `Joint` object is used to model the connections between links. Joints describes the motion constraint between `Link`s and the physics simulation. SCS provides a variety of `Joint`s used to build robots such as: `FloatingJoint`, `FreeJoint`, `FloatingPlanarJoint`, `PinJoint`, or `SliderJoint`. To represent the pendulum's pivot, we will use a `PinJoint` which is a rotational joint with a single degree of freedom. Pin joints allow rotation around a single axis specified upon creation (the Y-axis in this case). Now, I invite you to take a look at `SimplePendulumRobot.java` for more line-by-line explanation.
+The `Joint` object is used to model the connections between links. Joints describes the motion constraint between `Link`s and the physics simulation. SCS provides a variety of `Joint`s used to build robots such as: `FloatingJoint`, `FreeJoint`, `FloatingPlanarJoint`, `PinJoint`, or `SliderJoint`. To represent the pendulum's pivot, we will use a `PinJoint` which is a rotational joint with a single degree of freedom. Pin joints allow rotation around a single axis specified upon creation (the Y-axis in this case). 
+
+For a more thorough explanation, I invite you to read through the code in the file. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
+
+## Run the Simulation
+
+Open `SimplePendulumSimulation.java`. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_:
+
+![run as](https://user-images.githubusercontent.com/44913703/82707115-0d68ca00-9c41-11ea-854f-8a7bd2873fad.png)
+
+Soon enough, SCS should appear:
+
+In the Variable Search field press the space bar. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create a new graph and drag the `q_FulcrumPin` into it. This variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2. Notice that it starts in the initial state we specified: an angle of 90 degrees, which translates to 1.57 in radians. 
+
+(ADD PHOTO FOR IT HERE) 
+
+Now, press the _Simulate_ button (INSERT SIMULATE BUTTON). The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
+
+(ADD PHOTO FOR IT HERE) 
+
+Notice how the graph accurately shows the oscillations of the pendulum at each time step.
+
+![pend](https://user-images.githubusercontent.com/44913703/84705113-83024600-af20-11ea-82b0-e9d1cf68aced.png)
+
+Click and drag your mouse cursor on the graph to position the current time stamp to the beginning of the simulation (a black vertical bar should follow your movement as you drag the mouse on the graph and the pendulum should also move) or Press the _Goto In Point_ button (INSERT BUTTON HERE) to rewind to the start of the simulation. If you press the _Play_ button (INSERT BUTTON HERE), the simulation will playback in real-time. Click on the play button, now the pendulum will swing back and forth and stop after 60 seconds. Interestingly you will notice that if you run the same simulation code twice in a row, it will produce the exact same trajectories due to starting from exactly the same initial conditions. If you were to start from slightly different conditions, it should produce different behavior.
+
+## Experiment with the Simulation
+
+You can now experiment with different initial parameters and damping. For example first reset the sim to time 0, change a value such as `b_damp_FulcrumPinJoint` and press the Simulate button again to see how it affects the convergence time of the pendulum.
+
+Additionally in the robot class experiment with different lengths, damping values, masses, and center of mass locations until you are comfortable with this simulation.
+
+When you're ready, proceed to [Example 1: Simple Pendulum With Controller]() where we add some simple control to the pendulum.
