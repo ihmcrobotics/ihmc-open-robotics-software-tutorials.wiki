@@ -19,8 +19,10 @@ SCS is easy to use, yet powerful enough for quickly creating complex simulations
 Note: this tutorial set assumes you have followed the [Setting Up Your Workspace]() guide and know a bit about Java. If you do not know how to program in Java, pick up a good book or two. We recommend Bruce Eckel's "Thinking in Java", which can be downloaded for free at [bruceeckel.com](bruceeckel.com).
 
 Let's get into a breakdown of the pages in this set.
+
 [SCS Tools](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/SCS-Tools): This page outlines the tools and tricks of SCS.
 [Example 1: Simple Pendulum Without Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-Simple-Pendulum-without-Controller): In this tutorial, we will create a simple simulation of a simple pendulum. Going through this first tutorial will help familiarize you with the structure of an SCS simulation program, and by the end of the tutorial you should be able to create and simulate simple passive systems with pin joints.
 [Example 2: Simple Pendulum With Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller): In this tutorial we will illustrate the action of a controller on joints by forcing the pendulum to keep an horizontal position. To this end we will write a simple PID controller that will adjust the torque of the PinJoint at the fulcrum. 
+
 
 Let's get started with [SCS Tools](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/SCS-Tools)!
