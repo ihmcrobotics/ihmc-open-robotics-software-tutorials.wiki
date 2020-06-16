@@ -1,10 +1,16 @@
-## Open Files
+## Clone and Import The Project
 1. Clone git repository.
-2. Import correct project.
+2. Import `simple-pendulum` project.
 
 ## Understanding the Contents of the Project
 
-Let's walk through the contents of each file, starting with `SimplePendulumSimulation.java`. 
+Now let's browse the `simple-pendulum` project. There are three Java files here:
+
+1. `SimplePendulumSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the `SimplePendulumRobot` model with the `SimplePendulumController` set up for feedback control.
+2. `SimplePendulumRobot.java`, which declares the `SimplePendulumRobot` class. This class represents the physical model of the simple pendulum.
+3. `SimplePendulumController.java`, which declares the feedback controller for the simple pendulum.
+
+Let's take a deeper look at the contents of each file, starting with `SimplePendulumSimulation.java`. 
 
 #### SimplePendulumSimulation.java
 
@@ -18,7 +24,7 @@ With the import statements, these two lines of code in the constructor, and a ma
 
 ![scs gui](https://user-images.githubusercontent.com/44913703/83822256-225c4900-a696-11ea-83e0-46df68663382.png)
 
-Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. Take a look at the comments within `SimplePendulumSimulation.java` to see the other settings that create the simulation parameters and sets its properties. 
+Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. For a more thorough explanation, I invite you to read through the code in the file. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project fully functions, it would be good practice to read through the provided class files before or after running the simulations.
 
 #### SimplePendulumRobot.java
 
@@ -38,17 +44,21 @@ For a more thorough explanation, I invite you to read through the code in the fi
 
 ## Run the Simulation
 
-Open `SimplePendulumSimulation.java`. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_:
+Before implementing the controller, let's see what happens when we simulate it. Open `SimplePendulumSimulation.java`. Ensure that the line 
+
+`robot.setController(new SimplePendulumController(robot));` 
+
+is commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_:
 
 ![run as](https://user-images.githubusercontent.com/44913703/82707115-0d68ca00-9c41-11ea-854f-8a7bd2873fad.png)
 
-Soon enough, SCS should appear:
-
-In the Variable Search field press the space bar. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create a new graph and drag the `q_FulcrumPin` into it. This variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2. Notice that it starts in the initial state we specified: an angle of 90 degrees, which translates to 1.57 in radians. 
+Soon enough, SCS should appear. In the Variable Search field press the space bar. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create a new graph and drag the `q_FulcrumPin` into it. This variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2. Notice that it starts in the initial state we specified: an angle of 90 degrees, which translates to 1.57 in radians. 
 
 ![start pend](https://user-images.githubusercontent.com/44913703/84707048-9f53b200-af23-11ea-8b42-893581442cfa.png)
 
-Now, press the _Simulate_ button. To see the names of each button, hover over them. For a description of what each button does, I invite you to look through [SCS Tools](). The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
+Now, press the _Simulate_ button. To see the names of each button, hover over them. For a description of what each button does, I invite you to look through [SCS Tools](). The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. Why is it doing anything without a controller implemented? Well, for this example, the controller's goal is to set a torque to approach the desired position. Without it, the torque with be set naturally from the gravitational force just like any natural system. Thus, the pendulum swings as it would with no external forces other than gravity.
+
+The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
 
 ![pend](https://user-images.githubusercontent.com/44913703/84705113-83024600-af20-11ea-82b0-e9d1cf68aced.png)
 
@@ -58,10 +68,12 @@ Notice how the graph accurately shows the oscillations of the pendulum at each t
 
 Click and drag your mouse cursor on the graph to position the current time stamp to the beginning of the simulation (a black vertical bar should follow your movement as you drag the mouse on the graph and the pendulum should also move) or Press the _Goto In Point_ button to rewind to the start of the simulation. If you press the _Play_ button, the simulation will playback in real-time. Click on the _Play_ button, now the pendulum will swing back and forth and stop after 60 seconds. Interestingly you will notice that if you run the same simulation code twice in a row, it will produce the exact same trajectories due to starting from exactly the same initial conditions. If you were to start from slightly different conditions, it should produce different behavior.
 
+#### SimplePendulumController.java
+
+Now let's add some simple control to the pendulum. 
+
 ## Experiment with the Simulation
 
-You can now experiment with different initial parameters and damping. For example first reset the sim to time 0, change a value such as `b_damp_FulcrumPinJoint` and press the Simulate button again to see how it affects the convergence time of the pendulum.
+You can now experiment with different initial parameters and damping. Feel free to comment in and out the controller. For example first reset the sim to time 0, change a value such as `b_damp_FulcrumPinJoint` and press the Simulate button again to see how it affects the convergence time of the pendulum.
 
 Additionally in the robot class experiment with different lengths, damping values, masses, and center of mass locations until you are comfortable with this simulation.
-
-When you're ready, proceed to [Example 1: Simple Pendulum With Controller]() where we add some simple control to the pendulum.
