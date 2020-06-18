@@ -29,7 +29,7 @@ With the import statements, these two lines of code in the constructor, and a ma
 
 ![scs gui](https://user-images.githubusercontent.com/44913703/83822256-225c4900-a696-11ea-83e0-46df68663382.png)
 
-Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. I invite you to look through [SCS Tools](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/SCS-Tools) if you haven't yet done so. **Also, for a more thorough explanation for this example, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project fully functions, it would be good practice to read through the provided class files before or after running the simulations.
+Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project fully functions, it would be good practice to read through the provided class files before or after running the simulations.
 
 #### SimplePendulumRobot.java
 
