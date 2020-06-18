@@ -29,7 +29,7 @@ With the import statements, these two lines of code in the constructor, and a ma
 
 ![scs gui](https://user-images.githubusercontent.com/44913703/83822256-225c4900-a696-11ea-83e0-46df68663382.png)
 
-Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. For a more thorough explanation, I invite you to read through the code in the file. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project fully functions, it would be good practice to read through the provided class files before or after running the simulations.
+Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. I invite you to look through [SCS Tools](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/SCS-Tools) if you haven't yet done so. **Also, for a more thorough explanation for this example, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project fully functions, it would be good practice to read through the provided class files before or after running the simulations.
 
 #### SimplePendulumRobot.java
 
@@ -45,7 +45,7 @@ The `Link` object describes the physical properties (`Mass`, `Center of Mass off
 
 The `Joint` object is used to model the connections between links. Joints describes the motion constraint between `Link`s and the physics simulation. SCS provides a variety of `Joint`s used to build robots such as: `FloatingJoint`, `FreeJoint`, `FloatingPlanarJoint`, `PinJoint`, or `SliderJoint`. To represent the pendulum's pivot, we will use a `PinJoint` which is a rotational joint with a single degree of freedom. Pin joints allow rotation around a single axis specified upon creation (the Y-axis in this case). 
 
-For a more thorough explanation, I invite you to read through the code in the file. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
+**For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
 ## Run the Simulation
 
