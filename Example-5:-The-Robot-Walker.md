@@ -28,5 +28,3 @@ To make the robot to start walking, search for the variable `walk` in the Simula
 ![currentState](https://user-images.githubusercontent.com/44913703/82926768-48bb0f80-9f45-11ea-9f21-063b69ec2763.png)
 
 This walking controller is obviously far from being natural looking, dynamic, or robust, but its implementation is very simple and a great starting point for those interested in creating more complex controllers! 
-
-Thanks for reading through this tutorial and exploring some of our work. The IHMC is always working on innovative projects in the robotics field, and if you enjoyed exploring this set of controllers, dig through our archive of open source software available here on github. 
