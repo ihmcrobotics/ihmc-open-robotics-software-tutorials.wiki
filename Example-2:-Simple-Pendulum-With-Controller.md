@@ -12,6 +12,8 @@ Let's break down `SimplePendulumController` before jumping back into the simulat
 * `getName()`: returns the name of the robot controller. We will not be using it in this example.
 * `getDescription()`: returns the description of the robot controller. We will not be using it in this example.
 
+Before we dive deeper in the controller, let's go over some components in `SimplePendulumRobot` that we'll need to implement `doControl()` in `SimplePendulumController`.
+
 #### SimplePendulumRobot.java
 We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from `SimplePendulumRobot` and used in `SimplePendulumController` in order to set the proper torque to approach the desired position. First, in `SimplePendulumRobot` we need
 
@@ -40,9 +42,15 @@ public double getFulcrumTorque();
 public void setFulcrumTorque(double tau);
 ```
 
+**For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
+
 #### SimplePendulumController.java
 
+Now let's get back to the `SimplePendulumController` components. In the constructor, we instantiate and initialize control variables: proportional gain `p_gain`, derivative gain `d_gain`, and integral gain `i_gain`.
+
 Now let's finally take a look at the `doControl()` method.
+
+**For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
 #### SimplePendulumSimulation.java
 
