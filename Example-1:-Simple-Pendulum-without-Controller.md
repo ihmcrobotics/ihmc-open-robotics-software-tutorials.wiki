@@ -7,7 +7,7 @@
 Now let's browse the `simple-pendulum` project. There are three Java files here:
 
 1. `SimplePendulumSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the `SimplePendulumRobot` model with the `SimplePendulumController` set up for feedback control.
-2. `SimplePendulumRobot.java`, which declares the `SimplePendulumRobot` class. This class represents the physical model of the simple pendulum.
+2. `SimplePendulumRobot.java` represents the physical model of the simple pendulum.
 3. `SimplePendulumController.java`, which declares the feedback controller for the simple pendulum.
 
 Let's take a deeper look at the contents of each file, starting with `SimplePendulumSimulation.java`. 
