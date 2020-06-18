@@ -16,7 +16,7 @@ Welcome! This set of pages will help you get familiar with the Simulation Constr
 
 SCS is easy to use, yet powerful enough for quickly creating complex simulations of robotic devices. Arbitrary control can be added to these devices as each degree of freedom automatically has a simulated actuator associated with it. For power users, the simulations are easily extensible, as they are implemented 100% in Java, with a documented Application Programmers Interface (API). With SCS, you can be on your way to simulating complex robotic systems without going through the tedious and error prone process of manually calculating equations of motion. You'll get immediate instantaneous feedback through both cartoon animations of your simulation, and through plots of any simulation variable. You'll have the power to quickly tweak your robot designs and control systems by the easy modification of your simulations. 
 
-Note: this tutorial set assumes you have followed the [Setting Up Your Workspace]() guide and know a bit about Java. If you do not know how to program in Java, pick up a good book or two. We recommend Bruce Eckel's "Thinking in Java", which can be downloaded for free at [bruceeckel.com](bruceeckel.com).
+**Note: this tutorial set assumes you have followed the [Setting Up Your Workspace](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-Up-Your-Workspace) guide and know a bit about Java. If you do not know how to program in Java, pick up a good book or two. We recommend Bruce Eckel's "Thinking in Java", which can be downloaded for free at [bruceeckel.com](bruceeckel.com).**
 
 Let's get into a breakdown of the pages in this set.
 
