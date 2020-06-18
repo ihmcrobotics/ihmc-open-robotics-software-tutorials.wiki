@@ -56,7 +56,7 @@ Soon enough, SCS should appear. In the Variable Search field press the space bar
 
 ![start pend](https://user-images.githubusercontent.com/44913703/84707048-9f53b200-af23-11ea-8b42-893581442cfa.png)
 
-Now, press the _Simulate_ button. To see the names of each button, hover over them. For a description of what each button does, I invite you to look through [SCS Tools](). The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. Why is it doing anything without a controller implemented? Well, for this example, the controller's goal is to set a torque to approach the desired position. Without it, the torque with be set naturally from the gravitational force just like any natural system. Thus, the pendulum swings as it would with no external forces other than gravity.
+Now, press the _Simulate_ button. To see the names of each button, hover over them. For a description of what each button does, I invite you to look through [SCS Tools](). The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. Why is it doing anything without a controller implemented? Without a controller implemented, the torque isn't manually set, and instead, is set naturally from the gravitational force just like any natural system. Thus, the pendulum swings as it would with no external forces other than gravity.
 
 The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
 
@@ -68,12 +68,12 @@ Notice how the graph accurately shows the oscillations of the pendulum at each t
 
 Click and drag your mouse cursor on the graph to position the current time stamp to the beginning of the simulation (a black vertical bar should follow your movement as you drag the mouse on the graph and the pendulum should also move) or Press the _Goto In Point_ button to rewind to the start of the simulation. If you press the _Play_ button, the simulation will playback in real-time. Click on the _Play_ button, now the pendulum will swing back and forth and stop after 60 seconds. Interestingly you will notice that if you run the same simulation code twice in a row, it will produce the exact same trajectories due to starting from exactly the same initial conditions. If you were to start from slightly different conditions, it should produce different behavior.
 
-#### SimplePendulumController.java
-
-Now let's add some simple control to the pendulum. 
-
 ## Experiment with the Simulation
 
 You can now experiment with different initial parameters and damping. Feel free to comment in and out the controller. For example first reset the sim to time 0, change a value such as `b_damp_FulcrumPinJoint` and press the Simulate button again to see how it affects the convergence time of the pendulum.
 
 Additionally in the robot class experiment with different lengths, damping values, masses, and center of mass locations until you are comfortable with this simulation.
+
+## Adding a Controller
+
+Now let's take a look at the simulation when we add a controller to the mix in [Example 2: Simple Pendulum with Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller).
