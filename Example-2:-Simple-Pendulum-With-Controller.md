@@ -54,4 +54,14 @@ robot.setController(new SimplePendulumController(robot));
 
 ## Run the Simulation
 
+Open `SimplePendulumSimulation.java`. Ensure that the line 
 
+`robot.setController(new SimplePendulumController(robot));` 
+
+is no longer commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS should appear. As before, look for the `q_fulcrum` variable in the search tab of the Variable Viewer. Create a new graph and drag the `q_fulcrum` into it. Also, look for the `tau_fulcrum` variable and add it to a new graph. This latter variable represents the torque calculated by the controller to set the pendulum to its desired horizontal position.
+
+Now press the _Simulate_ button. This time the pendulum should start moving and very rapidly stabilize toward its desired angle position value. Zoom in a little, notice that the graph accurately shows the trajectory of the pendulum at each time step.
+
+ADD IMAGE
+
+You can now experiment with different initial parameters and controller gains. If you would like another challenge, move on to [Simple Pendulum: Feedforward Control] to experiment with another controller for this pendulum.
