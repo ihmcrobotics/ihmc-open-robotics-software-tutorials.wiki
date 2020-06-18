@@ -1,0 +1,21 @@
+## Introduction 
+
+For the last example, we proposed a control method with a feedback PID controller that properly stabilized the pendulum at an almost horizontal position. While this feedback controller has a very low amount of steady state error (1 x 10^-6), fast responses haven't been obtained because effective control is achieved by the integral feedback that accompanies a time delay necessary for error accumulation. Notice how when running the simulation with the controller, the pendulum hesitates a bit at the horizontal position. 
+
+
+
+To improve this response, we can use a concept called feedforward compensation.
+
+## Feedforward Compensation
+
+Feed forward compensation. In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system, independent of the process uncertainty, provided only  that the measured disturbance does not enter directly. (Source: [Feedforward Control](http://www.bgu.ac.il/chem_eng/pages/Courses/oren%20courses/Chapter_9.pdf))
+
+## The Challenge
+
+We challenge you to figure out what do to get the steady-state error to become virtually 0. First, set the integral gain to 0 so you aren't relying on that feedback. Then, use the information we've given you so far to edit the torque equation. If you would like some hints, check out these links.
+
+* [Feedforward C
+
+## Solution: Gravity Compensation 
+
+Add gravity compensation to the PD controller (no more integral component since we set the gain to 0).
