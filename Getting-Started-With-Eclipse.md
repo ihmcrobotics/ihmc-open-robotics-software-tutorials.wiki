@@ -324,7 +324,7 @@ As IHMC employees update software, you need to pull the new software. You should
 ## Step 13 (IHMC Employees Only): Additional Setup 
 **[Level: Git/Eclipse Intermediate]**
 
-Please follow [this link](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Temporary-Employee-Only-Page) to get additional necessary set up guidelines specifically for IHMC employees.
+Please got to [Employee Only Additional Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Employee-Only-Additional-Setup-Guidelines) to get additional necessary set up guidelines specifically for IHMC employees.
 
 ## Step 14 (Optional for All): Extra Setup Guidelines 
 **[Level: Git/Eclipse Intermediate]**
