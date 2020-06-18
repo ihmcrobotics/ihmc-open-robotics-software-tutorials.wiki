@@ -20,7 +20,7 @@ Now let's break down `SimplePendulumController` before jumping back into the sim
 
 Before we dive deeper in the controller, let's go over some components in `SimplePendulumRobot` that we'll need to implement `doControl()` in `SimplePendulumController`.
 
-#### SimplePendulumRobot.java
+### SimplePendulumRobot.java
 We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from `SimplePendulumRobot` and used in `SimplePendulumController` in order to set the proper torque to approach the desired position. First, in `SimplePendulumRobot` we need
 
 ```sh
@@ -50,7 +50,7 @@ public void setFulcrumTorque(double tau);
 
 **For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
-#### SimplePendulumController.java
+### SimplePendulumController.java
 
 Now let's get back to the `SimplePendulumController` components. In the constructor, we instantiate and initialize control variables: proportional gain `p_gain`, derivative gain `d_gain`, and integral gain `i_gain`.
 
@@ -58,7 +58,7 @@ Now let's finally take a look at the `doControl()` method.
 
 **For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
-#### SimplePendulumSimulation.java
+### SimplePendulumSimulation.java
 
 The last step is to link the controller to the robot. In order for the control code to be accessed, it must be set in the Simulation Construction Set. Therefore, in the `SimplePendulumSimulation` class, we need the following line of code under the robot's instantiation line.
 
