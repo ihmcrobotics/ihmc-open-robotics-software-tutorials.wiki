@@ -1,6 +1,11 @@
+## Introduction 
+
+Welcome! In this tutorial, we will create a simple simulation of a simple pendulum. Going through this first tutorial will help familiarize you with the structure of an SCS simulation program, and by the end of the tutorial you should be able to create and simulate simple passive systems with pin joints. Let's get to the steps.
+
 ## Clone and Import The Project
 1. Clone git repository.
 2. Import `simple-pendulum` project.
+3. Ensure correct gradle.
 
 ## Understanding the Contents of the Project
 
