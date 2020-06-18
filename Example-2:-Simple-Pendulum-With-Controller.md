@@ -1,1 +1,57 @@
-yeehaw
+## Introduction 
+
+Welcome! In the previous tutorial we had a simple pendulum swinging under the action of gravity and slowing down to its equilibrium position due to its damping. In this tutorial we will illustrate the action of a controller on joints by forcing the pendulum to keep an horizontal position. To this end we will write a simple PID controller that will adjust the torque of the PinJoint at the fulcrum. We will be using the same project from the last example, but now we will be examining and including `SimplePendulumController.java` in the simulation. If you haven't yet followed [Example 1: Simple Pendulum Without Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-Simple-Pendulum-without-Controller), I invite you to do so now.
+
+## Understanding the Contents of the Project
+
+Let's break down `SimplePendulumController` before jumping back into the simulation. The class implements the interface `RobotController`, which extends the interface `RobotControlElement`. These two interfaces requires the implementation of the following five functions: 
+
+* `initialize()`: initializes the controller. We will not be using it in this example.
+* `doControl()`: This is where the meat of the controller code is written. The function is called each update, thus, constantly updating the actual values to match the desired values.
+* `getYoVariableRegistry()`: returns a YoVariable registry object that you need to instantiate the controller. This object gives you access to the control variables. YoVariables are variables that act the same as regular primitive types, but they are able to be monitored in SCS.
+* `getName()`: returns the name of the robot controller. We will not be using it in this example.
+* `getDescription()`: returns the description of the robot controller. We will not be using it in this example.
+
+#### SimplePendulumRobot.java
+We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from `SimplePendulumRobot` and used in `SimplePendulumController` in order to set the proper torque to approach the desired position. First, in `SimplePendulumRobot` we need
+
+```sh
+private YoDouble tau_fulcrum, q_fulcrum, qd_fulcrum; 
+```
+
+above the constructor to store the current state of the fulcrum joint and 
+
+```sh
+q_fulcrum = fulcrumPinJoint.getQYoVariable();
+qd_fulcrum = fulcrumPinJoint.getQDYoVariable();
+tau_fulcrum = fulcrumPinJoint.getTauYoVariable();
+```
+
+to access and hold some properties of the joint using DoubleYoVariables. 
+
+**Note on naming:** By convention, adding a prefix of 'q', 'qd', and 'tau', refers to the joint angle, joint velocity, and joint torque, respectively. E.g. `q_fulcrum`, `qd_fulcrum`, `tau_fulcrum`.
+
+In `SimplePendulumRobot`, we also need to have some accessor methods in order to be able to use the variables in the `doControl()` method in `SimplePendulumController` and a mutator method to be able to set the torque in the `doControl()` method in `SimplePendulumController`.
+
+```sh
+public double getFulcrumAngularPosition();
+public double getFulcrumAngularVelocity();
+public double getFulcrumTorque();
+public void setFulcrumTorque(double tau);
+```
+
+#### SimplePendulumController.java
+
+Now let's finally take a look at the `doControl()` method.
+
+#### SimplePendulumSimulation.java
+
+The last step is to link the controller to the robot. In order for the control code to be accessed, it must be set in the Simulation Construction Set. Therefore, in the `SimplePendulumSimulation` class, we need the following line of code under the robot's instantiation line.
+
+```sh
+robot.setController(new SimplePendulumController(robot));
+```
+
+## Run the Simulation
+
+
