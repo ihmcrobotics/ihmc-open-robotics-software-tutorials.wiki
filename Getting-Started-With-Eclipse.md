@@ -2,6 +2,24 @@
 
 Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The purpose of this page is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date/you are running into errors, ask on the _#help-desk_ Slack channel for help. For the general public, if you are using it and anything is out of date/you are running into errors, email us at robotsupport@ihmc.us and we will try to work with you to update it. Let's get started with installation! 
 
+Guide Contents:
+* [Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04 Operating System](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-1-start-from-a-fresh-64-bit-windows-computer-using-windows-10-ubuntu-1604-or-ubuntu-1804-operating-system)
+* [Step 2: Install Java JDK and JavaFX](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-2-install-java-jdk-and-javafx)
+* [Step 3: Install Eclipse 2020-03](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-3-install-eclipse-2020-03)
+* [Step 4 (Windows Only): Make Changes for Long Paths in Windows](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-4-windows-only-make-changes-for-long-paths-in-windows)
+* [Step 5: Fix Some Eclipse Settings](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-5-fix-some-eclipse-settings)
+* [Step 6: Clone IHMC Code Repositories](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-6-clone-ihmc-code-repositories)
+* [Step 7: Specify Gradle Version](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-7-specify-gradle-version)
+* [Step 8: Import the Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-8-import-the-project)
+* [Step 9: Run SpringFlamingoSimulation and AtlasFlatGroundWalkingTrack](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-9-run-springflamingosimulation-and-atlasflatgroundwalkingtrack)
+* [Step 10: Git through Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-10-git-through-eclipse)
+* [Step 11 (Optional for General Public): Apply IHMC Code Style](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-11-optional-for-general-public-apply-ihmc-code-style)
+* [Step 12 (Optional for General Public): Pulling New Software](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-12-optional-for-general-public-pulling-new-software)
+* [Step 13 (IHMC Employees Only): Additional Setup](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-13-ihmc-employees-only-additional-setup)
+* [Step 14 (Optional for All): Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-14-optional-for-all-extra-setup-guidelines)
+
+
+
 ## Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04 Operating System
 If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
 
