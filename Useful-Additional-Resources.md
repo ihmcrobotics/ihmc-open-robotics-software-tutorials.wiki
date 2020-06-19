@@ -7,6 +7,12 @@ Welcome! The purpose of this page is to offer some additional sources to help yo
   * [Bitbucket Link](https://bitbucket.ihmc.us/repos?visibility=public)
   * [Github Link](https://github.com/ihmcrobotics)
 
+#### Getting Started with Simulation Construction Set 
+* Simple Pendulum without Controller
+  * [Torque on a Simple Pendulum](https://phys.libretexts.org/Bookshelves/University_Physics/Book%3A_Introductory_Physics_-_Building_Models_to_Describe_Our_World_(Martin%2C_Neary%2C_Rinaldo%2C_and_Woodman)/13%3A_Simple_Harmonic_Motion/13.04%3A_The_Motion_of_a_Pendulum)
+* Simple Pendulum with Controller
+  * [Introduction to Robotics, Mechanics, and Control 3rd Edition](http://www.mech.sharif.ir/c/document_library/get_file?uuid=5a4bb247-1430-4e46-942c-d692dead831f&groupId=14040): Chapter 9 Linear control of manipulators
+
 #### Whole Body Controller Core Optional Readings 
 * [Introduction to Control Theory]( https://www.slideshare.net/MohammudHanifDewan/basic-control-theory)  
 * [PID Controllers](https://www.autonomousrobotslab.com/pid-control.html)  
