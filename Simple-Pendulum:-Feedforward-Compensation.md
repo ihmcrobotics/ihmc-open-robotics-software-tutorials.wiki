@@ -14,7 +14,8 @@ Feed forward compensation. In general, a properly designed feedforward/feedback 
 
 We challenge you to figure out what do to get the steady-state error to become virtually 0. First, set the integral gain to 0 so you aren't relying on that feedback. Then, use the information we've given you so far to edit the torque equation. If you would like some hints, check out these links.
 
-* [Feedforward C
+* [Feedforward Compensation]()
+* [The Motion of a Pendulum](https://phys.libretexts.org/Bookshelves/University_Physics/Book%3A_Introductory_Physics_-_Building_Models_to_Describe_Our_World_(Martin%2C_Neary%2C_Rinaldo%2C_and_Woodman)/13%3A_Simple_Harmonic_Motion/13.04%3A_The_Motion_of_a_Pendulum)
 
 ## Solution: Gravity Compensation 
 
