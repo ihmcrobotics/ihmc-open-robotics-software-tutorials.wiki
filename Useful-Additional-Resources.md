@@ -13,7 +13,7 @@ Welcome! The purpose of this page is to offer some additional sources to help yo
 * Simple Pendulum with Controller
   * [Introduction to Robotics, Mechanics, and Control 3rd Edition](http://www.mech.sharif.ir/c/document_library/get_file?uuid=5a4bb247-1430-4e46-942c-d692dead831f&groupId=14040): Chapter 9 Linear control of manipulators
 
-#### Whole Body Controller Core Optional Readings 
+#### Whole Body Controller Core
 * [Introduction to Control Theory]( https://www.slideshare.net/MohammudHanifDewan/basic-control-theory)  
 * [PID Controllers](https://www.autonomousrobotslab.com/pid-control.html)  
 * [Task Space]( https://www.sciencedirect.com/topics/engineering/task-space)   
