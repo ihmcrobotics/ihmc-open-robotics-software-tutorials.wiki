@@ -8,7 +8,11 @@ To improve this response, we can use a concept called feedforward compensation.
 
 ## Feedforward Compensation
 
-Feed forward compensation. In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system, independent of the process uncertainty, provided only  that the measured disturbance does not enter directly. (Source: [Feedforward Control](http://www.bgu.ac.il/chem_eng/pages/Courses/oren%20courses/Chapter_9.pdf))
+In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system, independent of the process uncertainty, provided only  that the measured disturbance does not enter directly. (Source: [Feedforward Control](http://www.bgu.ac.il/chem_eng/pages/Courses/oren%20courses/Chapter_9.pdf))
+
+## Disturbance Rejection 
+
+Steady-state error.
 
 ## The Challenge
 
@@ -19,4 +23,4 @@ We challenge you to figure out what do to get the steady-state error to become v
 
 ## Solution: Gravity Compensation 
 
-Add gravity compensation to the PD controller (no more integral component since we set the gain to 0).
+The gravity terms, so in this case the gravitational force pulling the pendulum towards its natural equilibrium position, tend to cause static positioning errors, so some robot manufacturers include a gravity model in the control law. The complete control law takes the form: torque = PID + gravity model.
