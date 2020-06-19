@@ -8,11 +8,7 @@ To improve this response, we can use a concept called feedforward compensation.
 
 ## Feedforward Compensation
 
-In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system, independent of the process uncertainty, provided only  that the measured disturbance does not enter directly. (Source: [Feedforward Control](http://www.bgu.ac.il/chem_eng/pages/Courses/oren%20courses/Chapter_9.pdf))
-
-## Disturbance Rejection 
-
-Steady-state error.
+In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system, independent of the process uncertainty, provided only  that the measured disturbance does not enter directly. (Source: [Feedforward Control](http://www.bgu.ac.il/chem_eng/pages/Courses/oren%20courses/Chapter_9.pdf)) Disturbance rejection and steady-state error.
 
 ## The Challenge
 
