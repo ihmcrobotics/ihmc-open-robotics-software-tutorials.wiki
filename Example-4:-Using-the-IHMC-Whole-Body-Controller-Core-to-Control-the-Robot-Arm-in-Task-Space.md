@@ -1,4 +1,8 @@
+## Introduction
+
 The next technique we're going to explore is how to use the Whole-Body Controller Core (WBCC) for task space control of the arm end effector. As in the `robot-arm-one` and `robot-arm-two` examples, this example uses the same 7-DoF robot arm which is controlled using the IHMC WBCC. As with the `robot-arm-two` example, this example highlights the protocol for setting the controller and possibly running it with 3 different modes: inverse dynamics, inverse kinematics, and virtual model control. This time, the end-effector is controlled in taskspace to follow a 3D position and orientation trajectory. 
+
+## Understanding the Contents of the Project
 
 Let's take a look at `robot-arm-three` project in the package explorer. The files included in this project should be as follows:
 1. `RobotArmThreeSimulation.java` defines the control mode for the WBCC and can be changed to test the different modes. This file, as before, sets up and starts the simulation environment.
@@ -7,6 +11,8 @@ Let's take a look at `robot-arm-three` project in the package explorer. The file
 We are reusing the model and optimization parameters from the previous exercise (the build files establish a link between the previous project and the current one). 
 
 Now would be a good time to examine the code to fully understand how the the overall project is working.
+
+## Run the Simulation
 
 If you launch the `RobotArmThreeSimulation.java` class (Right Click -> Run As -> Java Application), you should see a familiar SCS simulation. However, if you press the Simulate button  you should see a different simulation from before: The robot arm will trace a trajectory through task space as animated in the simulation GUI:
 
