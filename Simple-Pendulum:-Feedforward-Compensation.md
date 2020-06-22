@@ -8,7 +8,7 @@ To improve this response, we can use a concept called feedforward compensation. 
 
 ## The Challenge
 
-We challenge you to figure out what do to get the steady-state error to become virtually 0. For a refresher on steady-state error, I invite you to check out [Example 2: Simple Pendulum With Controller] for a thorough explanation. First, set the integral gain to 0 so you aren't relying on that feedback. Then, use the information we've given you so far to edit the torque equation. If you would like some hints, check out these links.
+We challenge you to figure out what do to get the steady-state error to become virtually 0. For a refresher on steady-state error, I invite you to check out the [Steady-State Error Section of Example 2: Simple Pendulum With Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller#steady-state-error) for a thorough explanation. First, set the integral gain to 0 so you aren't relying on that feedback. Then, use the information we've given you so far to edit the torque equation. If you would like some hints, check out these links.
 
 * [Gravity Compensation in Robotics](https://www.tandfonline.com/doi/abs/10.1080/01691864.2015.1090334?scroll=top&needAccess=true&journalCode=tadr20)
 * [The Motion of a Pendulum](https://phys.libretexts.org/Bookshelves/University_Physics/Book%3A_Introductory_Physics_-_Building_Models_to_Describe_Our_World_(Martin%2C_Neary%2C_Rinaldo%2C_and_Woodman)/13%3A_Simple_Harmonic_Motion/13.04%3A_The_Motion_of_a_Pendulum)
