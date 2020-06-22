@@ -5,11 +5,11 @@
   * [Installing and Setting Up Gradle](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle)
   * [Extra Setup Guidelines](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Extra-Setup-Guidelines)
 * [Getting Started with Simulation Construction Set](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Simulation-Construction-Set)
-  * Importing Simple Pendulum Project]
-  * [SCS Tools](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/SCS-Tools)
+  * [Importing Simple Pendulum Project]
   * [Example 1: Simple Pendulum without Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-Simple-Pendulum-without-Controller)
   * [Example 2: Simple Pendulum with Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller)
   * [Simple Pendulum: Feedforward Compensation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Simple-Pendulum:-Feedforward-Compensation)
+  * [SCS Tools](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/SCS-Tools)
 * [Whole Body Controller Core Introduction](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Whole-Body-Controller-Core-Introduction)
   * [Importing Whole Body Controller Core Project]
   * [Example 1: The Mobile Simulation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation)
