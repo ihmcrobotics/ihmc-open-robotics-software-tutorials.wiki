@@ -1,4 +1,8 @@
+## Introduction
+
 Before introducing the IHMC whole-body controller core, let's go through one more example. The goal here, now that we have worked with the simulation environment SCS, is to introduce the basic concepts behind writing a robot controller. We will implement and manipulate a series of simple joint feedback controllers to control the joint positions of a 7-DoF (Degrees of Freedom) robot arm. To understand a bit more about degrees of freedom and robot arm movement, I invite you to watch this [short video](https://www.youtube.com/watch?reload=9&v=EjvdpkX9fD8) on the topics. 
+
+## Understanding the Contents of the Project
 
 Now let's look at the `robot-arm-one` project. It contains the "meat" of this example. There are four Java files here:
 
@@ -8,6 +12,8 @@ Now let's look at the `robot-arm-one` project. It contains the "meat" of this ex
 4. `SevenDoFArmParameters.java`, which defines several physical parameters for the robot arm model, such as mass properties and kinematic information.
 
 Again, for a more thorough explanation, I invite you to read through the code in the files. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations.
+
+## Run the Simulation
 
 Similarly to how we ran the Mobile simulation, open the `RobotArmOneSimulation` class, right-click in the code editor, and go down to Run As > Java Application:
 
@@ -19,6 +25,8 @@ SCS should launch after a moment and present you with the simulation GUI. If you
 ![SCS-7DoFArmOne](https://user-images.githubusercontent.com/44913703/82707343-7e0fe680-9c41-11ea-8048-b07ed089cc43.gif)
 
 Unlike the previous example, we now have a controller class: `RobotArmOneController`, which implements the interface `RobotController`, which controls the robot arm movement. The `RobotConbtroller.doControl()` method is called every simulation tick, which can be implemented to do Proportional-Derivative (PD) control on each joint separately to calculate the position, velocity, acceleration, and torque of each joint. In this example, these PD controllers are used to get the shoulder yaw joint and the elbow pitch joint to follow two sine wave trajectories.
+
+## Experiment with the Simulation
 
 Feel free to play with some of the parameters. Click `New Graph` to create a graph in which we can plot both the desired and the actual shoulder yaw joint angle. Now, look for the variables `desiredPositionShoulderYaw` and `q_shoulderYaw` and drag them to the new plot. They both should describe a sine wave with the joint angle closely following the desired value. 
 
