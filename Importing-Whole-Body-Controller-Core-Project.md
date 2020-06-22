@@ -8,7 +8,6 @@ Go to [Setting up the Development Environment for Tutorials](https://github.com/
 ## Step 2: Import the `whole-body-controller-core` project
 Open Eclipse and go to the Java perspective. In the top right corner of the screen click on the button: ![JavaPerspectiveButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-JavaPerspectiveButton.png).
 
-Start by importing the first simulation so we can get to know the Simulation Construction Set (SCS), our interactive GUI.
 Go to: _File -> Import..._
 In the new window, select _existing Gradle Project_:
 
