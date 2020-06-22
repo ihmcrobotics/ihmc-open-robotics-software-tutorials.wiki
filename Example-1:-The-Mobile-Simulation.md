@@ -1,4 +1,8 @@
+## Introduction
+
 Before introducing you to the IHMC whole-body controller core, let's quickly explore the Simulation Construction Set (aka SCS). SCS is the simulation environment that we will use throughout the rest of this tutorial set. We will start by using a prexisting simulation of a child's mobile toy.
+
+## Understanding the Contents of the Project
 
 Before we hop into the simulation, let's try to understand the code a bit better. 
 
@@ -7,6 +11,8 @@ Before we hop into the simulation, let's try to understand the code a bit better
 2. `MobileSimulation.java` sets up and starts (launches SCS) the simulation of mobile toy designed in `MobileRobot.java`.
 
 For a more thorough explanation, I invite you to read through the code in the files. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations. 
+
+## Run the Simulation
 
 Now we are ready to simulate the mobile. Open the file `MobileSimulation.java`:
 
