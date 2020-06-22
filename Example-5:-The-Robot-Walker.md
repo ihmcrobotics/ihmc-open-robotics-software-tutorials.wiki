@@ -1,4 +1,10 @@
-In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait. Let's look at `Robot-arm-four` project in the package explorer. The files included in this project should be as follows:
+## Introduction
+
+In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait.
+
+## Understanding the Contents of the Project
+
+Let's look at `Robot-arm-four` project in the package explorer. The files included in this project should be as follows:
 
 1. `M2Robot.java` creates the physical model of the simulated robot.
 2. `RobotWalkerFour.java` converts the simulated robot from `M2Robot` into an "inverse dynamics robot". As you may recall from our Example 2 description, an inverse dynamics robot represents the same robot as the simulated robot but offers a different set of features.
@@ -18,6 +24,8 @@ The transitions between states are displayed through the following diagram:
 Notice how the simulation starts in the `STANDING` state. As soon as the variable `walk` is set to true in the simulation GUI, the state machine will leave the `STANDING` state and transition into the `TRANSFER_TO_LEFT` state, causing the robot to start walking. The transitions from that point forward all happen "automatically" in the code once the needed changes in the state are completed. When the current state becomes `RIGHT_SUPPORT`, the machine transitions back to the `TRANSFER_TO_LEFT` state in order to create the continuous walking motion.
 
 Now would be a good time to examine the code to fully understand how the the overall project is working.
+
+## Run the Simulation
 
 Now let's run the `RobotWalkerFourSimulation` class to obtain the following simulation:
 
