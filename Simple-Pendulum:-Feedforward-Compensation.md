@@ -1,6 +1,6 @@
 ## Introduction 
 
-For the last example, we proposed a control method with a feedback PID controller that properly stabilized the pendulum at an almost horizontal position. While this feedback controller has a very low amount of steady state error (1 x 10^-6), fast responses haven't been obtained because effective control is achieved by the integral feedback that accompanies a time delay necessary for error accumulation. Notice how when running the simulation with the controller, the pendulum doesn't reach a fully horizontal position.
+For the last example, we proposed a control method with a feedback PID controller that properly stabilized the pendulum at an almost horizontal position. While this feedback controller has a very low amount of steady state error (1 x 10^-6), fast responses haven't been obtained because effective control is achieved by the integral feedback that accompanies a time delay necessary for error accumulation. Notice how when running the simulation with the controller, the pendulum doesn't reach a fully horizontal position and it is hesitating in that position. (Click _Simulate_, then pull the black line back to the start and press _Play_. See how the pendulum moves in real-time).
 
 ![pend w hesitate](https://user-images.githubusercontent.com/44913703/85308148-7d53b580-b476-11ea-908d-ec2aaabf900f.png)
 
@@ -27,9 +27,9 @@ If we add it to our equation for torque in `doControl()` in `simplePendulumContr
 
 ```sh
 torque = p_gain.getDoubleValue() * positionError + i_gain.getDoubleValue() * integralError + d_gain.getDoubleValue() * (0 - robot.getFulcrumAngularVelocity()) - 
-    	 robot.BALL_MASS * robot.getGravityZ() * robot.ROD_LENGTH * Math.sin(desiredPositionRadians.getDoubleValue()) 
+    	 robot.BALL_MASS * robot.getGravityZ() * robot.ROD_LENGTH * Math.sin(desiredPositionRadians.getDoubleValue());
 ```
-Now, when running the simulation, the pendulum should appear ever so slightly closer to the horizontal position, but have a much lower steady-state error of about -4 x 10^-14.
+Now, when running the simulation, the pendulum should appear ever so slightly closer to the horizontal position and hesitate much less. It should have a much lower steady-state error of about -4 x 10^-14.
 
 ![pend without hesitate](https://user-images.githubusercontent.com/44913703/85310946-47183500-b47a-11ea-960d-6ec1e7dab9b9.png)
 
