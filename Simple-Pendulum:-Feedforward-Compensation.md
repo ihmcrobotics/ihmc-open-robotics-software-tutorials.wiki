@@ -1,23 +1,41 @@
 # UNDER CONSTRUCTION
 ## Introduction 
 
-For the last example, we proposed a control method with a feedback PID controller that properly stabilized the pendulum at an almost horizontal position. While this feedback controller has a very low amount of steady state error (1 x 10^-6), fast responses haven't been obtained because effective control is achieved by the integral feedback that accompanies a time delay necessary for error accumulation. Notice how when running the simulation with the controller, the pendulum hesitates a bit at the horizontal position. 
+For the last example, we proposed a control method with a feedback PID controller that properly stabilized the pendulum at an almost horizontal position. While this feedback controller has a very low amount of steady state error (1 x 10^-6), fast responses haven't been obtained because effective control is achieved by the integral feedback that accompanies a time delay necessary for error accumulation. Notice how when running the simulation with the controller, the pendulum doesn't reach a fully horizontal position.
 
+![pend w hesitate](https://user-images.githubusercontent.com/44913703/85308148-7d53b580-b476-11ea-908d-ec2aaabf900f.png)
 
-
-To improve this response, we can use a concept called feedforward compensation.
-
-## Feedforward Compensation
-
-In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system, independent of the process uncertainty, provided only  that the measured disturbance does not enter directly. (Source: [Feedforward Control](http://www.bgu.ac.il/chem_eng/pages/Courses/oren%20courses/Chapter_9.pdf)) Disturbance rejection and steady-state error.
+To improve this response, we can use a concept called feedforward compensation. In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system, independent of the process uncertainty, provided only that the measured disturbance does not enter directly. (Source: [Feedforward Control](http://www.bgu.ac.il/chem_eng/pages/Courses/oren%20courses/Chapter_9.pdf))
 
 ## The Challenge
 
-We challenge you to figure out what do to get the steady-state error to become virtually 0. First, set the integral gain to 0 so you aren't relying on that feedback. Then, use the information we've given you so far to edit the torque equation. If you would like some hints, check out these links.
+We challenge you to figure out what do to get the steady-state error to become virtually 0. For a refresher on steady-state error, I invite you to check out [Example 2: Simple Pendulum With Controller] for a thorough explanation. First, set the integral gain to 0 so you aren't relying on that feedback. Then, use the information we've given you so far to edit the torque equation. If you would like some hints, check out these links.
 
-* [Feedforward Compensation]()
+* [Gravity Compensation in Robotics](https://www.tandfonline.com/doi/abs/10.1080/01691864.2015.1090334?scroll=top&needAccess=true&journalCode=tadr20)
 * [The Motion of a Pendulum](https://phys.libretexts.org/Bookshelves/University_Physics/Book%3A_Introductory_Physics_-_Building_Models_to_Describe_Our_World_(Martin%2C_Neary%2C_Rinaldo%2C_and_Woodman)/13%3A_Simple_Harmonic_Motion/13.04%3A_The_Motion_of_a_Pendulum)
 
 ## Solution: Gravity Compensation 
 
-The gravity terms, so in this case the gravitational force pulling the pendulum towards its natural equilibrium position, tend to cause static positioning errors, so some robot manufacturers include a gravity model in the control law. The complete control law takes the form: torque = PID + gravity model.
+The actuator power required to resist joint torque caused by the weight of robot links can be a significant problem. Gravity compensation is a well-known technique in robot design to achieve equilibrium throughout the range of motion and as a result to reduce the loads on the actuator. (Source: [Gravity Compensation in Robotics](https://www.tandfonline.com/doi/abs/10.1080/01691864.2015.1090334?scroll=top&needAccess=true&journalCode=tadr20)) The gravity terms, so in this case the gravitational force pulling the pendulum towards its natural equilibrium position, tend to cause static positioning errors, so some robot manufacturers include a gravity model in the control law. The complete control law takes the form: torque = PID control law + gravity model.
+
+![gravity model](https://user-images.githubusercontent.com/44913703/85309839-cad12200-b478-11ea-811d-f3511428b077.png)
+
+For a simple pendulum, the torque from the force of gravity is: 
+
+![torque on a pendulum](https://user-images.githubusercontent.com/44913703/85309548-601fe680-b478-11ea-814d-9b19e2df7ab0.png)
+
+If we add it to our equation for torque in `doControl()` in `simplePendulumController.java`, we have that 
+
+```sh
+torque = p_gain.getDoubleValue() * positionError + i_gain.getDoubleValue() * integralError + d_gain.getDoubleValue() * (0 - robot.getFulcrumAngularVelocity()) - 
+    	 robot.BALL_MASS * robot.getGravityZ() * robot.ROD_LENGTH * Math.sin(desiredPositionRadians.getDoubleValue()) 
+```
+Now, when running the simulation, the pendulum should appear ever so slightly closer to the horizontal position, but have a much lower steady-state error of about -4 x 10^-14.
+
+![pend without hesitate](https://user-images.githubusercontent.com/44913703/85310946-47183500-b47a-11ea-960d-6ec1e7dab9b9.png)
+
+
+
+
+
+
