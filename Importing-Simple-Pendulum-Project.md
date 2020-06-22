@@ -16,10 +16,10 @@ In the new window, select _existing Gradle Project_:
 
 When prompted for the _Project root directory_ select the Browse option. Inside your eclipse workspace folder, find and open _ihmc-open-robotics-software-tutorials_, inside of which is the folder _simple-pendulum_:
 
-![newWBCCfolder](https://user-images.githubusercontent.com/44913703/83813675-6e51c280-a683-11ea-8007-653922fab63e.png)
+![real import simple pend](https://user-images.githubusercontent.com/44913703/85327752-1abde200-b495-11ea-92e5-ce1fbfb58c4f.png)
 
 Click _Next_ twice and then _Finish_. We use Gradle to manage our dependencies, meaning that it'll find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your _Package Explorer_ view should look like this:
 
-![wbcc final](https://user-images.githubusercontent.com/44913703/83813701-7f9acf00-a683-11ea-9e69-b6f3123ea346.png)
+![simple pend package](https://user-images.githubusercontent.com/44913703/85327755-1bef0f00-b495-11ea-89d2-b1d25704aa4d.png)
 
 Now that all the examples for this tutorial set are imported, it's time to start looking at the them, starting with [Example 1: Simple Pendulum Without Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-Simple-Pendulum-without-Controller)!
