@@ -25,6 +25,8 @@ Let's get into a breakdown of the pages in this set.
 
 * [Example 2: Simple Pendulum With Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller): In this tutorial we will illustrate the action of a controller on joints by forcing the pendulum to keep an horizontal position. To this end we will write a simple PID controller that will adjust the torque of the PinJoint at the fulcrum. 
 
+* [Example 3: Falling Brick]: In this tutorial we will create a simulation of a brick falling on a wavy ground. You will gain more experience with specifying ground contact, terrain, and damping. 
+
 * [SCS Tools](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/SCS-Tools): This page outlines the tools and tricks of SCS.
 
 Let's get started with [Importing Simple Pendulum Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simple-Pendulum-Project)!
