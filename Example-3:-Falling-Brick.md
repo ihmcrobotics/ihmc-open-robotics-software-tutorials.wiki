@@ -29,7 +29,15 @@ Two main changes from `simple-pendulum`:
 #### FallingBrickRobot.java
 
 Methods: 
-`GroundContactJoint`: 
+`GroundContactJoint`: The class GroundContactPoint is an extension of ExternalForcePoint. GroundContactPoints also have the YoVariables tdx, tdy, tdz which is the location where the GroundContactPoint first contacts the ground and fs, which is a footswitch. If fs.val equals 1.0, then the GroundContactPoint is contacting the ground, if it equals 0.0, the point is not contacting the ground. To turn the GroundContactPoint off, set fs.val equal to -1.0.
 
+Given a KinematicPoint, ExternalForcePoint, or GroundContactPoint, you can extract the automatically created variables.
 
+For example the following code will create an ExternalForcePoint, attach it to a Joint, and apply a force of 1.0 in the Z direction:
 
+```sh
+point1 = ExternalForcePoint("efp1", new Vector3d(), rob);
+previousJoint.addExternalForcePoint(point1);
+YoVariable efp1_fz = point1.fz;
+efp1_fz.val = 1.0;
+```
