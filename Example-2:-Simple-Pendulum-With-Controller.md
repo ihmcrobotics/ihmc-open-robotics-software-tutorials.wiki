@@ -189,4 +189,5 @@ Now press the _Simulate_ button. This time the pendulum should start moving and 
 
 ![](https://ihmcrobotics.github.io/img/scs-tutorials/simple-pendulum/simple_pendulum_controller.gif)
 
+## Experiment with the Simulation 
 You can now experiment with different initial parameters and controller gains. If you would like another challenge, move on to [Simple Pendulum: Feedforward Compensation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Simple-Pendulum:-Feedforward-Compensation) to experiment with another controller for this pendulum.
