@@ -56,19 +56,23 @@ Now let's take a look at the two busiest components of this class: the construct
 
 ##### FallingBrickRobot()
 
+In the constructor, there are some components that we have seen in the previous tutorial: creation of the robot model, initialization of the robot, and the initialization of the controller. The new components that we are going to focus on are the addition of ground contact points to the brick and the instantiation of the ground contact model.
 
-`GroundContactJoint`: The class GroundContactPoint is an extension of ExternalForcePoint. GroundContactPoints also have the YoVariables tdx, tdy, tdz which is the location where the GroundContactPoint first contacts the ground and fs, which is a footswitch. If fs.val equals 1.0, then the GroundContactPoint is contacting the ground, if it equals 0.0, the point is not contacting the ground. To turn the GroundContactPoint off, set fs.val equal to -1.0.
+Let's start by taking a look at the `GroundContactJoint` class. It is an extension of `ExternalForcePoint`, which is an extension of `Kinematic Point`. Let's understand the purpose and use of each of these to fully understand was `GroundContactPoint` does.
 
-Given a KinematicPoint, ExternalForcePoint, or GroundContactPoint, you can extract the automatically created variables.
+The creation of a point requires a name, offset, and a robot. The offset refers to the vector from the joint that the point will be attached to using the `addKinematicPoint()`, `addExternalForcePoint()`, or `addGroundContactPoint()` methods of `Joint`. The point will move with the Joint in the same way that a `Link` will move with the `Joint`. The three types of points specified above are as follows: 
 
-For example the following code will create an ExternalForcePoint, attach it to a Joint, and apply a force of 1.0 in the Z direction:
+* `KinematicPoint`: can monitor the Cartesian position and velocity of a point on the robot. When a `KinematicPoint` is created, `YoVariable`s for position (`name_x`, `name_y`, `name_z`), velocity (`name_dx`, `name_dy`, `name_dz`), angular velocity (`name_wx`, `name_wy`, `name_wz`), and offset (`nameoffx`, `nameoffy`, `nameoffz`) are automatically created (all in world coordinates). These variables get updated whenever the robot is updated.
+* `ExternalForcePoint`: an extension of `KinematicPoint` that can apply an external force to the monitored point. When an `ExternalForcePoint` is created, the `YoVariable`s for force (`name_fx`, `name_fy`, `name_fz`), moment (`name_mx`, `name_my`, `name_mz`), and impulse (`name_px`, `name_py`, `name_pz`) are automatically created (all in world coordinates). These variables can be set by the user to simulate a force acting on the robot at that point, or can be set by a ground contact model, or other object if the `ExternalForcePoint` is being used to model a contact or other event.
+* `GroundContactPoint`: an extension of `ExternalForcePoint` that can model ground contact at the monitored point. A `GroundContactPoint` also has the `YoVariable`s for touchdown location (`name_tdx`, `name_tdy`, `name_tdz`), slip (`name_slip`), collision count (`name_coll`), surface normal (`name_nx`, `name_ny`, `name_nz`), and footswitch (`name_fs`). Touchdown location refers to the location where the `GroundContactPoint` first contacts the ground. Footswitch specifies if the point is contacting the ground.  If `point.isInContact()` returns true, meaning that `fs.getDoubleValue() > 0.5`, then the `GroundContactPoint` is contacting the ground. If it returns false, the point is not contacting the ground. To turn the `GroundContactPoint` off, set `fs` equal to -1.0. This can be done using the `point.disable()` method.
 
-```sh
-point1 = ExternalForcePoint("efp1", new Vector3d(), rob);
-previousJoint.addExternalForcePoint(point1);
-YoVariable efp1_fz = point1.fz;
-efp1_fz.val = 1.0;
-```
+Now, to create a new `GroundContactPoint`, we use the following method: 
+
+`GroundContactPoint(String name, Vector3D offset, Robot rob)`
+
+where offset is the `Vector3D from the parent joint.
+
+Notice that the groundModel is an instance of the class LinearGroundContactModel and the GroundProfile is an instance of the class WavyGroundProfile(). Since LinearGroundContactModel implements the interface GroundContactModel, it defines the method doGroundContact, where the ground contact forces are computed.
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
@@ -76,6 +80,20 @@ efp1_fz.val = 1.0;
 
 
 #### WavyGroundProfile.java
+
+Since LinearGroundContactModel implements the interface GroundContactModel, it defines the method doGroundContact, where the ground contact forces are computed.
+
+Since WavyGroundProfile implements the interface GroundProfile, it defines the methods:
+heightAt, isClose, surfaceNormalAt, closestIntersectionTo, closestIntersectionAndNormalAt, getXmin, getXmax, getYmin, getYmax, getXTiles, and getYTiles.
+
+The point where the height of the ground is defined is in heightAt:
+return 1.0 * Math.exp(-Math.abs(2.0x)) * Math.exp(-Math.abs(2.0y)) * Math.sin(2.0Math.PI0.7x);*
+
+Study the doGroundContact and resolveContactForceZUp methods
+
+These can be found in the file LinearStickSlipGroundContactModel.java
+
+Notice that the ground is modeled as a linear spring-damper in the x and y directions and a non-linear spring and a linear damper in the z direction. Using a non-linear (hardening) spring in the z direction is a standard way to prevent ground chatter or bounce while still simulating a stiff ground. This GroundContactModel is a simple one and does not take into consideration the surface normal of the ground, or ground slipping. For this example simulation, that is ok, but in many instances, these effects are important. If so, then you should use one of the other ground contact models in the com.yobotics.simulationconstructionset.utils package, or create your own.
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
@@ -85,10 +103,21 @@ Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click
 
 ADD GIF OF THE FALLING BRICK
 
-## Experiment with the Simulation 
+## Experiment with the Simulation
 
-Try setting `qd_x`, `qd_y`, and `qd_z` each to 2 in SCS. Watch some funky stuff happen.
+#### Change the Velocity of the Brick
+Try playing with the entry boxes `qd_x`, `qd_y`, and `qd_z` in SCS. For example, set each to 2 and simulate to observe a cool phenomenon occur. 
 
-Try also experimenting with the damping constants in `WavyGroundProfile.java`. Note that as you lower the stiffnesses, greater penetration into the ground will occur. As you lower the damping constants, vibrations occur longer. However, if you increase the stiffness or damping constants too much, instabilities can occur due to numerical instabilities. As a general rule of thumb, ground stiffness and damping are tuned experimentally until an acceptable ground penetration and bounce is achieved. Try tuning the ground parameters for different ground penetration and bounce.
+#### Change the Stiffness of the Ground
+Try experimenting with the damping constants defined in `FallingBrickRobot.java` when intantiating the `LinearGroundContactModel`. Note that as you lower the stiffnesses, greater penetration into the ground will occur. As you lower the damping constants, vibrations occur longer. However, if you increase the stiffness or damping constants too much, instabilities can occur due to numerical instabilities. As a general rule of thumb, ground stiffness and damping are tuned experimentally until an acceptable ground penetration and bounce is achieved. Try tuning the ground parameters for different ground penetration and bounce.
 
+#### Change the Shape of the Brick
+Try creating different shapes in the `base()` method in `FallingBrickRobot.java` and observe how they react to the wavy ground. Two other shapes (cube and cone) have been provided in the comments. Un-comment each to see a different reaction occur.
+
+#### Change the Profile of the Terrain
+Try changing the method `heightAt()` in `WavyGroundProfile.java`. Run the simulation and see how the profile of the ground changed. Some funky ones we've discovered are:
+
+INSERT SOME COOL FUNCTIONS
+
+#### Check Out the Different Ground Profiles
 Various `GroundProfile3D`s and `GroundContactModel`s are provided in the `us.ihmc.simulationconstructionset.util` package. You should examine the source code of these files in order to determine the model and profile best for your simulation, and to understand how to create your own custom ground contact model.
