@@ -50,9 +50,37 @@ As stated above, `FallingBrickRobot.java` is a little different from `SimplePend
 * Other methods: 
   * `base(String name, AppearanceDefinition appearance)`: This method creates and returns a brick link instance. It creates a pyramid cube to represent the brick.
   * `initRobot()`: This method get the position, velocity, and acceleration variables of the brick from the YoVariable registry and sets their initial values.
-  * `initControl()`: This method initializes the robot controller. From this method, we can see that we are going to be controlling the robot's energy and accelerations in the x, y, and z directions.
+  * `initControl()`: This method initializes the robot controller. From this method, we can see that we are going to be controlling the brick's accelerations in the x, y, and z directions and its energy.
 
-Now let's take a look at the two busiest components of this class: the constructor `FallingBrickRobot()` and the `doControl()` method.
+Now let's take a look at the two busiest components of this class: the `doControl()` method and the constructor `FallingBrickRobot()`.
+
+##### doControl() Method
+
+This method is setting the energy and angular velocities of the falling brick. From physics, we know that a falling body's energy is the sum of its potential, linear kinetic, and rotational kinetic energies. Thus, we have that:
+
+`energy = m*g*h + 1/2*m*v^2 + 1/2*I*ω^2`
+
+where m = mass of the brick, g = gravitational force, h = height of the brick, v = velocity of the brick, I = moment of inertia (rotational inertia) of the brick, and ω = angular velocity of the brick. Since we have motion in the x, y and z directions, we must consider kinetic and rotational energies in all three directions. Thus, our equation becomes: 
+
+`energy = m*g*h + 1/2*m*vx^2 + 1/2*m*vy^2 + 1/2*m*vz^2 + 1/2*Ix*ωx^2 + 1/2*Iy*ωy^2 + 1/2*Iz*ωz^2`
+
+Translating that into code and using the variables from the class, we have that: 
+```sh
+energy.set(M1 * G * q_z.getDoubleValue() + 0.5 * M1 * qd_x.getDoubleValue() * qd_x.getDoubleValue()
+      + 0.5 * M1 * qd_y.getDoubleValue() * qd_y.getDoubleValue() + 0.5 * M1 * qd_z.getDoubleValue() * qd_z.getDoubleValue()
+      + 0.5 * Ixx1 * qd_wx.getDoubleValue() * qd_wx.getDoubleValue() + 0.5 * Iyy1 * qd_wy.getDoubleValue() * qd_wy.getDoubleValue()
+      + 0.5 * Izz1 * qd_wz.getDoubleValue() * qd_wz.getDoubleValue());
+```
+
+For a deeper explanation on the energy of falling body, I invite you to check out [this video](https://www.youtube.com/watch?v=m2j7ddWOfNA) that goes through some examples on systems that have potential, linear kinetic, and rotational kinetic energy. Now, let's understand how we set the angular accelerations in the x, y, and z directions. From physics, we know that 
+
+`τ = Iα` 
+
+where τ = torque, I = moment of inertia, and α = angular acceleration. By rearranging the equation we get that:
+
+`α = τ/I`
+
+Let's now take a look at the constructor `FallingBrickRobot()`.
 
 ##### FallingBrickRobot()
 
@@ -66,20 +94,17 @@ The creation of a point requires a name, offset, and a robot. The offset refers 
 * `ExternalForcePoint`: an extension of `KinematicPoint` that can apply an external force to the monitored point. When an `ExternalForcePoint` is created, the `YoVariable`s for force (`name_fx`, `name_fy`, `name_fz`), moment (`name_mx`, `name_my`, `name_mz`), and impulse (`name_px`, `name_py`, `name_pz`) are automatically created (all in world coordinates). These variables can be set by the user to simulate a force acting on the robot at that point, or can be set by a ground contact model, or other object if the `ExternalForcePoint` is being used to model a contact or other event.
 * `GroundContactPoint`: an extension of `ExternalForcePoint` that can model ground contact at the monitored point. A `GroundContactPoint` also has the `YoVariable`s for touchdown location (`name_tdx`, `name_tdy`, `name_tdz`), slip (`name_slip`), collision count (`name_coll`), surface normal (`name_nx`, `name_ny`, `name_nz`), and footswitch (`name_fs`). Touchdown location refers to the location where the `GroundContactPoint` first contacts the ground. Footswitch specifies if the point is contacting the ground.  If `point.isInContact()` returns true, meaning that `fs.getDoubleValue() > 0.5`, then the `GroundContactPoint` is contacting the ground. If it returns false, the point is not contacting the ground. To turn the `GroundContactPoint` off, set `fs` equal to -1.0. This can be done using the `point.disable()` method.
 
-Now, to create a new `GroundContactPoint`, we use the following method: 
+Lastly, to create a new `GroundContactPoint`, we use the following method: 
 
 `GroundContactPoint(String name, Vector3D offset, Robot rob)`
 
-where offset is the `Vector3D from the parent joint.
-
-Notice that the groundModel is an instance of the class LinearGroundContactModel and the GroundProfile is an instance of the class WavyGroundProfile(). Since LinearGroundContactModel implements the interface GroundContactModel, it defines the method doGroundContact, where the ground contact forces are computed.
+where offset is the `Vector3D` from the parent joint. The forces applied to a `GroundContactPoint` are determined by the `GroundContactModel` which is set for the `Robot`. We will go through the `GroundContactModel` further in the [WavyGroundProfile.java] section.
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
-##### doControl()
-
-
 #### WavyGroundProfile.java
+
+Notice that the groundModel is an instance of the class LinearGroundContactModel and the GroundProfile is an instance of the class WavyGroundProfile(). Since LinearGroundContactModel implements the interface GroundContactModel, it defines the method doGroundContact, where the ground contact forces are computed.
 
 Since LinearGroundContactModel implements the interface GroundContactModel, it defines the method doGroundContact, where the ground contact forces are computed.
 
