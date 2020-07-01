@@ -117,11 +117,7 @@ Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click
 ## Experiment with the Simulation
 
 #### Change the Velocity and Acceleration of the Brick
-Try experimenting with the entry boxes in SCS. For example, set `qd_x` to 0.5 and `qd_z` to 4.0 to change the velocity of the block in the x and z directions. Press enter when done entering each value, and then click the _Simulate_ button to observe the brick jump over the large hump and roll down the other side of the hump. To speed up the simulation, comment out the following line that sets the simulation in real-time 
-
-```sh
-sim.setSimulateNoFasterThanRealTime(true);
-```
+Try experimenting with the entry boxes in SCS. For example, set `qd_x` to 0.5 and `qd_z` to 4.0 to change the velocity of the block in the x and z directions. Press enter when done entering each value, and then click the _Simulate_ button to observe the brick jump over the large hump and roll down the other side of the hump. To speed up the simulation, comment out the following line that sets the simulation in real-time `sim.setSimulateNoFasterThanRealTime(true);`
 
 #### Change the Stiffness of the Ground
 Try experimenting with the damping constants defined in `FallingBrickRobot.java` when intantiating the `LinearGroundContactModel`. Note that as you lower the stiffnesses, greater penetration into the ground will occur. As you lower the damping constants, vibrations occur longer. However, if you increase the stiffness or damping constants too much, instabilities can occur due to numerical instabilities. As a general rule of thumb, ground stiffness and damping are tuned experimentally until an acceptable ground penetration and bounce is achieved. Try tuning the ground parameters for different ground penetration and bounce.
