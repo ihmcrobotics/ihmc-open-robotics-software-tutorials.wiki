@@ -123,8 +123,11 @@ Try experimenting with the entry boxes in SCS. For example, set `qd_x` to 0.5 an
 Try experimenting with the damping constants defined in `FallingBrickRobot.java` when intantiating the `LinearGroundContactModel`. Note that as you lower the stiffnesses, greater penetration into the ground will occur. As you lower the damping constants, vibrations occur longer. However, if you increase the stiffness or damping constants too much, instabilities can occur due to numerical instabilities. As a general rule of thumb, ground stiffness and damping are tuned experimentally until an acceptable ground penetration and bounce is achieved. Try tuning the ground parameters for different ground penetration and bounce.
 
 #### Change the Shape of the Brick
-Try creating different shapes in the `base()` method in `FallingBrickRobot.java` and observe how they react to the wavy ground. Two other shapes (cube and cone) have been provided in the comments. Un-comment each to see a different behavior occur.
-
+Try creating different shapes in the `base()` method in `FallingBrickRobot.java` and observe how they react to the wavy ground. Two other shapes have been provided below. Try them out to observe the different behaviors.
+```sh 
+linkGraphics.addCube((float)BASE_L, (float)BASE_W, (float)BASE_H, appearance);
+linkGraphics.addCone((float)BASE_L,(float)BASE_W, appearance);
+```
 #### Change the Profile of the Terrain
 Try changing the method `heightAt()` in `WavyGroundProfile.java`. Run the simulation and see how the profile of the ground changed. Some interesting ones we've discovered are:
 
