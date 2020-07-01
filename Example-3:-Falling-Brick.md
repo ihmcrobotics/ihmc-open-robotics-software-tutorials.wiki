@@ -1,5 +1,3 @@
-# UNDER CONSTRUCTION
-
 ## Introduction 
 
 In this tutorial we will create a simulation of a brick falling on a wavy ground. You will gain more experience with specifying ground contact, terrain, and damping.
