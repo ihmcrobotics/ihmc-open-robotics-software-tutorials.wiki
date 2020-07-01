@@ -82,7 +82,7 @@ Let's now take a look at the constructor `FallingBrickRobot()`.
 
 In the constructor, there are some components that we have seen in the previous tutorial: creation of the robot model, initialization of the robot, and the initialization of the controller. The new components that we are going to focus on are the addition of ground contact points to the brick and the instantiation of the ground contact model.
 
-Let's start by taking a look at the `GroundContactJoint` class. It is an extension of `ExternalForcePoint`, which is an extension of `Kinematic Point`. Let's understand the purpose and use of each of these to fully understand was `GroundContactPoint` does.
+Let's start by taking a look at the `GroundContactJoint` class. In this example, this class is used to add ground contact points to the brick. It is an extension of `ExternalForcePoint`, which is an extension of `Kinematic Point`. Let's understand the purpose and use of each of these to fully understand was `GroundContactPoint` does.
 
 The creation of a point requires a name, offset, and a robot. The offset refers to the vector from the joint that the point will be attached to using the `addKinematicPoint()`, `addExternalForcePoint()`, or `addGroundContactPoint()` methods of `Joint`. The point will move with the Joint in the same way that a `Link` will move with the `Joint`. The three types of points specified above are as follows: 
 
@@ -141,8 +141,8 @@ Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click
 
 ## Experiment with the Simulation
 
-#### Change the Velocity of the Brick
-Try experimenting with the entry boxes `qd_x`, `qd_y`, and `qd_z` in SCS. For example, set each to 2 to change the velocity of the block in all three directions, and simulate to observe a cool phenomenon occur. To speed up the simulation, comment out the following line that sets the simulation in real-time 
+#### Change the Velocity and Acceleration of the Brick
+Try experimenting with the entry boxes in SCS. For example, set `qd_x` to 0.5 and `qd_z` to 4.0 to change the velocity of the block in the x and z directions. Press enter when done entering each value, and then click the _Simulate_ button to observe the brick jump over the large hump and roll down the other side of the hump. To speed up the simulation, comment out the following line that sets the simulation in real-time 
 
 ```sh
 sim.setSimulateNoFasterThanRealTime(true);
@@ -155,9 +155,29 @@ Try experimenting with the damping constants defined in `FallingBrickRobot.java`
 Try creating different shapes in the `base()` method in `FallingBrickRobot.java` and observe how they react to the wavy ground. Two other shapes (cube and cone) have been provided in the comments. Un-comment each to see a different behavior occur.
 
 #### Change the Profile of the Terrain
-Try changing the method `heightAt()` in `WavyGroundProfile.java`. Run the simulation and see how the profile of the ground changed. Some funky ones we've discovered are:
+Try changing the method `heightAt()` in `WavyGroundProfile.java`. Run the simulation and see how the profile of the ground changed. Some interesting ones we've discovered are:
 
-INSERT SOME COOL FUNCTIONS
+1. `return 1.0 * Math.exp(-Math.abs(2.0 * x)) * Math.exp(-Math.abs(2.0 * y));`. Be sure to change the location of the brick so it's not starting within the ground and change the camera orientation to better see the simulation. We suggest changing the the initial position of the brick to (0, 0, 1.2). You can do this by changing the corresponding lines in `FallingBrickRobot.java` to have the following values: 
+
+```sh 
+q_x.set(0.0);
+q_y.set(0.0);
+q_z.set(1.2);
+```
+To change the camera position, change the following line in `FallingBrickSimulation.java` to: 
+```sh
+sim.setCameraPosition(9.0, -1.1, 3.8);
+```
+
+If done as we have, your simulation should look like this.
+
+![funfallingbrick](https://user-images.githubusercontent.com/44913703/86274672-a9b6b280-bb97-11ea-8c15-99cf368df2ab.gif)
+
+2. `return 1.0 * Math.exp(-Math.abs(2.0 * x)) * Math.cos(Math.PI * Math.pow(y, 2));` with a block position of (0.0, 0.4, 1.2) and a camera position of (7.5, 2.6, 6.0).
+
+If done as we have, your simulation should look like this.
+
+![thirdfallingbrick](https://user-images.githubusercontent.com/44913703/86279858-55640080-bba0-11ea-9d5c-1fb99e335f90.gif)
 
 #### Check Out the Different Ground Profiles
 Various `GroundProfile3D`s and `GroundContactModel`s are provided in the `us.ihmc.simulationconstructionset.util` package. You should examine the source code of these files in order to determine the model and profile best for your simulation, and to understand how to create your own custom ground contact model.
