@@ -38,7 +38,7 @@ This class has a few new SCS tools implemented that we didn't see in `simple-pen
 
 #### FallingBrickRobot.java
 
-As stated above, `FallingBrickRobot.java` is a little different from `SimplePendulumRobot.java` in that it includes both the robot model and the controller in the class (acting like a combination of `SimplePendulumRobot.java` and `SimplePendulumController.java`. `FallingBrickRobot` extends `Robot`, which contains a lot of built in dynamics and graphics, thus providing n easy way to create a new robot model. `FallingBrickRobot` also implements `RobotController` (extends `RobotControlElement`), which is responsible for creating the feedback controller. Now, let's examine the methods included in `FallingBrickRobot`: 
+As stated above, `FallingBrickRobot.java` is a little different from `SimplePendulumRobot.java` in that it includes both the robot model and the controller in the class (acting like a combination of `SimplePendulumRobot.java` and `SimplePendulumController.java`). `FallingBrickRobot` extends `Robot`, which contains a lot of built in dynamics and graphics, thus providing an easy way to create a new robot model. `FallingBrickRobot` also implements `RobotController` (extends `RobotControlElement`), which is responsible for creating the feedback controller. Now, let's examine the methods included in `FallingBrickRobot`: 
 
 * Methods required by the `RobotControlElement` interface:
   * `initialize()`: This method initializes the controller. We will not be using it in this example.
@@ -50,13 +50,13 @@ As stated above, `FallingBrickRobot.java` is a little different from `SimplePend
 * Other methods: 
   * `base(String name, AppearanceDefinition appearance)`: This method creates and returns a brick link instance. It creates a pyramid cube to represent the brick.
   * `initRobot()`: This method get the position, velocity, and acceleration variables of the brick from the YoVariable registry and sets their initial values.
-  * `initControl()`: This method initializes the robot controller. From this method, we can see that we are going to be controlling the brick's accelerations in the x, y, and z directions and its energy.
+  * `initControl()`: This method initializes the robot controller. From this method, we can see that we are going to be controlling the brick's angular accelerations in the x, y, and z directions and its energy.
 
 Now let's take a look at the two busiest components of this class: the `doControl()` method and the constructor `FallingBrickRobot()`.
 
 ##### doControl() Method
 
-This method is setting the energy and angular velocities of the falling brick. From physics, we know that a falling body's energy is the sum of its potential, linear kinetic, and rotational kinetic energies. Thus, we have that:
+This method is setting the energy and angular accelerations of the falling brick. From physics, we know that a falling body's energy is the sum of its potential, linear kinetic, and rotational kinetic energies. Thus, we have that:
 
 `energy = m*g*h + 1/2*m*v^2 + 1/2*I*ω^2`
 
@@ -72,13 +72,7 @@ energy.set(M1 * G * q_z.getDoubleValue() + 0.5 * M1 * qd_x.getDoubleValue() * qd
       + 0.5 * Izz1 * qd_wz.getDoubleValue() * qd_wz.getDoubleValue());
 ```
 
-For a deeper explanation on the energy of falling body, I invite you to check out [this video](https://www.youtube.com/watch?v=m2j7ddWOfNA) that goes through some examples on systems that have potential, linear kinetic, and rotational kinetic energy. Now, let's understand how we set the angular accelerations in the x, y, and z directions. From physics, we know that 
-
-`τ = Iα` 
-
-where τ = torque, I = moment of inertia, and α = angular acceleration. By rearranging the equation we get that:
-
-`α = τ/I`
+For a deeper explanation on the energy of falling body, I invite you to check out [this video](https://www.youtube.com/watch?v=m2j7ddWOfNA) that goes through some examples on systems that have potential, linear kinetic, and rotational kinetic energy. Now, let's understand how we set the angular accelerations in the x, y, and z directions. 
 
 Let's now take a look at the constructor `FallingBrickRobot()`.
 
@@ -94,31 +88,46 @@ The creation of a point requires a name, offset, and a robot. The offset refers 
 * `ExternalForcePoint`: an extension of `KinematicPoint` that can apply an external force to the monitored point. When an `ExternalForcePoint` is created, the `YoVariable`s for force (`name_fx`, `name_fy`, `name_fz`), moment (`name_mx`, `name_my`, `name_mz`), and impulse (`name_px`, `name_py`, `name_pz`) are automatically created (all in world coordinates). These variables can be set by the user to simulate a force acting on the robot at that point, or can be set by a ground contact model, or other object if the `ExternalForcePoint` is being used to model a contact or other event.
 * `GroundContactPoint`: an extension of `ExternalForcePoint` that can model ground contact at the monitored point. A `GroundContactPoint` also has the `YoVariable`s for touchdown location (`name_tdx`, `name_tdy`, `name_tdz`), slip (`name_slip`), collision count (`name_coll`), surface normal (`name_nx`, `name_ny`, `name_nz`), and footswitch (`name_fs`). Touchdown location refers to the location where the `GroundContactPoint` first contacts the ground. Footswitch specifies if the point is contacting the ground.  If `point.isInContact()` returns true, meaning that `fs.getDoubleValue() > 0.5`, then the `GroundContactPoint` is contacting the ground. If it returns false, the point is not contacting the ground. To turn the `GroundContactPoint` off, set `fs` equal to -1.0. This can be done using the `point.disable()` method.
 
-Lastly, to create a new `GroundContactPoint`, we use the following method: 
+To create a new `GroundContactPoint`, we use the following method: 
 
-`GroundContactPoint(String name, Vector3D offset, Robot rob)`
+```sh
+GroundContactPoint(String name, Vector3D offset, Robot rob)
+```
 
-where offset is the `Vector3D` from the parent joint. The forces applied to a `GroundContactPoint` are determined by the `GroundContactModel` which is set for the `Robot`. We will go through the `GroundContactModel` further in the [WavyGroundProfile.java] section.
+where offset is the `Vector3D` from the parent joint. The forces applied to a `GroundContactPoint` are determined by the `GroundContactModel` which is set for the `Robot`. Notice that the ground model instantiated in this example is an instance of the class `LinearGroundContactModel`. 
+
+```sh
+GroundContactModel groundModel = new LinearGroundContactModel(this, 1422, 150.6, 50.0, 1000.0, getRobotsYoVariableRegistry());
+```
+
+Since `LinearGroundContactModel` implements the interface `GroundContactModel`, it defines the method `doGroundContact()`, which sets the ground contact forces given their positions, velocities, and the ground profile (applies to each `GroundContactPoint`). It also defines the methods `setGroundProfile3D()` and `getGroundProfile3D()`, which are responsible for setting and getting the ground profile respectively. Take a look at the `doGroundContact()` and `resolveContactForceZUp()` methods, which can be found in the file `LinearStickSlipGroundContactModel.java` (`LinearGroundContactModel` extends it). Notice that the ground is modeled as a linear spring-damper in the x and y directions and a non-linear spring and a linear damper in the z direction. Using a non-linear (hardening) spring in the z direction is a standard way to prevent ground chatter or bounce while still simulating a stiff ground. This `GroundContactModel` is a simple one and does not take into consideration the surface normal of the ground, or ground slipping. For this example simulation, that is okay, but in many instances, these effects are important. 
+
+The last thing to look at before moving on is the `GroundProfile3D` instantiation in the constructor. 
+
+```sh
+GroundProfile3D profile = new WavyGroundProfile();
+```
+
+Notice how `GroundProfile3D` is an instance of the class `WavyGroundProfile()`. `GroundProfile3D` is responsible for defining the contour of the terrain. We will go through the ground profile further in the [WavyGroundProfile.java] section.
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
 #### WavyGroundProfile.java
 
-Notice that the groundModel is an instance of the class LinearGroundContactModel and the GroundProfile is an instance of the class WavyGroundProfile(). Since LinearGroundContactModel implements the interface GroundContactModel, it defines the method doGroundContact, where the ground contact forces are computed.
+As we stated in the previous section, this class is responsible for defining the contour of the terrain. Since `WavyGroundProfile` implements the interface `GroundProfile`, it defines the following methods:
+* `heightAndNormalAt`: This method sets the surface normal and returns the height of the ground profile at the provided point.
+* `heightAt`: This method returns the height of this ground profile, given the x, y, and z values. In this example, this function is defined as
 
-Since LinearGroundContactModel implements the interface GroundContactModel, it defines the method doGroundContact, where the ground contact forces are computed.
-
-Since WavyGroundProfile implements the interface GroundProfile, it defines the methods:
-heightAt, isClose, surfaceNormalAt, closestIntersectionTo, closestIntersectionAndNormalAt, getXmin, getXmax, getYmin, getYmax, getXTiles, and getYTiles.
-
-The point where the height of the ground is defined is in heightAt:
-return 1.0 * Math.exp(-Math.abs(2.0x)) * Math.exp(-Math.abs(2.0y)) * Math.sin(2.0Math.PI0.7x);*
-
-Study the doGroundContact and resolveContactForceZUp methods
-
-These can be found in the file LinearStickSlipGroundContactModel.java
-
-Notice that the ground is modeled as a linear spring-damper in the x and y directions and a non-linear spring and a linear damper in the z direction. Using a non-linear (hardening) spring in the z direction is a standard way to prevent ground chatter or bounce while still simulating a stiff ground. This GroundContactModel is a simple one and does not take into consideration the surface normal of the ground, or ground slipping. For this example simulation, that is ok, but in many instances, these effects are important. If so, then you should use one of the other ground contact models in the com.yobotics.simulationconstructionset.utils package, or create your own.
+```sh
+1.0 * Math.exp(-Math.abs(2.0 * x)) * Math.exp(-Math.abs(2.0 * y)) * Math.sin(2.0 * Math.PI * 0.7 * x);
+```
+* `surfaceNormalAt`: This method sets the vector normal to be the surface normal of the ground at point (x,y,z). Straight up is the vector (0,0,1).
+* `closestIntersectionTo`: This method sets the point intersection to be the closest intersection between the ground profile and the point at (x,y,z).
+* `closestIntersectionAndNormalAt`: This method sets both the point intersection and surface normal. This method is redundant, but exists due to potential efficiency improvements by computing the intersection and surface normal at the same time. It is safe to implement this method by calling both `closestIntersectionTo` and `surfaceNormalAt`.
+* `checkIfInside`: This method returns true if inside the ground object. If inside, must pack the intersection and normal. If not inside, packing those is optional.
+* `isClose`: This method returns true if the ground contact point has penetrated this ground profile (if the point is close enough to warrant additional work). Otherwise it returns either true or false. It is used as an optimization pass. It checks wheather or not it's even necessary to perform more mathematically intense checks like `checkIfInside` or `heightAt`. It should always be a very fast check, and when complexity of implementation is  under consideration, one can always deem it acceptable to do a very efficient implementation that returns a false positive instead of a slower implementation that is more precise. Since it is used only for efficiency, it is always safe to return true.
+* `getBoundingBox`: This method returns the boundaries of the ground profile based on the minimum and maximum coordinates set on instantiation. Everything outside this bound will be drawn at a height of zero. Inside this bound, the ground will be drawn as per the profile. The smaller the bound, the more detailed the graphics. This bound does not effect the resolution of the ground physics, however, which is only bounded by the precision of the numbers.
+* `getHeightMapIfAvailable`: This method returns the created height map.
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
@@ -131,13 +140,17 @@ ADD GIF OF THE FALLING BRICK
 ## Experiment with the Simulation
 
 #### Change the Velocity of the Brick
-Try playing with the entry boxes `qd_x`, `qd_y`, and `qd_z` in SCS. For example, set each to 2 and simulate to observe a cool phenomenon occur. 
+Try experimenting with the entry boxes `qd_x`, `qd_y`, and `qd_z` in SCS. For example, set each to 2 to change the velocity of the block in all three directions, and simulate to observe a cool phenomenon occur. To speed up the simulation, comment out the following line that sets the simulation in real-time 
+
+```sh
+sim.setSimulateNoFasterThanRealTime(true);
+```
 
 #### Change the Stiffness of the Ground
 Try experimenting with the damping constants defined in `FallingBrickRobot.java` when intantiating the `LinearGroundContactModel`. Note that as you lower the stiffnesses, greater penetration into the ground will occur. As you lower the damping constants, vibrations occur longer. However, if you increase the stiffness or damping constants too much, instabilities can occur due to numerical instabilities. As a general rule of thumb, ground stiffness and damping are tuned experimentally until an acceptable ground penetration and bounce is achieved. Try tuning the ground parameters for different ground penetration and bounce.
 
 #### Change the Shape of the Brick
-Try creating different shapes in the `base()` method in `FallingBrickRobot.java` and observe how they react to the wavy ground. Two other shapes (cube and cone) have been provided in the comments. Un-comment each to see a different reaction occur.
+Try creating different shapes in the `base()` method in `FallingBrickRobot.java` and observe how they react to the wavy ground. Two other shapes (cube and cone) have been provided in the comments. Un-comment each to see a different behavior occur.
 
 #### Change the Profile of the Terrain
 Try changing the method `heightAt()` in `WavyGroundProfile.java`. Run the simulation and see how the profile of the ground changed. Some funky ones we've discovered are:
