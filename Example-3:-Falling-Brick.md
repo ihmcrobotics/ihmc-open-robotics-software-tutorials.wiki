@@ -4,6 +4,8 @@
 
 In this tutorial we will create a simulation of a brick falling on a wavy ground. You will gain more experience with specifying ground contact, terrain, and damping.
 
+![fallingbrick](https://user-images.githubusercontent.com/44913703/86272628-7fafc100-bb94-11ea-82c6-58ec11cda06a.gif)
+
 ## Clone and Import The Project
 If you haven't done so already, visit [Importing Simple Pendulum Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simple-Pendulum-Project) to see how to set up a project in your development environment, and pattern-match to set up the `falling-brick` project.
 
@@ -135,7 +137,7 @@ As we stated in the previous section, this class is responsible for defining the
 
 Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS should appear. Now press the _Simulate_ button. 
 
-ADD GIF OF THE FALLING BRICK
+![fallingbrick](https://user-images.githubusercontent.com/44913703/86272628-7fafc100-bb94-11ea-82c6-58ec11cda06a.gif)
 
 ## Experiment with the Simulation
 
