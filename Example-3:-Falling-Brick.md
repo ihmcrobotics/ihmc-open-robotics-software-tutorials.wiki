@@ -46,35 +46,12 @@ As stated above, `FallingBrickRobot.java` is a little different from `SimplePend
   * `getName()`: This method returns the name of the robot controller. It is implemented in the `Robot` class, and since `FallingBrickRobot` extends the class, it doesn't need to create a new `getName()` method.
   * `getDescription()`: This method returns the description of the robot controller. 
 * Methods required by the `RobotController` interface:
-  * `doControl()`: This method is required by the `RobotController` interface. This is where the meat of the controller code is written. The function is called each update, thus, constantly updating the actual values to match the desired values. We will revisit this method shortly. 
+  * `doControl()`: This is where the meat of controller code is written. The function is called each update, thus, constantly updating the actual values (position, velocity, etc.) to match the desired values. Since we are just simulating a falling object, there is no additional control needed in this example. The gravitational force will take care of properly simulating the fall. 
 * Other methods: 
   * `base(String name, AppearanceDefinition appearance)`: This method creates and returns a brick link instance. It creates a pyramid cube to represent the brick.
   * `initRobot()`: This method get the position, velocity, and acceleration variables of the brick from the YoVariable registry and sets their initial values.
-  * `initControl()`: This method initializes the robot controller. From this method, we can see that we are going to be controlling the brick's angular accelerations in the x, y, and z directions and its energy.
 
-Now let's take a look at the two busiest components of this class: the `doControl()` method and the constructor `FallingBrickRobot()`.
-
-##### doControl() Method
-
-This method is setting the energy and angular accelerations of the falling brick. From physics, we know that a falling body's energy is the sum of its potential, linear kinetic, and rotational kinetic energies. Thus, we have that:
-
-`energy = m*g*h + 1/2*m*v^2 + 1/2*I*ω^2`
-
-where m = mass of the brick, g = gravitational force, h = height of the brick, v = velocity of the brick, I = moment of inertia (rotational inertia) of the brick, and ω = angular velocity of the brick. Since we have motion in the x, y and z directions, we must consider kinetic and rotational energies in all three directions. Thus, our equation becomes: 
-
-`energy = m*g*h + 1/2*m*vx^2 + 1/2*m*vy^2 + 1/2*m*vz^2 + 1/2*Ix*ωx^2 + 1/2*Iy*ωy^2 + 1/2*Iz*ωz^2`
-
-Translating that into code and using the variables from the class, we have that: 
-```sh
-energy.set(M1 * G * q_z.getDoubleValue() + 0.5 * M1 * qd_x.getDoubleValue() * qd_x.getDoubleValue()
-      + 0.5 * M1 * qd_y.getDoubleValue() * qd_y.getDoubleValue() + 0.5 * M1 * qd_z.getDoubleValue() * qd_z.getDoubleValue()
-      + 0.5 * Ixx1 * qd_wx.getDoubleValue() * qd_wx.getDoubleValue() + 0.5 * Iyy1 * qd_wy.getDoubleValue() * qd_wy.getDoubleValue()
-      + 0.5 * Izz1 * qd_wz.getDoubleValue() * qd_wz.getDoubleValue());
-```
-
-For a deeper explanation on the energy of falling body, I invite you to check out [this video](https://www.youtube.com/watch?v=m2j7ddWOfNA) that goes through some examples on systems that have potential, linear kinetic, and rotational kinetic energy. Now, let's understand how we set the angular accelerations in the x, y, and z directions. 
-
-Let's now take a look at the constructor `FallingBrickRobot()`.
+Now let's take a look at the busiest component of this class: the constructor `FallingBrickRobot()`.
 
 ##### FallingBrickRobot()
 
@@ -108,7 +85,7 @@ The last thing to look at before moving on is the `GroundProfile3D` instantiatio
 GroundProfile3D profile = new WavyGroundProfile();
 ```
 
-Notice how `GroundProfile3D` is an instance of the class `WavyGroundProfile()`. `GroundProfile3D` is responsible for defining the contour of the terrain. We will go through the ground profile further in the [WavyGroundProfile.java] section.
+Notice how `GroundProfile3D` is an instance of the class `WavyGroundProfile()`. `GroundProfile3D` is responsible for defining the contour of the terrain. We will go through the ground profile further in the WavyGroundProfile.java section.
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
