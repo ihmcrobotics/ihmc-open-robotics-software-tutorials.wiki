@@ -12,7 +12,7 @@ If you haven't done so already, visit [Importing Simple Pendulum Project](https:
 Now let's browse the `falling-brick` project. There are three Java files here:
 
 1. `FallingBrickSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the `FallingBrickRobot.java` model.
-2. `FallingBrickRobot.java` represents the physical model and declares the feedback controller of the falling brick.
+2. `FallingBrickRobot.java` represents the physical model of the falling brick.
 3. `WavyGroundProfile.java`, which creates a ground contact model.
 
 Let's take a deeper look at the contents of each file, starting with `FallingBrickSimulation.java`. 
@@ -38,7 +38,7 @@ This class has a few new SCS tools implemented that we didn't see in `simple-pen
 
 #### FallingBrickRobot.java
 
-As stated above, `FallingBrickRobot.java` is a little different from `SimplePendulumRobot.java` in that it includes both the robot model and the controller in the class (acting like a combination of `SimplePendulumRobot.java` and `SimplePendulumController.java`). `FallingBrickRobot` extends `Robot`, which contains a lot of built in dynamics and graphics, thus providing an easy way to create a new robot model. `FallingBrickRobot` also implements `RobotController` (extends `RobotControlElement`), which is responsible for creating the feedback controller. Now, let's examine the methods included in `FallingBrickRobot`: 
+`FallingBrickRobot` extends `Robot`, which contains a lot of built in dynamics and graphics, thus providing an easy way to create a new robot model. `FallingBrickRobot` also implements `RobotController` (extends `RobotControlElement`), which is responsible for creating the feedback controller. Now, let's examine the methods included in `FallingBrickRobot`: 
 
 * Methods required by the `RobotControlElement` interface:
   * `initialize()`: This method initializes the controller. We will not be using it in this example.
