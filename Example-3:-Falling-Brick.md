@@ -38,7 +38,7 @@ This class has a few new SCS tools implemented that we didn't see in `simple-pen
 
 #### FallingBrickRobot.java
 
-`FallingBrickRobot` extends `Robot`, which contains a lot of built in dynamics and graphics, thus providing an easy way to create a new robot model. `FallingBrickRobot` also implements `RobotController` (extends `RobotControlElement`), which is responsible for creating the feedback controller. Now, let's examine the methods included in `FallingBrickRobot`: 
+`FallingBrickRobot` extends `Robot`, which contains a lot of built in dynamics and graphics, thus providing an easy way to create a new robot model. `FallingBrickRobot` also implements `RobotController` (extends `RobotControlElement`), which is responsible for creating a feedback controller. Now, let's examine the methods included in `FallingBrickRobot`: 
 
 * Methods required by the `RobotControlElement` interface:
   * `initialize()`: This method initializes the controller. We will not be using it in this example.
