@@ -13,7 +13,7 @@ Select Git. The layout will change to include several new views, one of which is
 
 ![ClonePopupSnapshot1](https://user-images.githubusercontent.com/44913703/82689179-b0105100-9c1f-11ea-81a3-bc02c3c0fdaf.png)
 
-Click "Next >". In the next pop-up, select the `master` branch and click "Next >". Make sure the repo is cloned at the desired location. The repo can be cloned inside the eclipse workspace directory. This is the directory you selected when starting up eclipse (e.g. `/home/georg/eclipse-workspace` on Ubuntu or `C:\Users\georg\eclipse-workspace` on Windows), and then click "Finish".
+Click "Next >". In the next pop-up, select the `master` branch and click "Next >". Make sure the repo is cloned at the desired location. The repo can be cloned inside the eclipse workspace directory. This is the directory you selected when starting up eclipse (e.g. `/home/YourHomeFolder/eclipse-workspace` on Ubuntu or `C:\Users\YourHomeFolder\eclipse-workspace` on Windows), and then click "Finish".
 
 ![ClonePopupSnapshot2](https://user-images.githubusercontent.com/44913703/82689334-e8b02a80-9c1f-11ea-9c6a-67a5d381ffe0.png)
 
