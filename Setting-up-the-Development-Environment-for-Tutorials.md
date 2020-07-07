@@ -1,5 +1,5 @@
 ## Introduction
-Welcome! The purpose of this page is to set up the projects in your software environment. Let's get started!
+Welcome! The purpose of this page is to set up the projects in your software environment. This is independent from the [Getting Started with Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse) guide. **In other words, you shouldn't to go through [Getting Started With Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse) to set up your workspace for tutorial use.** In fact, if the IHMC Open Robotics Software is checked out alongside the tutorials, the code will most likely not compile due to different versioning. Let's get started!
 
 ## Step 1: Install Java 8, JavaFX 8, and Eclipse 
 1. If you haven't yet installed Java or Eclipse, please visit [Getting Started with Eclipse](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-With-Eclipse) and perform steps 1 - 5 to properly install all necessities. 
