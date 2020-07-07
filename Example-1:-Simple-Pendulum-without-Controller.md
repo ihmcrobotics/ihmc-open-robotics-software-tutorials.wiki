@@ -59,7 +59,7 @@ Soon enough, SCS should appear. In the Variable Search field press the space bar
 
 ![start pend](https://user-images.githubusercontent.com/44913703/84707048-9f53b200-af23-11ea-8b42-893581442cfa.png)
 
-Now, press the _Simulate_ button. To see the names of each button, hover over them. For a description of what each button does, I invite you to look through [SCS Tools](). The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. Why is it doing anything without a controller implemented? Without a controller implemented, the torque isn't manually set, and instead, is set naturally from the gravitational force just like any natural system. Thus, the pendulum swings as it would with no external forces other than gravity.
+Now, press the _Simulate_ button. To see the names of each button, hover over them. The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. Why is it doing anything without a controller implemented? Without a controller implemented, the torque isn't manually set, and instead, is set naturally from the gravitational force just like any natural system. Thus, the pendulum swings as it would with no external forces other than gravity.
 
 The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
 
