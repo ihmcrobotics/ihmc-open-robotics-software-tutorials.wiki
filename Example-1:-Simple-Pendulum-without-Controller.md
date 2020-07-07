@@ -1,9 +1,6 @@
 ## Introduction 
 
-Welcome! In this tutorial, we will create a simple simulation of a simple pendulum. Going through this first tutorial will help familiarize you with the structure of an SCS simulation program, and by the end of the tutorial you should be able to create and simulate simple passive systems with pin joints. Let's get to the steps.
-
-## Clone and Import The Project
-If you haven't done so already, visit [Importing Simple Pendulum Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simple-Pendulum-Project) to set up the project in your development environment.
+Welcome! In this tutorial, we will create a simple simulation of a simple pendulum. Going through this first tutorial will help familiarize you with the structure of an SCS simulation program, and by the end of the tutorial you should be able to create and simulate simple passive systems with pin joints. Let's get to the steps. If you haven't done so already, visit [Importing Simulation Construction Set Project] to set up the project in your development environment.
 
 ## Understanding the Contents of the Project
 
