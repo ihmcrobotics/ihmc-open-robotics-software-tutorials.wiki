@@ -1,6 +1,10 @@
 ## Introduction
 
-Now that we are familiar with the SCS, we can introduce the IHMC whole-body Controller Core (WBCC), and replicate the same feedback control concepts using the IHMC WBCC. As in the `robot-arm-one` example, we will use the same 7-DoF robot arm which is now controlled using the IHMC WBCC to track the same sine wave trajectories for the shoulder yaw and elbow pitch. This example highlights the protocol for setting the controller core and the possibility to run it with 3 different modes: 
+Now that we are familiar with the SCS, we can introduce the IHMC whole-body Controller Core (WBCC), and replicate the same feedback control concepts using the IHMC WBCC. 
+
+![SCS-7DoFArmTwo](https://user-images.githubusercontent.com/44913703/82707770-54a38a80-9c42-11ea-874a-558bf104ee53.gif)
+
+As in the `robot-arm-one` example, we will use the same 7-DoF robot arm which is now controlled using the IHMC WBCC to track the same sine wave trajectories for the shoulder yaw and elbow pitch. This example highlights the protocol for setting the controller core and the possibility to run it with 3 different modes: 
 
 1. **Inverse Dynamics**: Given desired accelerations and contact states, the controller core can compute desired joint torques. A QP solver is shaped to reconcile these objectives and to output the 'optimal' joint accelerations and external wrenches. This can then be consumed by an inverse dynamics calculator, converting to desired joint effort. This is the framework that we use on the humanoid robots: Atlas and Valkyrie.
 2. **Inverse Kinematics**: Given desired velocities, the controller core can integrate these velocities to output both desired joint velocities and positions. As with the Inverse Dynamics, a QP solver is shaped to reconcile these objectives and output desired joint velocities. An integrator is also available which uses the desired velocities to calculate the desired joint positions. We use this framework in our whole-body inverse kinematics solver and our whole-body trajectory planner.
