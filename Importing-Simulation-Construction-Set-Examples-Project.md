@@ -18,7 +18,11 @@ When prompted for the _Project root directory_ select the Browse option. Inside 
 
 ![real import simple pend](https://user-images.githubusercontent.com/44913703/85327752-1abde200-b495-11ea-92e5-ce1fbfb58c4f.png)
 
-Click _Next_ twice and then _Finish_. We use Gradle to manage our dependencies, meaning that it'll find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your _Package Explorer_ view should look like this:
+Click _Next_. Ensure that _Specific Gradle version_ is selected with 5.6.4. If not, click _Override workspace settings_, select _Specific Gradle version_, and then select 5.6.4. 
+
+
+
+Click _Next_ again and then _Finish_. We use Gradle to manage our dependencies, meaning that it will find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your _Package Explorer_ view should look like this:
 
 ![simple pend package](https://user-images.githubusercontent.com/44913703/85327755-1bef0f00-b495-11ea-89d2-b1d25704aa4d.png)
 
