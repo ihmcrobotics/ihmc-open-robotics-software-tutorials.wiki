@@ -14,25 +14,27 @@ Let's take a deeper look at the contents of each file, starting with `SimplePend
 
 #### SimplePendulumSimulation.java
 
-Every SCS simulation requires an instance of `us.ihmc.simulationconstructionset.SimulationConstructionSet` and a thread to run it. IHMC's convention is to create a 'simulation' class which instantiates an instance of `SimulationConstructionSet` and starting a new thread to run it. 
+To start a new Simulation Construction Set environment, we use the following two lines of code.
 
 ```
 sim = new SimulationConstructionSet();
 sim.startOnAThread();
 ```
-With the import statements, these two lines of code in the constructor, and a main method to call the constructor, we are able to generate the following SCS GUI.
+The following SCS GUI should generate.
 
 ![scs gui](https://user-images.githubusercontent.com/44913703/83822256-225c4900-a696-11ea-83e0-46df68663382.png)
 
-Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project fully functions, it would be good practice to read through the provided class files before or after running the simulations.
+When a robot is added in the simulation, graphs and buttons appear to set some SCS parameters and visualize some of the robot data.
+
+![new gui ](https://user-images.githubusercontent.com/44913703/87101600-2dfeda80-c215-11ea-81c5-bacba75440cc.png)
+
+We'll go into these a bit more when we need them during simulation. Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project fully functions, it would be good practice to read through the provided class files before or after running the simulations.
 
 #### SimplePendulumRobot.java
 
-Let's add a robot to the mix. Robots in SCS extend the `us.ihmc.simulationconstructionset.Robot` class and are made up of joints and links. The class Robot is included in Simulation Construction Set and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. We will start with creating one of the simplest robots possible: a pendulum.
+Let's add a robot to the mix. Robots in SCS extend the `us.ihmc.simulationconstructionset.Robot` class and are made up of joints and links. The class Robot is included in Simulation Construction Set and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. We will start with creating one of the simplest robots possible: a pendulum. For more information on a simple pendulum, we invite you to check out [this Wikipedia link](https://en.wikipedia.org/wiki/Pendulum_(mathematics)).
 
 ![pendulum](https://user-images.githubusercontent.com/44913703/84695233-2303a380-af10-11ea-8439-1c53624cff58.png)
-
-A pendulum is a weight suspended from a pivot so that it can swing freely. When a pendulum is displaced sideways from its resting, equilibrium position, it is subject to a restoring force due to gravity that will accelerate it back toward the equilibrium position. When released, the restoring force combined with the pendulum's mass causes it to oscillate about the equilibrium position, swinging back and forth. The time for one complete cycle, a left swing and a right swing, is called the period. The period depends on the length of the pendulum and also to a slight degree on the amplitude, the width of the pendulum's swing. (Source: Wikipedia)
 
 In order to build this pendulum for our simulation, we will use two SCS objects: one `Link` and one `Joint`.
 
@@ -52,11 +54,11 @@ is commented out. In the newly opened Java editor, right click anywhere on the c
 
 ![run as](https://user-images.githubusercontent.com/44913703/82707115-0d68ca00-9c41-11ea-854f-8a7bd2873fad.png)
 
-Soon enough, SCS should appear. In the Variable Search field press the space bar. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create a new graph and drag the `q_FulcrumPin` into it. This variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2. Notice that it starts in the initial state we specified: an angle of 90 degrees, which translates to 1.57 in radians. 
+Soon enough, SCS should appear. In the Variable Search field press the space bar. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create a new graph and drag the `q_FulcrumPin` into it. This variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2.
 
 ![start pend](https://user-images.githubusercontent.com/44913703/84707048-9f53b200-af23-11ea-8b42-893581442cfa.png)
 
-Now, press the _Simulate_ button. To see the names of each button, hover over them. The pendulum should start swinging very rapidly and finally stop after converging to its equilibrium position. Why is it doing anything without a controller implemented? Without a controller implemented, the torque isn't manually set, and instead, is set naturally from the gravitational force just like any natural system. Thus, the pendulum swings as it would with no external forces other than gravity.
+Now, press the _Simulate_ button. To see the names of each button, hover over them. The pendulum should start swinging very rapidly as expected and damp out to its equilibrium position. 
 
 The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
 
