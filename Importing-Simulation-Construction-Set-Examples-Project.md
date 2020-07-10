@@ -16,14 +16,14 @@ In the new window, select _existing Gradle Project_:
 
 When prompted for the _Project root directory_ select the Browse option. Inside your eclipse workspace folder, find and open _ihmc-open-robotics-software-tutorials_, inside of which is the folder _simple-pendulum_:
 
-![real import simple pend](https://user-images.githubusercontent.com/44913703/85327752-1abde200-b495-11ea-92e5-ce1fbfb58c4f.png)
+![new import scs](https://user-images.githubusercontent.com/44913703/87187519-e038af80-c2b2-11ea-9d76-f93cc6cc0e16.png)
 
 Click _Next_. Ensure that _Specific Gradle version_ is selected with 5.6.4. If not, click _Override workspace settings_, select _Specific Gradle version_, and then select 5.6.4. 
 
-
+![new scs gradle](https://user-images.githubusercontent.com/44913703/87187523-e2027300-c2b2-11ea-9281-7d49433ea489.png)
 
 Click _Next_ again and then _Finish_. We use Gradle to manage our dependencies, meaning that it will find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your _Package Explorer_ view should look like this:
 
-![simple pend package](https://user-images.githubusercontent.com/44913703/85327755-1bef0f00-b495-11ea-89d2-b1d25704aa4d.png)
+![scs examples](https://user-images.githubusercontent.com/44913703/87187526-e595fa00-c2b2-11ea-90ba-76f2091b7a5e.png)
 
 Now that all the examples for this tutorial set are imported, it's time to start looking at the them, starting with [Example 1: Mobile Simulation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation)!
