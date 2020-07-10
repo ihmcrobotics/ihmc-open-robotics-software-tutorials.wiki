@@ -1,6 +1,6 @@
 ## Introduction
 
-Before introducing you to the IHMC whole-body controller core, let's quickly explore the Simulation Construction Set (aka SCS). SCS is the simulation environment that we will use throughout the rest of this tutorial set. We will start by using a prexisting simulation of a child's mobile toy.
+Welcome! In this tutorial, we will create a simple child's mobile toy. Going through this tutorial will help familiarize you with the structure of an SCS simulation program, and by the end of the tutorial set, you should be able to create and simulate a simple passive systems with pin joints. Let's get to the steps. If you haven't done so already, visit [Importing Simulation Construction Set Examples Project] to set up the project in your development environment.
 
 ## Understanding the Contents of the Project
 
@@ -10,7 +10,39 @@ Before we hop into the simulation, let's try to understand the code a bit better
 
 2. `MobileSimulation.java` sets up and starts (launches SCS) the simulation of mobile toy designed in `MobileRobot.java`.
 
-For a more thorough explanation, I invite you to read through the code in the files. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations. 
+Let's take a deeper look at the contents of each file, starting with `MobileSimulation.java`.
+
+#### MobileSimulation.java
+
+To start a new Simulation Construction Set environment, we use the following two lines of code.
+
+```
+sim = new SimulationConstructionSet();
+sim.startOnAThread();
+```
+The following SCS GUI should generate.
+
+![scs gui](https://user-images.githubusercontent.com/44913703/83822256-225c4900-a696-11ea-83e0-46df68663382.png)
+
+When a robot is added in the simulation, graphs and buttons appear to set some SCS parameters and visualize some of the robot data.
+
+![new gui ](https://user-images.githubusercontent.com/44913703/87101600-2dfeda80-c215-11ea-81c5-bacba75440cc.png)
+
+We'll go into these a bit more when we need them during simulation. Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. **For a more thorough explanation, I invite you to read through the code in the files.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations. 
+
+#### MobileRobot.java
+
+Let's add a robot to the mix. Robots in SCS extend the `us.ihmc.simulationconstructionset.Robot` class and are made up of joints and links. The class Robot is included in Simulation Construction Set and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. 
+
+In order to build this mobile child's toy for our simulation, we will use two types of SCS objects: `Link`s and `Joint`s.
+
+The `Link` object describes the physical properties (`Mass`, `Center of Mass offset` vector, `Moment of Inertia`, ...) of a rigid body.
+
+The `Joint` object is used to model the connections between links. Joints describes the motion constraint between `Link`s and the physics simulation. SCS provides a variety of `Joint`s used to build robots such as: `FloatingJoint`, `FreeJoint`, `FloatingPlanarJoint`, `PinJoint`, or `SliderJoint`. 
+
+**To represent the pendulum's pivot, we will use a `PinJoint` which is a rotational joint with a single degree of freedom. Pin joints allow rotation around a single axis specified upon creation (the Y-axis in this case). **
+
+**For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
 ## Run the Simulation
 
@@ -22,16 +54,22 @@ In the newly opened Java editor, right click anywhere on the code then in the co
 
 ![Screenshot from 2020-05-22 15-23-08](https://user-images.githubusercontent.com/44913703/82707115-0d68ca00-9c41-11ea-854f-8a7bd2873fad.png)
 
-Soon enough, SCS should appear:
+Soon enough, SCS should appear. In the Variable Search field press the space bar. This will show all variables in the SCS system.
 
 ![Screenshot from 2020-05-22 15-20-52](https://user-images.githubusercontent.com/44913703/82707178-25d8e480-9c41-11ea-8f71-275cc34f5ec4.png)
 
-Click on the Simulate button to see the mobile animate:  
+Click on the _Simulate_ button to see the mobile animate:  
 ![SCS-SimulateButton](https://user-images.githubusercontent.com/44913703/82707202-34bf9700-9c41-11ea-8192-5027004454ea.png)
 
-When the simulation is done (the simulation time is set to `30s`), you can scrub through the simulation frames by left-clicking into a graph (e.g. the `t` time graph) holding down the mouse button and dragging left or right.
+To see the names of each button, hover over them. 
 
-In the left region, under the search tab, variables can be searched for by name and added to a graph. SCS has a variety of useful features dedicated to efficiently debugging controllers. As part of a user-friendly feedback process, the WBCC creates tons of `YoVariable`s that are available via the Simulation Construction Set GUI. `YoVariable`s act just like regular variables, such as a `double` but is called `YoDouble`, but the real difference is that they can be monitored in SCS, allowing for the tracking of individual objectives and thus ensuring that every stage inside the program is behaving as expected. As an example, try searching for one of the joint positions by typing `q_gimbal_` and then drag and drop one of the variables into any one of the graphs. For reference, the notation of variable is as follows: 
+Here are some SCS tools to experiment with:
+* Click and drag your mouse cursor on the graph change the position of the current time stamp/index (the black vertical bar).
+* Use the _Goto In Point__/__Goto Out Point_ buttons to place the current index and the beginning or end of the simulation respectively.
+* Press the _Play_ button to playback the simulation in real-time from the current index.
+* To get a closer look at the oscillations in the graph, click on the _Zoom in_ button (plus sign).
+![pend 2](https://user-images.githubusercontent.com/44913703/84707054-a1b60c00-af23-11ea-8585-4069d8be3eee.png)
+* In the left region, under the search tab, variables can be searched for by name and added to a graph. SCS has a variety of useful features dedicated to efficiently debugging controllers. As part of a user-friendly feedback process, many classes create tons of `YoVariable`s that are available via the Simulation Construction Set GUI. `YoVariable`s act just like regular variables, such as a `double` but is called `YoDouble`, but the real difference is that they can be monitored in SCS, allowing for the tracking of individual objectives and thus ensuring that every stage inside the program is behaving as expected. As an example, try searching for one of the joint positions by typing `q_gimbal_` and then drag and drop one of the variables into any one of the graphs. For reference, the notation of variable is as follows: 
 
 For the joint state: 
 - q: position or angle of a joint
