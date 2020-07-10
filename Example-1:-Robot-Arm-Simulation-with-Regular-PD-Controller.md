@@ -1,6 +1,6 @@
 ## Introduction
 
-Before introducing the IHMC whole-body controller core, let's go through one more example. The goal here, now that we have worked with the simulation environment SCS, is to introduce the basic concepts behind writing a robot controller. We will implement and manipulate a series of simple joint feedback controllers to control the joint positions of a 7-DoF (Degrees of Freedom) robot arm. To understand a bit more about degrees of freedom and robot arm movement, I invite you to watch this [short video](https://www.youtube.com/watch?reload=9&v=EjvdpkX9fD8) on the topics. 
+Before introducing the IHMC whole-body controller core, let's go through an example without it. The goal here, now that we have worked with the simulation environment SCS, is to introduce the basic concepts behind writing a robot controller. We will implement and manipulate a series of simple joint feedback controllers to control the joint positions of a 7-DoF (Degrees of Freedom) robot arm. To understand a bit more about degrees of freedom and robot arm movement, I invite you to watch this [short video](https://www.youtube.com/watch?reload=9&v=EjvdpkX9fD8) on the topics. 
 
 ## Understanding the Contents of the Project
 
@@ -24,7 +24,7 @@ SCS should launch after a moment and present you with the simulation GUI. If you
 
 ![SCS-7DoFArmOne](https://user-images.githubusercontent.com/44913703/82707343-7e0fe680-9c41-11ea-8048-b07ed089cc43.gif)
 
-Unlike the previous example, we now have a controller class: `RobotArmOneController`, which implements the interface `RobotController`, which controls the robot arm movement. The `RobotConbtroller.doControl()` method is called every simulation tick, which can be implemented to do Proportional-Derivative (PD) control on each joint separately to calculate the position, velocity, acceleration, and torque of each joint. In this example, these PD controllers are used to get the shoulder yaw joint and the elbow pitch joint to follow two sine wave trajectories.
+Similar to the simple pendulum with controller example, we have a controller class: `RobotArmOneController`, which implements the interface `RobotController`, which controls the robot arm movement. The `RobotConbtroller.doControl()` method is called every simulation tick, which can be implemented to do Proportional-Derivative (PD) control on each joint separately to calculate the position, velocity, acceleration, and torque of each joint. In this example, these PD controllers are used to get the shoulder yaw joint and the elbow pitch joint to follow two sine wave trajectories.
 
 ## Experiment with the Simulation
 
@@ -36,4 +36,4 @@ Next, look for the variable `kpShoulderYaw` and reduce it by a factor of `10`. Y
 
 ![SCS-7DoFArmOne_Tracking](https://user-images.githubusercontent.com/44913703/82707439-ab5c9480-9c41-11ea-8079-3350bfedb60e.png)
 
-Once you're ready, let's move onto the next example which introduces the IHMC whole-body controller core [Example 3: Using the IHMC Whole Body Controller Core to Control the Robot Arm in Joint Space](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-3:-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Joint-Space).
+Once you're ready, let's move onto the next example which introduces the IHMC whole-body controller core [Example 2: Using the IHMC Whole Body Controller Core to Control the Robot Arm in Joint Space](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Joint-Space).
