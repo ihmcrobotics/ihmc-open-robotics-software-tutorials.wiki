@@ -26,7 +26,7 @@ The following SCS GUI should generate.
 
 When a robot is added in the simulation, graphs and buttons appear to set some SCS parameters and visualize some of the robot data.
 
-![new gui ](https://user-images.githubusercontent.com/44913703/87101600-2dfeda80-c215-11ea-81c5-bacba75440cc.png)
+![mobile moving](https://user-images.githubusercontent.com/44913703/87180379-0f94ef80-c2a6-11ea-8b3c-426ead4c5431.png)
 
 We'll go into these a bit more when we need them during simulation. Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. **For a more thorough explanation, I invite you to read through the code in the files.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations. 
 
@@ -36,9 +36,7 @@ Let's add a robot to the mix. Robots in SCS extend the `us.ihmc.simulationconstr
 
 In order to build this mobile child's toy for our simulation, we will use two types of SCS objects: `Link`s and `Joint`s.
 
-The `Link` object describes the physical properties (`Mass`, `Center of Mass offset` vector, `Moment of Inertia`, ...) of a rigid body.
-
-The `Joint` object is used to model the connections between links. Joints describes the motion constraint between `Link`s and the physics simulation. SCS provides a variety of `Joint`s used to build robots such as: `FloatingJoint`, `FreeJoint`, `FloatingPlanarJoint`, `PinJoint`, or `SliderJoint`. 
+The `Link` object describes the physical properties (`Mass`, `Center of Mass offset` vector, `Moment of Inertia`, ...) of a rigid body. The `Joint` object is used to model the connections between links. Joints describes the motion constraint between `Link`s and the physics simulation. SCS provides a variety of `Joint`s used to build robots such as: `FloatingJoint`, `FreeJoint`, `FloatingPlanarJoint`, `PinJoint`, or `SliderJoint`. 
 
 **To represent the pendulum's pivot, we will use a `PinJoint` which is a rotational joint with a single degree of freedom. Pin joints allow rotation around a single axis specified upon creation (the Y-axis in this case). **
 
@@ -67,8 +65,8 @@ Here are some SCS tools to experiment with:
 * Click and drag your mouse cursor on the graph change the position of the current time stamp/index (the black vertical bar).
 * Use the _Goto In Point__/__Goto Out Point_ buttons to place the current index and the beginning or end of the simulation respectively.
 * Press the _Play_ button to playback the simulation in real-time from the current index.
-* To get a closer look at the oscillations in the graph, click on the _Zoom in_ button (plus sign).
-![pend 2](https://user-images.githubusercontent.com/44913703/84707054-a1b60c00-af23-11ea-8585-4069d8be3eee.png)
+* To get a closer look at the movement in the graphs, click on the _Zoom in_ button (plus sign).
+![mobile simulation graphs](https://user-images.githubusercontent.com/44913703/87180381-115eb300-c2a6-11ea-9167-00161f6d3ef3.png)
 * In the left region, under the search tab, variables can be searched for by name and added to a graph. SCS has a variety of useful features dedicated to efficiently debugging controllers. As part of a user-friendly feedback process, many classes create tons of `YoVariable`s that are available via the Simulation Construction Set GUI. `YoVariable`s act just like regular variables, such as a `double` but is called `YoDouble`, but the real difference is that they can be monitored in SCS, allowing for the tracking of individual objectives and thus ensuring that every stage inside the program is behaving as expected. As an example, try searching for one of the joint positions by typing `q_gimbal_` and then drag and drop one of the variables into any one of the graphs. For reference, the notation of variable is as follows: 
 
 For the joint state: 
