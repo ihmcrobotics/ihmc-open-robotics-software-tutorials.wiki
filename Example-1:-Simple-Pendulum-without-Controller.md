@@ -58,23 +58,20 @@ Soon enough, SCS should appear. In the Variable Search field press the space bar
 
 ![start pend](https://user-images.githubusercontent.com/44913703/84707048-9f53b200-af23-11ea-8b42-893581442cfa.png)
 
-Now, press the _Simulate_ button. To see the names of each button, hover over them. The pendulum should start swinging very rapidly as expected and damp out to its equilibrium position. 
-
-The simulation should stop shortly after the pendulum position has converged. That's perfectly normal. If you remember we had set the simulation time parameter to 60 seconds and in simulate mode, SCS will run as fast as possible, in this case, faster than real-time. 
+Now, press the _Simulate_ button. To see the names of each button, hover over them. The pendulum should start swinging very rapidly as expected and damp out to its equilibrium position. SCS will run for 60 seconds as we defined in the code.
 
 ![pend](https://user-images.githubusercontent.com/44913703/84705113-83024600-af20-11ea-82b0-e9d1cf68aced.png)
 
-Notice how the graph accurately shows the oscillations of the pendulum at each time step. To get a closer look, click on the _Zoom in_ button (plus sign).
-
+Here are some SCS tools to experiment with:
+* Click and drag your mouse cursor on the graph change the position of the current time stamp/index (the black vertical bar).
+* Use the _Goto In Point__/__Goto Out Point_ buttons to place the current index and the beginning or end of the simulation respectively.
+* Press the _Play_ button to playback the simulation in real-time from the current index.
+* To get a closer look at the oscillations in the graph, click on the _Zoom in_ button (plus sign).
 ![pend 2](https://user-images.githubusercontent.com/44913703/84707054-a1b60c00-af23-11ea-8585-4069d8be3eee.png)
-
-Click and drag your mouse cursor on the graph to position the current time stamp to the beginning of the simulation (a black vertical bar should follow your movement as you drag the mouse on the graph and the pendulum should also move) or Press the _Goto In Point_ button to rewind to the start of the simulation. If you press the _Play_ button, the simulation will playback in real-time. Click on the _Play_ button, now the pendulum will swing back and forth and stop after 60 seconds. Interestingly you will notice that if you run the same simulation code twice in a row, it will produce the exact same trajectories due to starting from exactly the same initial conditions. If you were to start from slightly different conditions, it should produce different behavior.
 
 ## Experiment with the Simulation
 
-You can now experiment with different initial parameters and damping. Feel free to comment in and out the controller. For example first reset the sim to time 0, change a value such as `b_damp_FulcrumPinJoint` and press the Simulate button again to see how it affects the convergence time of the pendulum.
-
-Additionally in the robot class experiment with different lengths, damping values, masses, and center of mass locations until you are comfortable with this simulation.
+You can now experiment with different robot initial parameters (lengths, masses, center of mass locations, etc.) and damping. Feel free to comment in and out the controller. For example first reset the sim to time 0, change a value such as `b_damp_FulcrumPinJoint` and press the Simulate button again to see how it affects the convergence time of the pendulum.
 
 ## Adding a Controller
 
