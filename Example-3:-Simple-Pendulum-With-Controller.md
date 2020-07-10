@@ -54,7 +54,7 @@ public void setFulcrumTorque(double tau);
 
 Now let's get back to the `SimplePendulumController` components. In the constructor, we instantiate and initialize control variables: proportional gain `p_gain`, derivative gain `d_gain`, and integral gain `i_gain`, and set them to 250, 100, and 10 respectively. To understand why we choose these numbers, we must get a deeper understanding of PID controllers. Let's start with PD controllers. 
 
-**If you have an understanding of PID controllers, skip ahead to [doControl() Method](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller#docontrol-method).**
+**If you have an understanding of PID controllers, skip ahead to [doControl() Method](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-3:-Simple-Pendulum-With-Controller#docontrol-method).**
 
 #### PD Controllers
 
