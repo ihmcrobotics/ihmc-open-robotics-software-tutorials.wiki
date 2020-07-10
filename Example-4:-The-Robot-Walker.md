@@ -2,6 +2,8 @@
 
 In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait.
 
+![SCS-RobotWalkerFour](https://user-images.githubusercontent.com/44913703/82708108-1bb7e580-9c43-11ea-97d5-963cbde6b5dc.gif)
+
 ## Understanding the Contents of the Project
 
 Let's look at `Robot-arm-four` project in the package explorer. The files included in this project should be as follows:
