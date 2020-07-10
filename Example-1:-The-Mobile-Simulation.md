@@ -43,4 +43,4 @@ For PD control gains:
 - k or kp: proportional gain (stiffness)
 - b or kd: derivative gain (dampening)
 
-When you're ready, move on to the next example of this tutorial [Example 2: Robot Arm Simulation with Regular PD Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Robot-Arm-Simulation-with-Regular-PD-Controller).
+When you're ready, move on to the next example of this tutorial, [Example 3: Falling Brick]().
