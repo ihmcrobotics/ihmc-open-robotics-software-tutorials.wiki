@@ -1,6 +1,10 @@
 ## Introduction 
 
-Welcome! In this tutorial, we will create a simple simulation of a simple pendulum. If you haven't done so already, visit [Importing Simulation Construction Set Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simulation-Construction-Set-Examples-Project) to set up the project in your development environment.
+Welcome! In this tutorial, we will create a simple simulation of a simple pendulum. 
+
+![simplepend](https://user-images.githubusercontent.com/44913703/87188934-56d6ac80-c2b5-11ea-8d73-a861c6e91046.gif)
+
+If you haven't done so already, visit [Importing Simulation Construction Set Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simulation-Construction-Set-Examples-Project) to set up the project in your development environment.
 
 ## Understanding the Contents of the Project
 
