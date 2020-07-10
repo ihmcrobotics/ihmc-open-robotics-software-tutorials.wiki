@@ -4,7 +4,7 @@ In this tutorial we will create a simulation of a brick falling on a wavy ground
 
 ![fallingbrick](https://user-images.githubusercontent.com/44913703/86272628-7fafc100-bb94-11ea-82c6-58ec11cda06a.gif)
 
-If you haven't done so already, visit [Importing Simulation Construction Set Examples Project] to set up the project in your development environment.
+If you haven't done so already, visit [Importing Simulation Construction Set Examples Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simulation-Construction-Set-Examples-Project) to set up the project in your development environment.
 
 ## Understanding the Contents of the Project
 
