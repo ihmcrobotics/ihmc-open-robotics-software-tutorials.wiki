@@ -52,7 +52,9 @@ public void setFulcrumTorque(double tau);
 
 ### SimplePendulumController.java
 
-Now let's get back to the `SimplePendulumController` components. In the constructor, we instantiate and initialize control variables: proportional gain `p_gain`, derivative gain `d_gain`, and integral gain `i_gain`, and set them to 250, 100, and 10 respectively. To understand why we choose these numbers, we must get a deeper understanding of PID controllers. Let's start with PD controllers. If you have an understanding of PID controllers and how we chose these gains, skip ahead to [doControl() Method](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller#docontrol-method).
+Now let's get back to the `SimplePendulumController` components. In the constructor, we instantiate and initialize control variables: proportional gain `p_gain`, derivative gain `d_gain`, and integral gain `i_gain`, and set them to 250, 100, and 10 respectively. To understand why we choose these numbers, we must get a deeper understanding of PID controllers. Let's start with PD controllers. 
+
+**If you have an understanding of PID controllers, skip ahead to [doControl() Method](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller#docontrol-method).**
 
 #### PD Controllers
 
@@ -171,7 +173,7 @@ Now let's **finally** take a look at the `doControl()` method. The method is usi
 
 ### SimplePendulumSimulation.java
 
-The last step is to link the controller to the robot. In order for the control code to be accessed, it must be set in the Simulation Construction Set. Therefore, in the `SimplePendulumSimulation` class, we need the following line of code under the robot's instantiation line.
+The last step is to associate the controller to the robot in SCS.
 
 ```sh
 robot.setController(new SimplePendulumController(robot));
@@ -185,9 +187,9 @@ Open `SimplePendulumSimulation.java`. Ensure that the line
 
 is no longer commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS should appear. As before, look for the `q_fulcrumPin` variable in the search tab of the Variable Viewer. Create a new graph and drag the `q_fulcrumPin` into it. Also, look for the `tau_fulcrumPin` variable and add it to a new graph. This latter variable represents the torque calculated by the controller to set the pendulum to its desired horizontal position.
 
-Now press the _Simulate_ button. This time the pendulum should start moving and very rapidly stabilize toward its desired angle position value. Zoom in a little to the graph, notice that the graph accurately shows the trajectory of the pendulum at each time step.
+Now press the _Simulate_ button. This time the pendulum should start moving and very rapidly stabilize toward its desired angle position value.
 
 ![](https://ihmcrobotics.github.io/img/scs-tutorials/simple-pendulum/simple_pendulum_controller.gif)
 
 ## Experiment with the Simulation 
-You can now experiment with different initial parameters and controller gains. If you would like another challenge, move on to [Simple Pendulum: Feedforward Compensation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Simple-Pendulum:-Feedforward-Compensation) to experiment with another controller for this pendulum.
+You can now experiment with different initial parameters. We encourage you to modify the gains to see the implication of each gain. If you would like another challenge, move on to [Simple Pendulum: Feedforward Compensation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Simple-Pendulum:-Feedforward-Compensation) to experiment with another controller for this pendulum.
