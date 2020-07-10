@@ -22,4 +22,4 @@ Click _Next_ twice and then _Finish_. We use Gradle to manage our dependencies, 
 
 ![simple pend package](https://user-images.githubusercontent.com/44913703/85327755-1bef0f00-b495-11ea-89d2-b1d25704aa4d.png)
 
-Now that all the examples for this tutorial set are imported, it's time to start looking at the them, starting with [Example 1: Simple Pendulum Without Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-Simple-Pendulum-without-Controller)!
+Now that all the examples for this tutorial set are imported, it's time to start looking at the them, starting with [Example 1: Mobile Simulation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation)!
