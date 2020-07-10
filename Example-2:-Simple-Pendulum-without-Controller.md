@@ -48,4 +48,4 @@ You can now experiment with different robot initial parameters (lengths, masses,
 
 ## Adding a Controller
 
-Now let's take a look at the simulation when we add a controller to the mix in [Example 2: Simple Pendulum with Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller).
+Now let's take a look at the simulation when we add a controller to the mix in [Example 3: Simple Pendulum with Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-3:-Simple-Pendulum-With-Controller).
