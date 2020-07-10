@@ -2,6 +2,8 @@
 
 The next technique we're going to explore is how to use the Whole-Body Controller Core (WBCC) for task space control of the arm end effector. As in the `robot-arm-one` and `robot-arm-two` examples, this example uses the same 7-DoF robot arm which is controlled using the IHMC WBCC. As with the `robot-arm-two` example, this example highlights the protocol for setting the controller and possibly running it with 3 different modes: inverse dynamics, inverse kinematics, and virtual model control. This time, the end-effector is controlled in taskspace to follow a 3D position and orientation trajectory. 
 
+![7DoFArmThree](https://raw.githubusercontent.com/wiki/ihmcrobotics/dynamic-walking-tutorial-2018/images/SCS-7DoFArmThree.gif)
+
 ## Understanding the Contents of the Project
 
 Let's take a look at `robot-arm-three` project in the package explorer. The files included in this project should be as follows:
