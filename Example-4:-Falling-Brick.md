@@ -22,16 +22,8 @@ This class has a few new SCS tools implemented that we didn't see in `simple-pen
 
 * `sim.setupEntryBox(String varname)`: This method adds an entry box for the specified variable `varname`.  Entry boxes appear at the bottom of the main GUI frame and allow the user to modify variable values during simulation. This only occurs if a GUI is present and the specified variable exists.
 * `sim.setupGraph(String varname)`: This method adds a graph for the specified variable `varname`. Graphs show the relation between the specified variable and time. They appear above the entry boxes in SCS.
-* `sim.setCameraTracking(boolean track, boolean trackX, boolean trackY, boolean trackZ)`: This function modifies the camera tracking state for the selected viewport.  Tracking can be enabled or disabled in a general sense as well as in a specific axis. For example, assuming track were enabled, if `trackx` were disabled the camera would not follow a target with a changing x co-ordinate. A camera set to track will not move. Instead it will rotate to keep the target in view. The parameters do the following: 
-  * `track`: Enable or disable tracking for this camera.
-  * `trackX`: Enable or disable tracking in the x direction.
-  * `trackY`: Enable or disable tracking in the y direction.
-  * `trackZ`: Enable or disable tracking in the z direction.
-* `sim.setCameraDolly(boolean track, boolean trackX, boolean trackY, boolean trackZ)`: This function modifies the camera dolly state for the selected viewport.  Dolly can be enabled or disabled in a general sense and in terms of specific axis. For example, if dolly were enabled overall but disabled in the x direction the camera would not follow if its target moved on the x axis. A camera with dolly enabled will move to keep its target in view from the same orientation. The parameters do the following: 
-  * `dolly`: Enable or disable dolly for this camera.
-  * `dollyX`: Enable or disable dolly in the x direction.
-  * `dollyY`: Enable or disable dolly in the y direction.
-  * `dollyZ`: Enable or disable dolly in the z direction.
+* `sim.setCameraTracking(boolean track, boolean trackX, boolean trackY, boolean trackZ)`: This function modifies the camera tracking state for the selected viewport.  Tracking can be enabled or disabled in a general sense (`track`) as well as in a specific axis (`trackX`, `trackY`, `trackZ`. For example, assuming track were enabled, if `trackx` were disabled the camera would not follow a target with a changing x co-ordinate. A camera set to track will not move. Instead it will rotate to keep the target in view.
+* `sim.setCameraDolly(boolean track, boolean trackX, boolean trackY, boolean trackZ)`: This function modifies the camera dolly state for the selected viewport.  Dolly can be enabled or disabled in a general sense (`dolly`) and in terms of specific axis (`dollyX`, `dollyY`, `dollyZ`. For example, if dolly were enabled overall but disabled in the x direction the camera would not follow if its target moved on the x axis. A camera with dolly enabled will move to keep its target in view from the same orientation. 
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
@@ -84,7 +76,7 @@ The last thing to look at before moving on is the `GroundProfile3D` instantiatio
 GroundProfile3D profile = new WavyGroundProfile();
 ```
 
-Notice how `GroundProfile3D` is an instance of the class `WavyGroundProfile()`. `GroundProfile3D` is responsible for defining the contour of the terrain. We will go through the ground profile further in the WavyGroundProfile.java section.
+Notice how `WavyGroundProfile()` is an instance of the class `GroundProfile3D`. `GroundProfile3D` is responsible for defining the contour of the terrain. We will go through the ground profile further in the WavyGroundProfile.java section.
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
@@ -97,7 +89,7 @@ As we stated in the previous section, this class is responsible for defining the
 ```sh
 1.0 * Math.exp(-Math.abs(2.0 * x)) * Math.exp(-Math.abs(2.0 * y)) * Math.sin(2.0 * Math.PI * 0.7 * x);
 ```
-* `surfaceNormalAt`: This method sets the vector normal to be the surface normal of the ground at point (x,y,z). Straight up is the vector (0,0,1).
+* `surfaceNormalAt`: This method sets the vector normal to be the surface normal of the ground at point (x,y,z). Straight up is the vector (0,0,1). This should normally be the gradient function defined in `heightAt()`. By not doing so, the ground contact model will not apply the right set of stiffness and damping along the right axis, but overall the behavior would not change that much if properly expressed. In this example, it doesn't matter too much so we have it set as such.
 * `closestIntersectionTo`: This method sets the point intersection to be the closest intersection between the ground profile and the point at (x,y,z).
 * `closestIntersectionAndNormalAt`: This method sets both the point intersection and surface normal. This method is redundant, but exists due to potential efficiency improvements by computing the intersection and surface normal at the same time. It is safe to implement this method by calling both `closestIntersectionTo` and `surfaceNormalAt`.
 * `checkIfInside`: This method returns true if inside the ground object. If inside, must pack the intersection and normal. If not inside, packing those is optional.
