@@ -218,7 +218,7 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 ![open source repo](https://user-images.githubusercontent.com/44913703/83284183-004c5d80-a1a2-11ea-9de5-e17e58ba4a44.jpg)
 
-9. Change the location to `C:\repos\repository-group\ihmc-open-robotics-software` for Windows 10 and `~\repos\repository-group\ihmc-open-robotics-software` for Ubuntu 16.04/18.04. Click Finish. The software will be pulled. There is quite a bit, so be patient. It'll take about ten minutes to load it all.
+9. Change the location to `C:\repos\repository-group\ihmc-open-robotics-software` for Windows 10 and `~\repos\repository-group\ihmc-open-robotics-software` for Ubuntu 16.04/18.04. **Make sure to clone the repository such that it is located inside `repository-group`.** Click Finish. The software will be pulled. There is quite a bit, so be patient. It'll take about ten minutes to load it all.
 
 ![open source 2](https://user-images.githubusercontent.com/44913703/83284242-178b4b00-a1a2-11ea-8665-7e93591adf52.jpg)
 
