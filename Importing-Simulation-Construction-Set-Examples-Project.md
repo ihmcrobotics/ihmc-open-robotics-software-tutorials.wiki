@@ -14,7 +14,7 @@ In the new window, select _existing Gradle Project_:
 
 ![ImportPopupSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-ImportPopup1.png)
 
-When prompted for the _Project root directory_ select the Browse option. Inside your eclipse workspace folder, find and open _ihmc-open-robotics-software-tutorials_, inside of which is the folder _simple-pendulum_:
+When prompted for the _Project root directory_ select the Browse option. Inside your eclipse workspace folder, find and open _ihmc-open-robotics-software-tutorials_:
 
 ![new import scs](https://user-images.githubusercontent.com/44913703/87187519-e038af80-c2b2-11ea-9d76-f93cc6cc0e16.png)
 
