@@ -18,7 +18,11 @@ When prompted for the _Project root directory_ select the Browse option. Inside 
 
 ![new import scs](https://user-images.githubusercontent.com/44913703/87187519-e038af80-c2b2-11ea-9d76-f93cc6cc0e16.png)
 
-Click _Next_, click _Next_ again and then _Finish_. We use Gradle to manage our dependencies, meaning that it will find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your _Package Explorer_ view should look like this:
+Click _Next_, make sure the "Override workspace settings" is unchecked:
+
+![image](https://user-images.githubusercontent.com/15932806/128208738-dc1a7b56-3bd6-4883-ac8e-e0d5ae0db630.png)
+
+Click _Next_ again and then _Finish_. We use Gradle to manage our dependencies, meaning that it will find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your _Package Explorer_ view should look like this:
 
 ![scs examples](https://user-images.githubusercontent.com/44913703/87187526-e595fa00-c2b2-11ea-90ba-76f2091b7a5e.png)
 
