@@ -246,7 +246,7 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 
 3. Import options should now look like this. Make sure _Override workspace settings_ is unchecked (the _Specific Gradle version_ should be grayed out, note that the version may differ sometimes, it is fine).
 
-![image](https://user-images.githubusercontent.com/15932806/128207324-59113d36-5366-4f0c-a03a-55b24dda4324.png)
+![image](https://user-images.githubusercontent.com/15932806/128208738-dc1a7b56-3bd6-4883-ac8e-e0d5ae0db630.png)
 
 4. Click _Next_. This will process the various Gradle files, jar files, and figure out the directory structure. Then click _Finish_. This will import the Gradle projects. These steps each take a few minutes. It will take a little while the first time you refresh the Gradle because it is downloading all the JARs necessary and configuring all the dependencies to put the project together. 
 5. Wait until all of the Eclipse messages in the lower right of the Eclipse screen are done. It will do some synchronizing, etc. Be patient. 
