@@ -244,7 +244,7 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 
 ![another one](https://user-images.githubusercontent.com/44913703/83284651-9d0efb00-a1a2-11ea-9910-f0d5de9916cb.jpg)
 
-3. Import options should now look like this. If gradle version is not updated, select _Override workspace settings_, select _Specific Gradle version_, and then select _6.9_.
+3. Import options should now look like this. Make sure _Override workspace settings_ is unchecked (the _Specific Gradle version_ should be grayed out, note that the version may differ sometimes, it is fine).
 
 ![image](https://user-images.githubusercontent.com/15932806/128207324-59113d36-5366-4f0c-a03a-55b24dda4324.png)
 
