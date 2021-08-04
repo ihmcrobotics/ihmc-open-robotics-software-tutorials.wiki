@@ -17,9 +17,9 @@ When prompted for the _Project root directory_ select the Browse option. Inside 
 
 ![newWBCCfolder](https://user-images.githubusercontent.com/44913703/83813675-6e51c280-a683-11ea-8007-653922fab63e.png)
 
-Click _Next_. Ensure that _Specific Gradle version_ is selected with 5.6.4. If not, click _Override workspace settings_, select _Specific Gradle version_, and then select 5.6.4. 
+Click _Next_. Ensure _Override workspace settings_ is unchecked (the _Specific Gradle version_ should be grayed out, note that the version may differ sometimes, it is fine).
 
-![new scs gradle](https://user-images.githubusercontent.com/44913703/87187523-e2027300-c2b2-11ea-9281-7d49433ea489.png)
+![image](https://user-images.githubusercontent.com/15932806/128208738-dc1a7b56-3bd6-4883-ac8e-e0d5ae0db630.png)
 
 Click _Next_ again and then _Finish_. We use Gradle to manage our dependencies, meaning that it will find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your _Package Explorer_ view should look like this:
 
