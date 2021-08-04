@@ -227,9 +227,9 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 Anytime you clone a repo or import new code, you need to import gradle project so that Eclipse knows about your code and sets up everything nicely. 
 
-1. Open the preferences dialog using the menus: _Window -> Preferences_, then go to _Gradle_ section and select the version _5.6.4_.
+1. Open the preferences dialog using the menus: _Window -> Preferences_, then go to _Gradle_ section and select the version _6.9_.
 
-![gradle](https://user-images.githubusercontent.com/44913703/83284335-27a32a80-a1a2-11ea-92e0-bcc70f92141f.jpg)
+![gradle](https://user-images.githubusercontent.com/15932806/128206645-39a5ed3f-8b11-4fa4-aa0e-cd636c191706.png)
 
 2. Finish by selecting _Apply and Close_.
 
@@ -244,9 +244,9 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 
 ![another one](https://user-images.githubusercontent.com/44913703/83284651-9d0efb00-a1a2-11ea-9910-f0d5de9916cb.jpg)
 
-3. Import options should now look like this. If gradle version is not updated, select _Override workspace settings_, select _Specific Gradle version_, and then select _5.6.4_.
+3. Import options should now look like this. If gradle version is not updated, select _Override workspace settings_, select _Specific Gradle version_, and then select _6.9_.
 
-![next](https://user-images.githubusercontent.com/44913703/83284698-af893480-a1a2-11ea-91a0-23f1b32df6de.jpg)
+![image](https://user-images.githubusercontent.com/15932806/128207324-59113d36-5366-4f0c-a03a-55b24dda4324.png)
 
 4. Click _Next_. This will process the various Gradle files, jar files, and figure out the directory structure. Then click _Finish_. This will import the Gradle projects. These steps each take a few minutes. It will take a little while the first time you refresh the Gradle because it is downloading all the JARs necessary and configuring all the dependencies to put the project together. 
 5. Wait until all of the Eclipse messages in the lower right of the Eclipse screen are done. It will do some synchronizing, etc. Be patient. 
