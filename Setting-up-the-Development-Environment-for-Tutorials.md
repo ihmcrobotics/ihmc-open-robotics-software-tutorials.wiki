@@ -22,7 +22,7 @@ Your Git Repositories view should look like this:
 ![GitRepositoriesViewSnapshot1](https://user-images.githubusercontent.com/44913703/82689377-f9f93700-9c1f-11ea-9159-ec45aedfd4dd.png)
 
 ## Step 3: Specify Gradle version
-This specification is necessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 5.6.4 as shown below:
-![SetGradleVersionSnapshot](https://user-images.githubusercontent.com/44913703/82689544-3e84d280-9c20-11ea-97ef-b7a54e968238.png)
+This specification is necessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 6.9 as shown below:
+![SetGradleVersionSnapshot](https://user-images.githubusercontent.com/15932806/128208184-4866547f-accf-44da-b3fa-2a08c0740142.png)
 
 Finish by selected _Apply and Close_.
