@@ -176,6 +176,37 @@ Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these d
 
 ![efxclipse](https://user-images.githubusercontent.com/44913703/83551624-305f6d80-a4ce-11ea-8a7a-34ffc44bd9bd.png)
 
+6. Recent versions of Eclipse (2021-03 and more recent) come with their own JVM that corresponds to Java 15. We need to correct this to point to the Java 8 version that we installed. We need modify two parameters in _Window -> Preferences_, first is to specify the Java home path for Gradle to use:
+
+![image](https://user-images.githubusercontent.com/15932806/128211032-136feccf-a71c-4736-9d99-ce726148d8ea.png)
+
+Then we need to modify the JRE we want to use. Go to _Java -> Installed JREs_. By default, it should like this:
+
+![image](https://user-images.githubusercontent.com/15932806/128211916-597fb39e-f533-4066-a917-05dd010ea703.png)
+
+If your configuration doesn't look like the above screenshot and it points to the JDK 8 that you installed earlier, then you can skip this step, otherwise hang around.
+Let's add our JRE by clicking _Add..._. We're going to choose _Standard VM_:
+
+![image](https://user-images.githubusercontent.com/15932806/128212280-9fc9fd8d-ca7c-47ee-885a-9d50883b4f0d.png)
+
+Click _Next_, then let's indicate where the JDK is installed by clicking on _Directory..._:
+
+![image](https://user-images.githubusercontent.com/15932806/128212565-1da12746-5c04-4367-9d33-5d727763a38e.png)
+
+Find and select the home directory where you installed the JDK:
+
+![image](https://user-images.githubusercontent.com/15932806/128212750-9880299f-b043-44ce-b4b2-f86a14307c10.png)
+
+Click _Finish_, the list of installed JREs should have been updated:
+
+![image](https://user-images.githubusercontent.com/15932806/128212918-5ffbac69-bb05-477f-9772-83364fa3acca.png)
+
+Now select the JDK 8 and then remove the other so the list looks like this:
+
+![image](https://user-images.githubusercontent.com/15932806/128213077-959f724f-bbeb-410a-b8e0-10cce4751b9d.png)
+
+When done, just click _Apply and Close_
+
 ## Step 6: Clone IHMC Code Repositories
 **[Level: Git/Bitbucket Beginner]**
 
