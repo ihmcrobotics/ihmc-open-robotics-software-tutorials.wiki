@@ -15,6 +15,7 @@ Welcome! The purpose of this page is to offer some additional sources to help yo
 
 #### Whole Body Controller Core
 * [Introduction to Control Theory]( https://www.slideshare.net/MohammudHanifDewan/basic-control-theory)  
+* [Notes on PID Controllers](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/PID-Controller)
 * [PID Controllers](https://www.autonomousrobotslab.com/pid-control.html)  
 * [Task Space]( https://www.sciencedirect.com/topics/engineering/task-space)   
 * [Joint Space](https://robotics.stackexchange.com/questions/2422/is-configuration-space-same-as-joint-space)   
