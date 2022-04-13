@@ -258,7 +258,7 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 Anytime you clone a repo or import new code, you need to import gradle project so that Eclipse knows about your code and sets up everything nicely. 
 
-1. Open the preferences dialog using the menus: _Window -> Preferences_, then go to _Gradle_ section and select the version _6.9_.
+1. Open the preferences dialog using the menus: _Window -> Preferences_, then go to _Gradle_ section and select the version _7.4.2.
 
 ![Gradle_version_pic](https://user-images.githubusercontent.com/50928257/163231031-d509f4c9-c6d5-4424-9d72-c5ca91234c22.png)
 
