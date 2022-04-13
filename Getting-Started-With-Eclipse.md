@@ -261,6 +261,7 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 1. Open the preferences dialog using the menus: _Window -> Preferences_, then go to _Gradle_ section and select the version _6.9_.
 
 ![gradle](https://user-images.githubusercontent.com/15932806/128206645-39a5ed3f-8b11-4fa4-aa0e-cd636c191706.png)
+![Gradle_version_pic](https://user-images.githubusercontent.com/50928257/163231031-d509f4c9-c6d5-4424-9d72-c5ca91234c22.png)
 
 2. Finish by selecting _Apply and Close_.
 
