@@ -1,9 +1,9 @@
 ## Introduction 
-Welcome! The purpose of this page is to give a step-by-step guide to set up Gradle with a Windows 10, Ubuntu 16.04, or Ubuntu 18.04 operating system. 
+Welcome! The purpose of this page is to give a step-by-step guide to set up Gradle with a Windows 10, Ubuntu 16.04, or Ubuntu 18.04+ operating system. 
 
 ## Setting Up Gradle on Windows 10
 
-1. Go to [this link](https://gradle.org/releases/) to download the Gradle version. Choose _v5.6.4 binary-only_. 
+1. Go to [this link](https://gradle.org/releases/) to download the Gradle version. Choose _v7.4.2 binary-only_. 
 
 ![gradle binary only](https://user-images.githubusercontent.com/44913703/83296545-95595180-a1b6-11ea-89cf-69d179590a90.jpg)
 
@@ -35,7 +35,7 @@ Ensure you did all the steps correctly. If you are still have issues and you are
 
 ![term correct](https://user-images.githubusercontent.com/44913703/83297821-df433700-a1b8-11ea-95f4-b8756a3fb809.jpg)
 
-## Setting Up Gradle on Ubuntu 16.04/18.04
+## Setting Up Gradle on Ubuntu 16.04/18.04+
 
 1. SDKMAN! is a tool for managing parallel versions of multiple software development kits on most Unix-based systems. Install SDKMAN! using the following commands in a terminal:
 
@@ -57,7 +57,7 @@ If all went well, the version should be displayed like so.
 2. To install Gradle, run the following command in a terminal:
 
 '''sh
-sdk install gradle 5.6.4
+sdk install gradle 7.4.2
 '''
 
 Run the following command in a terminal to ensure installation succeeded. 
