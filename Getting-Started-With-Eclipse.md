@@ -200,7 +200,7 @@ sudo apt-get install menulibre
 
 Now follow these instructions to modify eclipse.ini:
 
-* Copy /snap/eclipse/current/eclipse.ini to somewhere you can edit it. Let us say, copy it to /etc/eclipse.ini.
+* Copy /snap/eclipse/current/eclipse.ini to somewhere you can edit it. Let us say, copy it to /home/USERNAME/eclipse.ini.
 * Edit the arguments you want to update and save the file.
 * Open Menulibre
 * Search for "Eclipse."
@@ -210,7 +210,7 @@ Now follow these instructions to modify eclipse.ini:
     /snap/bin/eclipse %f
 ```
 ```
-    /snap/bin/eclipse %f --launcher.ini /etc/eclipse.ini 
+    /snap/bin/eclipse %f --launcher.ini /home/USERNAME/eclipse.ini 
 ```
 * Click Menulibre's "Save" button.
 
