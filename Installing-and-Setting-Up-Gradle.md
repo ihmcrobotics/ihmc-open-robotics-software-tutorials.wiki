@@ -3,7 +3,7 @@ Welcome! The purpose of this page is to give a step-by-step guide to set up Grad
 
 ## Setting Up Gradle on Windows 10
 
-1. Go to [this link](https://gradle.org/releases/) to download the Gradle version. Choose _v7.4.2 binary-only_. 
+1. Go to [this link](https://gradle.org/releases/) to download the Gradle version. Choose _v7.4.2 binary-only_ (images are outdated). 
 
 ![gradle binary only](https://user-images.githubusercontent.com/44913703/83296545-95595180-a1b6-11ea-89cf-69d179590a90.jpg)
 
