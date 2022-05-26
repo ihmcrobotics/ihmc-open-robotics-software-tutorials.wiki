@@ -3,7 +3,7 @@
 Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The purpose of this page is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date/you are running into errors, ask on the _#help-desk_ Slack channel for help. For the general public, if you are using it and anything is out of date/you are running into errors, email us at robotsupport@ihmc.us and we will try to work with you to update it. Let's get started with installation! 
 
 Guide Contents:
-* [Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04 Operating System](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-1-start-from-a-fresh-64-bit-windows-computer-using-windows-10-ubuntu-1604-or-ubuntu-1804-operating-system)
+* [Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04+ Operating System](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-1-start-from-a-fresh-64-bit-windows-computer-using-windows-10-ubuntu-1604-or-ubuntu-1804-operating-system)
 * [Step 2: Install Java JDK and JavaFX](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-2-install-java-jdk-and-javafx)
 * [Step 3: Install Eclipse 2020-03](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-3-install-eclipse-2020-03)
 * [Step 4 (Windows Only): Make Changes for Long Paths in Windows](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-4-windows-only-make-changes-for-long-paths-in-windows)
@@ -20,10 +20,10 @@ Guide Contents:
 
 
 
-## Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04 Operating System
-If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 5.6.4. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 5.6.4. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
+## Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, Ubuntu 18.04, or Ubuntu 19.04+ Operating System
+If you have Eclipse, Java JDK, or Gradle, ensure that they are Eclipse 2020-03, Java JDK 1.8 with JavaFX 8, and Gradle version 7.4.2+. **Any wrong version of Gradle will probably crash**, so if you have a Gradle version installed already, please ensure it is version 7.4.2 or higher. If you don't have any/some of these installed, don't worry, we will be going over how to install them in a later step. 
 
-This guide assumes you use the Windows 10, Ubuntu 16.04, or Ubuntu 18.04 operating system. There are a few things that are specific to these operating systems in the setup. 
+This guide assumes you use the Windows 10, Ubuntu 16.04, Ubuntu 18.04, or Ubuntu 19.04+ operating system. There are a few things that are specific to these operating systems in the setup. 
 
 ## Step 2: Install Java JDK and JavaFX 
 **[Level: Java Beginner]**
@@ -46,6 +46,8 @@ This guide assumes you use the Windows 10, Ubuntu 16.04, or Ubuntu 18.04 operati
 4. Set `JAVA_HOME`. Use [this link](https://javatutorial.net/set-java-home-windows-10) to get steps to set `JAVA_HOME` and ensure it was set up correctly. Do all the steps. The variable value should be the path to your Java JDK directory, which if done the same as in this guide, should be the following.
 
 ![java_home (2)](https://user-images.githubusercontent.com/44913703/83282605-77342700-a19f-11ea-91f6-ffbaba8d70fe.jpg)
+
+
 
 ### Ubuntu 16.04 
 
@@ -75,7 +77,29 @@ sudo apt install openjfx=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 li
 sudo apt-mark hold openjfx libopenjfx-jni libopenjfx-java
 ```
 
-**Note: For Ubuntu 18.04, there is another necessary step to get JavaFX to properly work in Eclipse, but that step comes later in this guide after the installation of Eclipse.**
+### Ubuntu 19.04+
+
+We will use [SDKMAN!](https://sdkman.io/install) which is a package manager for Gradle, Java, and many other frameworks on Ubuntu. 
+
+Following the SDKMAN! install instructions:
+
+```
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+```
+
+Before starting, a useful command to remember is "list" which shows all available versions:
+
+```
+sdk list java
+```
+
+Now install JavaFX and Gradle using SDKMAN!:
+
+```
+sdk install java 8.0.322.fx-zulu
+sdk install gradle 7.4.2
+```
 
 ## Step 3: Install Eclipse 2020-03
 **[Level: Eclipse Beginner]**
@@ -131,7 +155,7 @@ cd eclipse-installer
 7. A Welcome Screen will come up. This has a lot of tutorials and such. You might want to explore things later. Feel free to close the _Welcome_, _Task List_ and the _Outline_ views as well to clear some space on your monitor.
 7. After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the dock/launcher and select _Lock to Launcher_ to be able to easily start Eclipse again. If you skip this step, you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
 
-### Ubuntu 18.04
+### Ubuntu 18.04/19.04+
 1. Open _Ubuntu Software_ and search for Eclipse. Ensure you choose _Eclipse IDE for Software Developers_ and install the application. 
 2. Once installed, launch the application. 
 3. When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. We recommend `/home/YourUsername/eclipse-workspace`.
@@ -150,19 +174,45 @@ cd eclipse-installer
 Some of these settings are required to do anything. Some will make your life easier. 
 
 1. Exit Eclipse if it is running.
-2. Edit the -Xms and -Xmx lines in your [eclipse installation directory]/eclipse.ini file (If installed as described above, `C:/eclipse/java-2020-03/eclipse/eclipse.ini` for Windows 10 and `~/eclipse/java-2020-03/eclipse.ini` for Ubuntu 16.04/18.04). 
+2. Edit the -Xms and -Xmx lines in your [eclipse installation directory]/eclipse.ini file (If installed as described above, `C:/eclipse/java-2020-03/eclipse/eclipse.ini` for Windows 10 and `~/eclipse/java-2020-03/eclipse.ini` for Ubuntu 16.04/18.04/19.04+). 
 
-For Windows:
+### For Windows:
 
 ![eclipse folder](https://user-images.githubusercontent.com/44913703/83283367-bc0c8d80-a1a0-11ea-8258-f0b776cac160.jpg)
 
-For Ubuntu 16.04/18.04:
+### For Ubuntu 16.04/18.04 (*NOT* Snap Install):
 
 ![ubuntu eclipse](https://user-images.githubusercontent.com/44913703/83423768-11d77480-a3f1-11ea-83a7-b8d11269c944.png)
 
 Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these depending on RAM capacity, 1g and 4g are good for computers with 16GB of RAM). This will give Eclipse more memory to work with.
 
 ![config settings](https://user-images.githubusercontent.com/44913703/83283424-d21a4e00-a1a0-11ea-8da8-084a4f562a30.jpg)
+
+### For Ubuntu 19.04+ (Snap Install):
+
+For Snap installs, we cannot modify the eclipse.ini file directly. As a workaround, follow these [instructions](https://linuxhint.com/install-menulibre-ubuntu-menu-editor/) to install MenuLibre:
+
+```
+sudo apt-get update
+sudo add-apt-repository ppa:menulibre-dev/daily
+sudo apt-get install menulibre
+```
+
+Now follow these instructions to modify eclipse.ini:
+
+* Copy /snap/eclipse/current/eclipse.ini to somewhere you can edit it. Let us say, copy it to /etc/eclipse.ini.
+* Edit the arguments you want to update and save the file.
+* Open Menulibre
+* Search for "Eclipse."
+* Click in the Eclipse icon.
+* In the "Command" input, add the `--launcher.ini` option after the binary path. In our example, we would replace this line with:
+```
+    /snap/bin/eclipse %f
+```
+```
+    /snap/bin/eclipse %f --launcher.ini /etc/eclipse.ini 
+```
+* Click Menulibre's "Save" button.
 
 3. In _Preferences_, under _Java→Compiler→Errors/Warnings_, expand _Deprecated and restricted API_. Change _Forbidden reference (access rules)_ from _Error_ to _Ignore_. Click _Apply_. Accept doing a full build if it asks you. Then click _Apply and Close_.
 
@@ -172,7 +222,7 @@ Change them to read  -Xms1024m and -Xmx4096m . (You might need to adjust these d
 
 ![edit](https://user-images.githubusercontent.com/44913703/83283531-f7a75780-a1a0-11ea-9bdd-31b71f9549c2.jpg)
 
-5. (Ubuntu 18.04 Only) In order to get JavaFX 8 to properly function, you must install e(fx)clipse. In Eclipse in the menu bar, choose _Help->Eclipse Marketplace..._ In the _Search_ tab, search for e(fx)clipse. Click _Install_ and accept all necessary fields.
+5. (Ubuntu 18.04/19.04+ Only) In order to get JavaFX 8 to properly function, you must install e(fx)clipse. In Eclipse in the menu bar, choose _Help->Eclipse Marketplace..._ In the _Search_ tab, search for e(fx)clipse. Click _Install_ and accept all necessary fields.
 
 ![efxclipse](https://user-images.githubusercontent.com/44913703/83551624-305f6d80-a4ce-11ea-8a7a-34ffc44bd9bd.png)
 
@@ -195,6 +245,10 @@ Click _Next_, then let's indicate where the JDK is installed by clicking on _Dir
 
 Find and select the home directory where you installed the JDK:
 
+For SDKMAN! installed JDK it will be under a hidden folder in this directory:
+```
+~/.sdkman/candidates/java/8.0.332.fx-zulu
+```
 ![image](https://user-images.githubusercontent.com/15932806/128212750-9880299f-b043-44ce-b4b2-f86a14307c10.png)
 
 Click _Finish_, the list of installed JREs should have been updated:
@@ -249,7 +303,7 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 ![open source repo](https://user-images.githubusercontent.com/44913703/83284183-004c5d80-a1a2-11ea-9de5-e17e58ba4a44.jpg)
 
-9. Change the location to `C:\repos\repository-group\ihmc-open-robotics-software` for Windows 10 and `~\repos\repository-group\ihmc-open-robotics-software` for Ubuntu 16.04/18.04. **Make sure to clone the repository such that it is located inside `repository-group`.** Click Finish. The software will be pulled. There is quite a bit, so be patient. It'll take about ten minutes to load it all.
+9. Change the location to `C:\repos\repository-group\ihmc-open-robotics-software` for Windows 10 and `~\repos\repository-group\ihmc-open-robotics-software` for Ubuntu 16.04/18.04+. **Make sure to clone the repository such that it is located inside `repository-group`.** Click Finish. The software will be pulled. There is quite a bit, so be patient. It'll take about ten minutes to load it all.
 
 ![open source 2](https://user-images.githubusercontent.com/44913703/83284242-178b4b00-a1a2-11ea-8665-7e93591adf52.jpg)
 
@@ -258,7 +312,7 @@ In the box that pops up, highlight the URL and do CTRL-C to copy it.
 
 Anytime you clone a repo or import new code, you need to import gradle project so that Eclipse knows about your code and sets up everything nicely. 
 
-1. Open the preferences dialog using the menus: _Window -> Preferences_, then go to _Gradle_ section and select the version _7.4.2.
+1. Open the preferences dialog using the menus: _Window -> Preferences_, then go to _Gradle_ section and select the version 7.4.2.
 
 ![Gradle_version_pic](https://user-images.githubusercontent.com/50928257/163231031-d509f4c9-c6d5-4424-9d72-c5ca91234c22.png)
 
@@ -271,7 +325,7 @@ Anytime you clone a repo or import new code, you need to import gradle project s
 
 ![gradle exist](https://user-images.githubusercontent.com/44913703/83284500-515c5180-a1a2-11ea-9860-ce70fcbf302d.jpg)
 
-2. Browse to the _Project Root Directory_ `C:\repos\repository-group` for Windows 10 and `~\repos\repository-group `for Ubuntu 16.04/18.04. Click _Next_.
+2. Browse to the _Project Root Directory_ `C:\repos\repository-group` for Windows 10 and `~\repos\repository-group `for Ubuntu 16.04/18.04+. Click _Next_.
 
 ![another one](https://user-images.githubusercontent.com/44913703/83284651-9d0efb00-a1a2-11ea-9910-f0d5de9916cb.jpg)
 
@@ -287,7 +341,7 @@ Make sure there are no compile errors. Check the _Problems View_ tab in the _Jav
 
 ![image (1)](https://user-images.githubusercontent.com/44913703/83181900-24993300-a0eb-11ea-9623-4afc17e76f76.png)
 
-8. (Optional) If you are still having errors, try to configure Gradle on the Windows/Ubuntu 16.04/Ubuntu 18.04 platform by following [these steps](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle). Then, open _Command Prompt_/_Terminal_ and follow the path into `repository-group`. If you set it up the same way in this guide, run this command to get into `repository-group`.
+8. (Optional) If you are still having errors, try to configure Gradle on the Windows/Ubuntu 16.04/Ubuntu 18.04+ platform by following [these steps](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Installing-and-Setting-Up-Gradle). Then, open _Command Prompt_/_Terminal_ and follow the path into `repository-group`. If you set it up the same way in this guide, run this command to get into `repository-group`.
 
 ```sh
 cd repos\repository-group
@@ -335,7 +389,7 @@ If you receive a `BUILD SUCCESSFUL`, you should be good to go. If not and you ar
 
 ![format 1](https://user-images.githubusercontent.com/44913703/83285382-bebcb200-a1a3-11ea-98ad-f7053d1b6376.png)
 
-5. Import `C:\repos\repository-group\ihmc-open-robotics-software\ihmc-java-toolkit\CodeFormatTemplates\IHMCEclipseFormatter.xml` for Windows 10 and `~\repos\repository-group\ihmc-open-robotics-software\ihmc-java-toolkit\CodeFormatTemplates\IHMCEclipseFormatter.xml` for Ubuntu 16.04/18.04. Click _Open_. Then click _Apply and Close_.
+5. Import `C:\repos\repository-group\ihmc-open-robotics-software\ihmc-java-toolkit\CodeFormatTemplates\IHMCEclipseFormatter.xml` for Windows 10 and `~\repos\repository-group\ihmc-open-robotics-software\ihmc-java-toolkit\CodeFormatTemplates\IHMCEclipseFormatter.xml` for Ubuntu 16.04/18.04+. Click _Open_. Then click _Apply and Close_.
 
 ![format 2](https://user-images.githubusercontent.com/44913703/83285432-d1cf8200-a1a3-11ea-860e-cb9fd02fbf95.png)
 
