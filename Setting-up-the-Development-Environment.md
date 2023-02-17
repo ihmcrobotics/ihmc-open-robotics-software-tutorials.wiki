@@ -7,9 +7,9 @@ This setup was tested with
 ## Install Java
 If Java is already installed on your machine, ensure that it is at least Java 17. If you need to install Java, download it here: [Java 17 Download](https://www.azul.com/downloads/?version=java-17-lts&os=windows&package=jdk). (Ubuntu users please check the Ubuntu specific instructions for a package source alternative)
 
-#Ubuntu 16.04/18.04
+# Ubuntu 16.04/18.04
 
-* OpenJDK
+* **OpenJDK** 
 You may decide to skip everything else in the "Install Java" section and install OpenJDK. For 16.04, simply run the following in a terminal:
 
 sudo apt-get install openjdk-8-jdk openjfx
@@ -18,7 +18,7 @@ For 18.04, we use the provided version 11:
 sudo apt-get install openjdk-11-jdk openjfx
 This will install OpenJDK and JavaFX on your system which will be fine for running everything in this tutorial. This option will require you to trust some additional certificates during the installation of Eclipse later.
 
-* Oracle JDK
+* **Oracle JDK**
 If you would rather install the Oracle JDK from the website above do not execute the apt-get shortcut-command and follow these steps:
 
 After downloading the tar.gz file from the website go to a terminal and execute the following commands (the commands are valid if you downloaded version `jdk-8u171-linux-x64.tar.gz` otherwise adjust the commands to reflect the correct version of Java):
@@ -46,7 +46,7 @@ Everything in this project will require Eclipse, a free IDE that supports GUI in
 
 When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. Once that's done, close the "Welcome" tab. Feel free to close the "Task List" and the "Outline" views as well to clear some space on your monitor.
 
-#Ubuntu 16.04/18.04
+# Ubuntu 16.04/18.04
 To run the installer after the download execute the following commands:
 
 cd ~/Downloads
