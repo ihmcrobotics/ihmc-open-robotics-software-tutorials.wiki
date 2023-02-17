@@ -2,6 +2,11 @@
 
 Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for this guide goes to Jerry Pratt. The purpose of this page is to detail every step required to fully set up a software environment with IHMC's software. The duration to complete setup is roughly 2 hours. For IHMC employees, if you are using it and anything is out of date/you are running into errors, ask on the _#help-desk_ Slack channel for help. For the general public, if you are using it and anything is out of date/you are running into errors, email us at robotsupport@ihmc.us and we will try to work with you to update it. Let's get started with installation! 
 
+Software versions used:
+* Eclipse 2022-12
+* Java JDK 17
+* Gradle 7.5.1
+
 Guide Contents:
 * [Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04+ Operating System](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-1-start-from-a-fresh-64-bit-windows-computer-using-windows-10-ubuntu-1604-or-ubuntu-1804-operating-system)
 * [Step 2: Install Java JDK and JavaFX](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-2-install-java-jdk-and-javafx)
