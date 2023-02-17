@@ -12,14 +12,14 @@ If Java is already installed on your machine, ensure that it is at least Java 17
 **OpenJDK**
 > You may decide to skip everything else in the "Install Java" section and install OpenJDK. For 16.04, simply run the following in a terminal:
 >
-> sudo apt-get install openjdk-8-jdk openjfx
+>      sudo apt-get install openjdk-8-jdk openjfx
 > For 18.04, we use the provided version 11:
 >
->sudo apt-get install openjdk-11-jdk openjfx
+>      sudo apt-get install openjdk-11-jdk openjfx
 >This will install OpenJDK and JavaFX on your system which will be fine for running everything in this tutorial. This option will require you to trust some additional certificates during the installation of Eclipse later.
 
 **Oracle JDK**
-> If you would rather install the Oracle JDK from the website above do not execute the apt-get shortcut-command and follow these steps:
+> If you would rather install the Oracle JDK from the website above do not execute the `apt-get` shortcut-command and follow these steps:
 >
 > After downloading the tar.gz file from the website go to a terminal and execute the following commands (the commands are valid if you downloaded version `jdk-8u171-linux-x64.tar.gz` otherwise adjust the commands to reflect the correct version of Java):
 >
@@ -38,9 +38,7 @@ If Java is already installed on your machine, ensure that it is at least Java 17
 >     sudo update-alternatives --set javac /usr/java/jdk1.8.0_171/bin/javac
 >     sudo update-alternatives --set javaws /usr/java/jdk1.8.0_171/bin/javaws
 >
-> You can test if the setup was successful by running javac -version and java -version and making sure the commands exist and display the correct version of Java.
-
-
+> You can test if the setup was successful by running `javac -version` and `java -version` and making sure the commands exist and display the correct version of Java.
 
 ## Install Eclipse
 
@@ -56,7 +54,7 @@ When launching Eclipse you must select a location for your new workspace before 
 > cd eclipse-installer
 > ./eclipse-inst
 >
-> After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the launcher and select Lock to Launcher to be able to easily start Eclipse again. If you skip this step you can run Eclipse from a terminal using ./eclipse/java-oxygen/eclipse/eclipse where you modify the path to the installation.
+> After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the launcher and select `Lock to Launcher` to be able to easily start Eclipse again. If you skip this step you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
 
 ## Setting up Git
 
