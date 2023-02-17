@@ -1,5 +1,5 @@
 ## Introduction
-![image](https://user-images.githubusercontent.com/109972505/219790277-b6ee7e15-e98b-475b-85d9-b0341607a2de.png)
+
 Welcome! In this tutorial, we will create a simple child's mobile toy. 
 
 ![mobilesim](https://user-images.githubusercontent.com/44913703/87188929-53dbbc00-c2b5-11ea-8597-b8f510e4573b.gif)
