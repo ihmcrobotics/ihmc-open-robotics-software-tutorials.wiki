@@ -81,10 +81,13 @@ This specification is necessary for smooth progression through this tutorial. Op
 
 It is also a good idea to double check if the installed Java JRE is correctly selected:
 
-![image](https://user-images.githubusercontent.com/109972505/219816282-9ac1a71e-f1f1-4729-9a84-560d3665a4a3.png)
+![image](https://user-images.githubusercontent.com/109972505/219816320-b57ccd8b-29be-46d4-9fc1-fc29208b3284.png)
 
 ## Import the mobile simulation project
 
 Now it's time to go back to the Java perspective. In the top right corner click on the button: JavaPerspectiveButtonSnapshot.
 
 Start by importing the first simulation so we can get to know the Simulation Construction Set (SCS), our interactive GUI. Go to: File > Import... In the new window, select "existing Gradle Project":
+
+![image](https://user-images.githubusercontent.com/109972505/219816437-1cba83ef-4222-4a06-acd2-fef950cd1231.png)
+
