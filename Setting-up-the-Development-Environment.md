@@ -2,7 +2,7 @@
 
 This setup was tested with 
 * Windows 10
-* Ubuntu 16.04/18.04 (not tested, instructions copied from previous wiki)
+* Ubuntu 16.04/18.04 (not yet tested, instructions copied from previous wiki)
 
 ## Install Java
 If Java is already installed on your machine, ensure that it is at least Java 17. If you need to install Java, download it here: [Java 17 Download](https://www.azul.com/downloads/?version=java-17-lts&os=windows&package=jdk). (Ubuntu users please check the Ubuntu specific instructions for a package source alternative)
