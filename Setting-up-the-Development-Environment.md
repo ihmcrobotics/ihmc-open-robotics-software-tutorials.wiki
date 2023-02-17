@@ -75,6 +75,16 @@ Your Git Repositories view should look like this:
 ![image](https://user-images.githubusercontent.com/109972505/219816035-b2e92a79-9811-44d0-a088-ab5440fc16cc.png)
 
 ## Specify Gradle version
+This specification is necessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 7.5.1 as shown below. Make sure to set the Java home folder correctly:
+
+![image](https://user-images.githubusercontent.com/109972505/219816212-6b5fb56d-3c7e-4033-8afe-6deaf497f22b.png)
+
+It is also a good idea to double check if the installed Java JRE is correctly selected:
+
+![image](https://user-images.githubusercontent.com/109972505/219816282-9ac1a71e-f1f1-4729-9a84-560d3665a4a3.png)
 
 ## Import the mobile simulation project
 
+Now it's time to go back to the Java perspective. In the top right corner click on the button: JavaPerspectiveButtonSnapshot.
+
+Start by importing the first simulation so we can get to know the Simulation Construction Set (SCS), our interactive GUI. Go to: File > Import... In the new window, select "existing Gradle Project":
