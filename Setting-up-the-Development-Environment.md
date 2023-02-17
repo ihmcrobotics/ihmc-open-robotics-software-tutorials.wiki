@@ -70,6 +70,10 @@ In the third step of this process, make sure the repo is cloned at the desired l
 
 ![image](https://user-images.githubusercontent.com/109972505/219815830-f00af75a-b1b7-40f4-8433-dd979524a31e.png)
 
+Your Git Repositories view should look like this:
+
+![image](https://user-images.githubusercontent.com/109972505/219816035-b2e92a79-9811-44d0-a088-ab5440fc16cc.png)
+
 ## Specify Gradle version
 
 ## Import the mobile simulation project
