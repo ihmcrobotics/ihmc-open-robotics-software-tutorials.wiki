@@ -12,11 +12,11 @@ If Java is already installed on your machine, ensure that it is at least Java 17
 **OpenJDK**
 > You may decide to skip everything else in the "Install Java" section and install OpenJDK. For 16.04, simply run the following in a terminal:
 >
->      sudo apt-get install openjdk-8-jdk openjfx
+>      sudo apt-get install openjdk-8-jdk
 > For 18.04, we use the provided version 11:
 >
->      sudo apt-get install openjdk-11-jdk openjfx
->This will install OpenJDK and JavaFX on your system which will be fine for running everything in this tutorial. This option will require you to trust some additional certificates during the installation of Eclipse later.
+>      sudo apt-get install openjdk-11-jdk
+>This will install OpenJDK on your system which will be fine for running everything in this tutorial. This option will require you to trust some additional certificates during the installation of Eclipse later.
 
 **Oracle JDK**
 > If you would rather install the Oracle JDK from the website above do not execute the `apt-get` shortcut-command and follow these steps:
