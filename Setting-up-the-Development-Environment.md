@@ -96,4 +96,4 @@ When prompted for the "Project root directory" select the Browse option. Inside 
 Click OK and then Finish. We use Gradle to manage our dependencies, meaning that it'll find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, your "Package Explorer" view should look like this:
 
 
-
+Proceed to the next step of this tutorial.
