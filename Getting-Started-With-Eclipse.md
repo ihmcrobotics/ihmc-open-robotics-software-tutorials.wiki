@@ -5,7 +5,7 @@ Welcome! Let's get you set up with IHMC's software through Eclipse. Credit for t
 Guide Contents:
 * [Step 1: Start from a Fresh 64 bit Windows Computer using Windows 10, Ubuntu 16.04, or Ubuntu 18.04+ Operating System](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-1-start-from-a-fresh-64-bit-windows-computer-using-windows-10-ubuntu-1604-or-ubuntu-1804-operating-system)
 * [Step 2: Install Java JDK and JavaFX](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-2-install-java-jdk-and-javafx)
-* [Step 3: Install Eclipse 2020-03](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-3-install-eclipse-2020-03)
+* [Step 3: Install Eclipse 2022-12](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-3-install-eclipse-2020-03)
 * [Step 4 (Windows Only): Make Changes for Long Paths in Windows](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-4-windows-only-make-changes-for-long-paths-in-windows)
 * [Step 5: Fix Some Eclipse Settings](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-5-fix-some-eclipse-settings)
 * [Step 6: Clone IHMC Code Repositories](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Getting-Started-with-Eclipse#step-6-clone-ihmc-code-repositories)
