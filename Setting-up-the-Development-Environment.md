@@ -66,6 +66,10 @@ The layout will change to include several new views, one of which is "Git Reposi
 
 ![image](https://user-images.githubusercontent.com/109972505/219815318-ffd5c25e-115f-4fa7-ac7d-a952997b02d4.png)
 
+In the third step of this process, make sure the repo is cloned at the desired location. The repo can be cloned inside the eclipse workspace directory. This is the directory you selected when starting up eclipse (e.g. `/home/meugster/eclipse-workspace` on Ubuntu or `C:\EclipseWorkspace\ihmcTutorials` on Windows).
+
+![image](https://user-images.githubusercontent.com/109972505/219815830-f00af75a-b1b7-40f4-8433-dd979524a31e.png)
+
 ## Specify Gradle version
 
 ## Import the mobile simulation project
