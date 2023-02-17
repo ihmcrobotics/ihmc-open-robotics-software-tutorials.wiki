@@ -23,11 +23,11 @@ If Java is already installed on your machine, ensure that it is at least Java 17
 >
 > After downloading the tar.gz file from the website go to a terminal and execute the following commands (the commands are valid if you downloaded version `jdk-8u171-linux-x64.tar.gz` otherwise adjust the commands to reflect the correct version of Java):
 >
-     cd /usr/
-     sudo mkdir java
-     cd java/
-     sudo mv ~/Downloads/jdk-8u171-linux-x64.tar.gz .
-     sudo tar zxf jdk-8u171-linux-x64.tar.gz
+>     cd /usr/
+>     sudo mkdir java
+>     cd java/
+>     sudo mv ~/Downloads/jdk-8u171-linux-x64.tar.gz .
+>     sudo tar zxf jdk-8u171-linux-x64.tar.gz
 >
 > This will install Java to your system. To use it, you must execute the following commands:
 >
