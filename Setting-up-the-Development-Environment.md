@@ -49,10 +49,10 @@ When launching Eclipse you must select a location for your new workspace before 
 ### Ubuntu 16.04/18.04
 > To run the installer after the download execute the following commands:
 >
-> cd ~/Downloads
-> tar -xf eclipse-inst-linux64.tar.gz
-> cd eclipse-installer
-> ./eclipse-inst
+>      cd ~/Downloads
+>      tar -xf eclipse-inst-linux64.tar.gz
+>      cd eclipse-installer
+>      ./eclipse-inst
 >
 > After the installation is finished and you have started Eclipse for the first time from the launcher you can right click the icon in the launcher and select `Lock to Launcher` to be able to easily start Eclipse again. If you skip this step you can run Eclipse from a terminal using `./eclipse/java-oxygen/eclipse/eclipse` where you modify the path to the installation.
 
