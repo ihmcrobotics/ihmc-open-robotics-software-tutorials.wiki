@@ -4,7 +4,7 @@ Welcome! In this tutorial, we will create a simple child's mobile toy.
 
 ![mobile](https://user-images.githubusercontent.com/109972505/220436734-4aa895f9-ac32-4b29-8197-0d2ac8f3c167.gif)
 
-Going through this tutorial will help familiarize you with the structure of an SCS simulation program, and by the end of the tutorial set, you should be able to create and simulate a simple passive systems with pin joints. Let's get to the steps. If you haven't done so already, visit [Setting up the Development Environment](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-up-the-Development-Environment) to set up the project in your development environment.
+Going through this tutorial will help familiarize you with the structure of an SCS2 simulation program, and by the end of the tutorial set, you should be able to create and simulate a simple passive systems with pin joints. Let's get to the steps. If you haven't done so already, visit [Setting up the Development Environment](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-up-the-Development-Environment) to set up the project in your development environment.
 
 ## Understanding the Contents of the Project
 
