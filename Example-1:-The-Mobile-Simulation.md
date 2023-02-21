@@ -31,20 +31,20 @@ The following SCS2 GUI should generate.
 
 When a robot is added in the simulation, graphs and buttons appear to set some SCS2 parameters and visualize some of the robot data.
 
-![image](https://user-images.githubusercontent.com/109972505/220414271-915e8437-f91b-496a-90b9-74016a305265.png)
+![snapshot](https://user-images.githubusercontent.com/109972505/220417184-75ed2510-3dc0-4182-a931-21cb6b780d08.png)
 
 We'll go into these a bit more when we need them during simulation. Before adding a robot, there are some basic parameters and settings for SCS2 that we should get familiar with. **For a more thorough explanation, I invite you to read through the code in the files.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations. 
 
 #### MobileRobot.java
 
-Let's add a robot definition to the mix. Robot definitions in SCS2 extend the `us.ihmc.scs2.definition.robot` class and are made up of joints and links. The class Robot is included in Simulation Construction Set and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. The robot is defined and added to the simulations using:
+Let's add a robot definition to the mix. Robot definitions in SCS2 extend the `us.ihmc.scs2.definition.robot` class and are made up of joints and rigid bodies. The class Robot is included in Simulation Construction Set 2 and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. The robot is defined and added to the simulations using:
 ```
 MobileDefinition mobile = new MobileDefinition();
 scs.addRobot(mobile);
 ```
 In order to build this mobile child's toy for our simulation, we will use two types of SCS2 objects: `JointDefinition`s and `RigidBodyDefinition`s.
 
-The `RigidBodyDefinition` object includes the definition of the physical properties (`Mass`, `Center of Mass offset` vector, `Moment of Inertia`, ...) of a rigid body. The `JointDefinition` object is used to define the connections between links. `JointDefintion` describes the motion constraint between `RigidBodyDefinition`s. SCS2 provides a variety of `JointDefinitions`s to build robots such as: `FloatingJoint`, `FreeJoint`, `FloatingPlanarJoint`, `PinJoint`, or `SliderJoint`. To represent the gimbals on the mobile toy, we will use a `GimbalJoint`, which is an instance of a `PinJoint`, to create a parent `PinJoint` and two child `PinJoint`s. This allows for rotation with a single degree of freedom each.
+The `RigidBodyDefinition` object includes the definition of the physical properties (`Mass`, `Center of Mass offset` vector, `Moment of Inertia`, ...) of a rigid body. The `JointDefinition` object is used to define the connections between links. `JointDefintion` describes the motion constraint between `RigidBodyDefinition`s. SCS2 provides a variety of `JointDefinitions`s to build robots such as: `SixDofJointDefinition`, `SphericalJointDefinition`, `PlanarJointDefinition`, `PrismaticJointDefinition`, or `FixedJointDefinition`. To represent the gimbals on the mobile toy, we will define a gimbal joint consisting of serial `RevoluteJointDefinition`s.
 
 **For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
@@ -58,16 +58,16 @@ In the newly opened Java editor, right click anywhere on the code then in the co
 
 ![Screenshot from 2020-05-22 15-23-08](https://user-images.githubusercontent.com/44913703/82707115-0d68ca00-9c41-11ea-854f-8a7bd2873fad.png)
 
-Soon enough, SCS should appear. In the Variable Search field press the space bar. This will show all variables in the SCS system.
+Soon enough, SCS2 should appear. By clicking on the three black bars on the top left of the window the Variables and Registries will show. You can search for variables by typing the variable name in the field just on top of the list.
 
-![Screenshot from 2020-05-22 15-20-52](https://user-images.githubusercontent.com/44913703/82707178-25d8e480-9c41-11ea-8f71-275cc34f5ec4.png)
+![snapshot](https://user-images.githubusercontent.com/109972505/220419260-2c10949d-1730-450c-aa1f-7eddc9287eba.png)
 
 Click on the _Simulate_ button to see the mobile animate:  
-![SCS-SimulateButton](https://user-images.githubusercontent.com/44913703/82707202-34bf9700-9c41-11ea-8192-5027004454ea.png)
+![image](https://user-images.githubusercontent.com/109972505/220418992-12fe53bd-e928-490a-bd16-51e987e903e3.png)
 
-To see the names of each button, hover over them. 
+To see the names/functions of each button, hover over them. 
 
-Here are some SCS tools to experiment with:
+Here are some SCS2 tools to experiment with:
 * Click and drag your mouse cursor on the graph change the position of the current time stamp/index (the black vertical bar).
 * Use the _Goto In Point__/__Goto Out Point_ buttons to place the current index and the beginning or end of the simulation respectively.
 * Press the _Play_ button to playback the simulation in real-time from the current index.
