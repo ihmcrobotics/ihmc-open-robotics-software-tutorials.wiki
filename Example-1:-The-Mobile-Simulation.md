@@ -69,11 +69,11 @@ To see the names/functions of each button, hover over them.
 
 Here are some SCS2 tools to experiment with:
 * Click and drag your mouse cursor on the graph change the position of the current time stamp/index (the black vertical bar).
-* Use the _Goto In Point__/__Goto Out Point_ buttons to place the current index atthe beginning or end of the simulation respectively.
+* Use the _Goto In Point__/__Goto Out Point_ buttons to place the current index at the beginning or end of the simulation.
 * Press the _Play_ button to playback the simulation in real-time from the current index.
 * To get a closer look at the movement in the graphs, click on the _Zoom in_ button (plus sign).
 ![moiblezoom](https://user-images.githubusercontent.com/109972505/220437329-6480325e-ec4c-4f9c-a8a4-8dffd86cbd47.png)
-* In the left region, under the search tab, variables can be searched for by name and added to a graph. SCS has a variety of useful features dedicated to efficiently debugging controllers. As part of a user-friendly feedback process, many classes create tons of `YoVariable`s that are available via the Simulation Construction Set GUI. `YoVariable`s act just like regular variables, such as a `double` but is called `YoDouble`, but the real difference is that they can be monitored in SCS, allowing for the tracking of individual objectives and thus ensuring that every stage inside the program is behaving as expected. As an example, try searching for one of the joint positions by typing `q_gimbal_` and then drag and drop one of the variables into any one of the graphs. For reference, the notation of variable is as follows: 
+* In the variable list, variables can be searched for by name and added to a graph (drag and drop). SCS2 has a variety of useful features dedicated to efficiently debugging controllers. As part of a user-friendly feedback process, many classes create tons of `YoVariable`s that are available via the Simulation Construction Set GUI. `YoVariable`s act just like regular variables, such as a `double` but is called `YoDouble`. The real difference is that YoVariables can be monitored in SCS2, allowing for the tracking of individual objectives and thus ensuring that every stage inside the program is behaving as expected. As an example, try searching for one of the joint positions by typing `q_jointLvl_` and then drag and drop one of the variables into any one of the graphs. For reference, the notation of variable is as follows: 
 
 For the joint state: 
 - q: position or angle of a joint
