@@ -70,12 +70,12 @@ In the third step of this process, make sure the repo is cloned at the desired l
 
 ![image](https://user-images.githubusercontent.com/109972505/219815830-f00af75a-b1b7-40f4-8433-dd979524a31e.png)
 
-Your Git Repositories view should look something like this:
+Your Git Repositories view should look something (depending on your folder name and location) like this:
 
 ![image](https://user-images.githubusercontent.com/109972505/219816035-b2e92a79-9811-44d0-a088-ab5440fc16cc.png)
 
 ## Specify Gradle version
-This specification is necessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 7.5.1 as shown below. Make sure to set the Java home folder correctly:
+This specification is necessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 7.5.1 as shown below. Also, make sure to set the Java home folder correctly:
 
 ![image](https://user-images.githubusercontent.com/109972505/219816212-6b5fb56d-3c7e-4033-8afe-6deaf497f22b.png)
 
