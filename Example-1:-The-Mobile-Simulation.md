@@ -21,8 +21,9 @@ Let's take a deeper look at the contents of each file, starting with `MobileSimu
 To start a new Simulation Construction Set environment, we use the following two lines of code.
 
 ```
-sim = new SimulationConstructionSet();
-sim.startOnAThread();
+SimulationConstructionSet2 scs = new SimulationConstructionSet2(SimulationConstructionSet2.impulseBasedPhysicsEngineFactory());
+scs.start(true, false, false);
+
 ```
 The following SCS GUI should generate.
 
