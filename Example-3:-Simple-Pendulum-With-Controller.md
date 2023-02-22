@@ -14,13 +14,14 @@ For this example, we are using a PID, or a "proportional, integral, derivative" 
 
 ## Understanding the Contents of the Project
 
-Now let's break down `SimplePendulumController` before jumping back into the simulation. The class implements the interface `RobotController`, which extends the interface `RobotControlElement`. These two interfaces requires the implementation of the following five functions: 
+Now let's break down `SimplePendulumController` before jumping back into the simulation. The class implements the interface `Controller`. This interface requires the implementation of the following five functions: 
 
 * `initialize()`: initializes the controller. We will not be using it in this example.
 * `doControl()`: This is where the meat of the controller code is written. The function is called each update, thus, constantly updating the actual values to match the desired values.
-* `getYoVariableRegistry()`: returns a YoVariable registry object that you need to instantiate the controller. This object gives you access to the control variables. YoVariables are variables that act the same as regular primitive types, but they are able to be monitored in SCS.
+* `pause()`: park the controller jobs when pausing the simulation.
+* `getYoRegistry()`: returns a YoVariable registry object that you need to instantiate the controller. This object gives you access to the control variables. YoVariables are variables that act the same as regular primitive types, but they are able to be monitored in SCS2.
 * `getName()`: returns the name of the robot controller. We will not be using it in this example.
-* `getDescription()`: returns the description of the robot controller. We will not be using it in this example.
+* `emptyController()`: returns an empty controller.
 
 Before we dive deeper in the controller, let's go over some components in `SimplePendulumRobot` that we'll need to implement `doControl()` in `SimplePendulumController`.
 
