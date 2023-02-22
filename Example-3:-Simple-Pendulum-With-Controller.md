@@ -26,14 +26,14 @@ Now let's break down `SimplePendulumController` before jumping back into the sim
 Before we dive deeper in the controller, let's go over some components in `SimplePendulumDefinition` that we'll need to implement `doControl()` in `SimplePendulumController`.
 
 ### SimplePendulumDefinition.java
-We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from the robot `pendulumRobot` created according to the `SimplePendulumDefinition` in the `SimplePendulumDefinition`
+We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from the robot `pendulumRobot`, which created according to the `SimplePendulumDefinition` and added to the simulation in the `SimplePendulumDefinition` file:
 
 ```sh
 Robot pendulumRobot = new Robot(pendulumDef, scs.getInertialFrame());
 pendulumRobot = scs.addRobot(pendulumDef);
 ```
 
-and need to be passed as input to the `SimplePendulumController` in order to allow the controller to calculate the proper torque to approach the desired position. 
+These variables need to be accessible for the `SimplePendulumController` in order to allow the controller to calculate the proper torque to approach a desired joint position. 
 The class `Robot` implements the `RobotInterface` and represents an actual robot model according to the definition in `SimplePendulumDefinition`. By that it also has access to the robot joints and their current state. To give the controller access to these variables and allow it to write to them to do feedback control (e.g., set a desired effort on a joint based on its current state) we pass `pendulumRobot.getControllerInput()` and `pendulumRobot.getControllerOutput()` as input to setup the `SimplePendulumController`.
 
 **Note on naming:** By convention, adding a prefix of 'q', 'qd', and 'tau', refers to the joint angle, joint velocity, and joint torque, respectively. E.g. `q_fulcrum`, `qd_fulcrum`, `tau_fulcrum`.
@@ -62,13 +62,13 @@ pendulumRobot.addController(penulumController);
 
 Open `SimplePendulumSimulation.java`. Ensure that the line 
 
-`robot.setController(new SimplePendulumController(robot));` 
+`pendulumRobot.addController(penulumController);;` 
 
-is no longer commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS should appear. As before, look for the `q_fulcrumPin` variable in the search tab of the Variable Viewer. Create a new graph and drag the `q_fulcrumPin` into it. Also, look for the `tau_fulcrumPin` variable and add it to a new graph. This latter variable represents the torque calculated by the controller to set the pendulum to its desired horizontal position.
+is no longer commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS2 should appear. As before, look for the `q_fulcrumPin` variable in the search tab of the Variable Viewer. Create a new graph and drag the `q_fulcrumPin` into it. Also, look for the `tau_fulcrumPin` variable and add it to a new graph. This latter variable represents the torque calculated by the controller to set the pendulum to its desired horizontal position. Set the `DesiredPosRad` to the desired joint angle in radians.
 
 Now press the _Simulate_ button. This time the pendulum should start moving and very rapidly stabilize toward its desired angle position value.
 
-![](https://ihmcrobotics.github.io/img/scs-tutorials/simple-pendulum/simple_pendulum_controller.gif)
+![javaw_73ASO791ZD](https://user-images.githubusercontent.com/109972505/220707784-9195ef09-cdd1-4dfe-8712-1c5daa61edc6.gif)
 
 ## Experiment with the Simulation 
 You can now experiment with different initial parameters. We encourage you to modify the gains to see the implication of each gain. If you would like another challenge, move on to [Simple Pendulum: Feedforward Compensation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Simple-Pendulum:-Feedforward-Compensation) to experiment with another controller for this pendulum.
