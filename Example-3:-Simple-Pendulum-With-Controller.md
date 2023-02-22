@@ -26,8 +26,15 @@ Now let's break down `SimplePendulumController` before jumping back into the sim
 Before we dive deeper in the controller, let's go over some components in `SimplePendulumDefinition` that we'll need to implement `doControl()` in `SimplePendulumController`.
 
 ### SimplePendulumDefinition.java
-We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from the robot object created based on the `SimplePendulumDefinition` in the `SimplePendulumController` and need to be passed as input to the `SimplePendulumController` in order to allow the controller to calculate the proper torque to approach the desired position. 
-Therefore, we generate a `Robot `object based on the `SimplePendulumDefinition`. The class `Robot` implements the `RobotInterface` and represents the actual model of the robot according to the definition in `SimplePendulumDefinition`. By that it also has access to the robot joints and their current state. To give the controller access to these variables and allow it to write to them to do feedback control (e.g., set a desired effort on a joint) we pass `pendulumRobot.getControllerInput()` and `pendulumRobot.getControllerOutput()` as input to setup the `SimplePendulumController`.
+We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from the robot `pendulumRobot` created according to the `SimplePendulumDefinition` in the `SimplePendulumDefinition`
+
+```sh
+Robot pendulumRobot = new Robot(pendulumDef, scs.getInertialFrame());
+pendulumRobot = scs.addRobot(pendulumDef);
+```
+
+and need to be passed as input to the `SimplePendulumController` in order to allow the controller to calculate the proper torque to approach the desired position. 
+The class `Robot` implements the `RobotInterface` and represents an actual robot model according to the definition in `SimplePendulumDefinition`. By that it also has access to the robot joints and their current state. To give the controller access to these variables and allow it to write to them to do feedback control (e.g., set a desired effort on a joint based on its current state) we pass `pendulumRobot.getControllerInput()` and `pendulumRobot.getControllerOutput()` as input to setup the `SimplePendulumController`.
 
 **Note on naming:** By convention, adding a prefix of 'q', 'qd', and 'tau', refers to the joint angle, joint velocity, and joint torque, respectively. E.g. `q_fulcrum`, `qd_fulcrum`, `tau_fulcrum`.
 
