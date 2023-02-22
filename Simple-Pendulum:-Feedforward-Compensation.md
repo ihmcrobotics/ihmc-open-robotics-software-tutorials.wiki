@@ -39,8 +39,9 @@ If we add it to our equation for torque in `doControl()` in `simplePendulumContr
             + fulcrumJoint.getSuccessor().getInertia().getMass() * gravityZ * centerOfMassPosition.norm() * Math.sin(desiredPositionRadians.getDoubleValue());
 
 ```
-To get the centerOfMassPosition you will can use
+To get the centerOfMassPosition and gravity you can use
 ```sh
+  double gravityZ = 9.81;
 FramePoint3D centerOfMassPosition = new FramePoint3D();
 fulcrumJoint.getSuccessor().getCenterOfMass(centerOfMassPosition);
 centerOfMassPosition.changeFrame(fulcrumJoint.getFrameAfterJoint());
