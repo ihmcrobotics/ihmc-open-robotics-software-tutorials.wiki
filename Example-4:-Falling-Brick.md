@@ -1,6 +1,6 @@
 ## Introduction 
 
-In this tutorial we will create a simulation of a brick falling on a wavy ground. You will gain more experience with specifying ground contact, terrain, and damping.
+In this tutorial we will create a simulation of a brick falling on a cluttered ground. You will gain more experience with specifying ground contact, terrain, and damping.
 
 ![fallingBrick](https://user-images.githubusercontent.com/109972505/220786806-30c6c562-0b5f-4ec1-a122-ec26eae7cfdc.gif)
 
@@ -11,14 +11,14 @@ If you haven't done so already, visit [Importing Simulation Construction Set Exa
 Now let's browse the `falling-brick` project. There are three Java files here:
 
 1. `FallingBrickSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the `FallingBrickRobot.java` model.
-2. `FallingBrickRobot.java` represents the physical model of the falling brick.
-3. `WavyGroundProfile.java`, which creates a ground contact model.
+2. `FallingBrickDefinition.java` defines the model of the falling brick.
+3. `ClutteredGroundDefinition.java`, defines the cluttered ground setup.
 
 Let's take a deeper look at the contents of each file, starting with `FallingBrickSimulation.java`. 
 
 #### FallingBrickSimulation.java
 
-This class has a few new SCS tools implemented that we didn't see in `simple-pendulum`:
+This class has a few new SCS2 tools implemented that we didn't see in `simple-pendulum`:
 
 * `sim.setupEntryBox(String varname)`: This method adds an entry box for the specified variable `varname`.  Entry boxes appear at the bottom of the main GUI frame and allow the user to modify variable values during simulation. This only occurs if a GUI is present and the specified variable exists.
 * `sim.setupGraph(String varname)`: This method adds a graph for the specified variable `varname`. Graphs show the relation between the specified variable and time. They appear above the entry boxes in SCS.
@@ -27,39 +27,26 @@ This class has a few new SCS tools implemented that we didn't see in `simple-pen
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
-#### FallingBrickRobot.java
+#### FallingBrickDefinition.java
 
-`FallingBrickRobot` extends `Robot`, which contains a lot of built in dynamics and graphics, thus providing an easy way to create a new robot model. `FallingBrickRobot` also implements `RobotController` (extends `RobotControlElement`), which is responsible for creating a feedback controller. Now, let's examine the methods included in `FallingBrickRobot`: 
+`FallingBrickDefinition` extends `RobotDefinition` and allows to define the properties of the falling brick. 
 
-* Methods required by the `RobotControlElement` interface:
-  * `initialize()`: This method initializes the controller. We will not be using it in this example.
-  * `getYoVariableRegistry()`: This method returns a YoVariable registry object that you need to instantiate the controller. This object gives you access to the control variables. YoVariables are variables that act the same as regular primitive types, but they are able to be monitored in SCS.
-  * `getName()`: This method returns the name of the robot controller. It is implemented in the `Robot` class, and since `FallingBrickRobot` extends the class, it doesn't need to create a new `getName()` method.
-  * `getDescription()`: This method returns the description of the robot controller. 
-* Methods required by the `RobotController` interface:
-  * `doControl()`: This is where the meat of controller code is written. The function is called each update, thus, constantly updating the actual values (position, velocity, etc.) to match the desired values. Since we are just simulating a falling object, there is no additional control needed in this example. The gravitational force will take care of properly simulating the fall. 
-* Other methods: 
-  * `base(String name, AppearanceDefinition appearance)`: This method creates and returns a brick link instance. It creates a pyramid cube to represent the brick.
-  * `initRobot()`: This method get the position, velocity, and acceleration variables of the brick from the YoVariable registry and sets their initial values.
 
-Now let's take a look at the busiest component of this class: the constructor `FallingBrickRobot()`.
 
-##### FallingBrickRobot()
+In the constructor, there are some components that we have seen in the previous tutorial: creation of the robot joints and links (rigid bodies). The new components that we are going to focus on are the addition of ground contact points to the brick and the instantiation of the ground contact model.
 
-In the constructor, there are some components that we have seen in the previous tutorial: creation of the robot model, initialization of the robot, and the initialization of the controller. The new components that we are going to focus on are the addition of ground contact points to the brick and the instantiation of the ground contact model.
+Let's start by taking a look at the `GroundContactPointDefinition` class. In this example, this class is used to add ground contact points to the brick. It is an extension of `ExternalWrenchPointDefinition`, which is an extension of `KinematicPointDefinition`. Let's understand the purpose and use of each of these to fully understand was `GroundContactPointDefinition` does.
 
-Let's start by taking a look at the `GroundContactJoint` class. In this example, this class is used to add ground contact points to the brick. It is an extension of `ExternalForcePoint`, which is an extension of `Kinematic Point`. Let's understand the purpose and use of each of these to fully understand was `GroundContactPoint` does.
+The creation of a point requires a name and an offset. The offset refers to the vector from the joint that the point will be attached to using the `addKinematicPointDefinition()`, `addExternalWrenchPointDefinition()`, or `addGroundContactPointDefinition()` methods of `JointDefinition`. An added contact point will move with the Joint in the same way that a link will move with the joint. The three types of points specified above are as follows: 
 
-The creation of a point requires a name, offset, and a robot. The offset refers to the vector from the joint that the point will be attached to using the `addKinematicPoint()`, `addExternalForcePoint()`, or `addGroundContactPoint()` methods of `Joint`. The point will move with the Joint in the same way that a `Link` will move with the `Joint`. The three types of points specified above are as follows: 
-
-* `KinematicPoint`: can monitor the Cartesian position and velocity of a point on the robot. When a `KinematicPoint` is created, `YoVariable`s for position (`name_x`, `name_y`, `name_z`), velocity (`name_dx`, `name_dy`, `name_dz`), angular velocity (`name_wx`, `name_wy`, `name_wz`), and offset (`nameoffx`, `nameoffy`, `nameoffz`) are automatically created (all in world coordinates). These variables get updated whenever the robot is updated.
-* `ExternalForcePoint`: an extension of `KinematicPoint` that can apply an external force to the monitored point. When an `ExternalForcePoint` is created, the `YoVariable`s for force (`name_fx`, `name_fy`, `name_fz`), moment (`name_mx`, `name_my`, `name_mz`), and impulse (`name_px`, `name_py`, `name_pz`) are automatically created (all in world coordinates). These variables can be set by the user to simulate a force acting on the robot at that point, or can be set by a ground contact model, or other object if the `ExternalForcePoint` is being used to model a contact or other event.
-* `GroundContactPoint`: an extension of `ExternalForcePoint` that can model ground contact at the monitored point. A `GroundContactPoint` also has the `YoVariable`s for touchdown location (`name_tdx`, `name_tdy`, `name_tdz`), slip (`name_slip`), collision count (`name_coll`), surface normal (`name_nx`, `name_ny`, `name_nz`), and footswitch (`name_fs`). Touchdown location refers to the location where the `GroundContactPoint` first contacts the ground. Footswitch specifies if the point is contacting the ground.  If `point.isInContact()` returns true, meaning that `fs.getDoubleValue() > 0.5`, then the `GroundContactPoint` is contacting the ground. If it returns false, the point is not contacting the ground. To turn the `GroundContactPoint` off, set `fs` equal to -1.0. This can be done using the `point.disable()` method.
+* `KinematicPointDefinition`: can monitor the Cartesian position and velocity of a point on the robot. When a `KinematicPoint` is created, `YoVariable`s for position (`name_x`, `name_y`, `name_z`), velocity (`name_dx`, `name_dy`, `name_dz`), angular velocity (`name_wx`, `name_wy`, `name_wz`), and offset (`nameoffx`, `nameoffy`, `nameoffz`) are automatically created (all in world coordinates). These variables get updated whenever the robot is updated.
+* `ExternalWrenchPointDefinition`: an extension of `KinematicPoint` that can apply an external force to the monitored point. When an `ExternalForcePoint` is created, the `YoVariable`s for force (`name_fx`, `name_fy`, `name_fz`), moment (`name_mx`, `name_my`, `name_mz`), and impulse (`name_px`, `name_py`, `name_pz`) are automatically created (all in world coordinates). These variables can be set by the user to simulate a force acting on the robot at that point, or can be set by a ground contact model, or other object if the `ExternalForcePoint` is being used to model a contact or other event.
+* `GroundContactPointDefinition`: an extension of `ExternalForcePoint` that can model ground contact at the monitored point. A `GroundContactPoint` also has the `YoVariable`s for touchdown location (`name_tdx`, `name_tdy`, `name_tdz`), slip (`name_slip`), collision count (`name_coll`), surface normal (`name_nx`, `name_ny`, `name_nz`), and footswitch (`name_fs`). Touchdown location refers to the location where the `GroundContactPoint` first contacts the ground. Footswitch specifies if the point is contacting the ground.  If `point.isInContact()` returns true, meaning that `fs.getDoubleValue() > 0.5`, then the `GroundContactPoint` is contacting the ground. If it returns false, the point is not contacting the ground. To turn the `GroundContactPoint` off, set `fs` equal to -1.0. This can be done using the `point.disable()` method.
 
 To create a new `GroundContactPoint`, we use the following method: 
 
 ```sh
-GroundContactPoint(String name, Vector3D offset, Robot rob)
+GroundContactPointDefinition(String name, Vector3D offset)
 ```
 
 where offset is the `Vector3D` from the parent joint. The forces applied to a `GroundContactPoint` are determined by the `GroundContactModel` which is set for the `Robot`. Notice that the ground model instantiated in this example is an instance of the class `LinearGroundContactModel`. 
