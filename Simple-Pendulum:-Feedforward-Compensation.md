@@ -8,7 +8,7 @@ To improve this response, we can use a concept called feedforward compensation.
 
 ## Feedforward Compensation
 
-Feedforward is a predictive action based on the model we want to follow. Feedback if a reactive action that uses sensors to create a response based on the error from desired action calculated. In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system. For more information on feedforward control, check out [this link](http://www.bgu.ac.il/chem_eng/pages/Courses/oren%20courses/Chapter_9.pdf).
+Feedforward is a predictive action based on the model we want to follow. Feedback if a reactive action that uses sensors to create a response based on the error from desired action calculated. In general, a properly designed feedforward/feedback control system will always improve performance over a simple feedback control system. For more information on feedforward control, check out [this link](https://instrumentationtools.com/feedforward-vs-feedback-control/).
 
 ## The Challenge
 
@@ -49,9 +49,7 @@ centerOfMassPosition.changeFrame(fulcrumJoint.getFrameAfterJoint());
 
 Now, when running the simulation, the pendulum should appear ever so slightly closer to the horizontal position and hesitate much less. It should have a much lower steady-state error of about -4 x 10^-14.
 
-![pendulumffwrd](https://user-images.githubusercontent.com/109972505/220770875-64418756-6c41-46e4-8eb0-684cbd4d9965.png)
-
-
+![pendulumffwrd](https://user-images.githubusercontent.com/109972505/220771860-2e91f308-e738-4e45-a09e-f9130734174d.png)
 
 
 
