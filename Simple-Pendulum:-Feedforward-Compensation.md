@@ -51,5 +51,5 @@ Now, when running the simulation, the pendulum should appear ever so slightly cl
 
 ![pendulumffwrd](https://user-images.githubusercontent.com/109972505/220771860-2e91f308-e738-4e45-a09e-f9130734174d.png)
 
-
+If you still haven't had enough, move on to [Falling Brick](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-4:-Falling-Brick).
 
