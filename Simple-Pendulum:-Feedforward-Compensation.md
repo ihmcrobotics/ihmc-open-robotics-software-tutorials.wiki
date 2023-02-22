@@ -40,8 +40,7 @@ torque = p_gain.getDoubleValue() * positionError + i_gain.getDoubleValue() * int
 ```
 Now, when running the simulation, the pendulum should appear ever so slightly closer to the horizontal position and hesitate much less. It should have a much lower steady-state error of about -4 x 10^-14.
 
-![pend without hesitate](https://user-images.githubusercontent.com/44913703/85310946-47183500-b47a-11ea-960d-6ec1e7dab9b9.png)
-
+![pendulumffwrd](https://user-images.githubusercontent.com/109972505/220770875-64418756-6c41-46e4-8eb0-684cbd4d9965.png)
 
 
 
