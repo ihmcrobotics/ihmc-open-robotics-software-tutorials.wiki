@@ -14,7 +14,7 @@ For this example, we are using a PID, or a "proportional, integral, derivative" 
 
 ## Understanding the Contents of the Project
 
-Now let's break down `SimplePendulumController` before jumping back into the simulation. The class implements the interface `Controller`. This interface requires the implementation of the following five functions: 
+Now let's break down `SimplePendulumController` before jumping back into the simulation. The class implements the interface `Controller`. The following six functions implemented the interface: 
 
 * `initialize()`: initializes the controller. We will not be using it in this example.
 * `doControl()`: This is where the meat of the controller code is written. The function is called each update, thus, constantly updating the actual values to match the desired values.
@@ -23,35 +23,13 @@ Now let's break down `SimplePendulumController` before jumping back into the sim
 * `getName()`: returns the name of the robot controller. We will not be using it in this example.
 * `emptyController()`: returns an empty controller.
 
-Before we dive deeper in the controller, let's go over some components in `SimplePendulumRobot` that we'll need to implement `doControl()` in `SimplePendulumController`.
+Before we dive deeper in the controller, let's go over some components in `SimplePendulumDefinition` that we'll need to implement `doControl()` in `SimplePendulumController`.
 
-### SimplePendulumRobot.java
-We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from `SimplePendulumRobot` and used in `SimplePendulumController` in order to set the proper torque to approach the desired position. First, in `SimplePendulumRobot` we need
-
-```sh
-private YoDouble tau_fulcrum, q_fulcrum, qd_fulcrum; 
-```
-
-above the constructor to store the current state of the fulcrum joint and 
-
-```sh
-q_fulcrum = fulcrumPinJoint.getQYoVariable();
-qd_fulcrum = fulcrumPinJoint.getQDYoVariable();
-tau_fulcrum = fulcrumPinJoint.getTauYoVariable();
-```
-
-to access and hold some properties of the joint using DoubleYoVariables. 
+### SimplePendulumDefinition.java
+We are trying to control the fulcrum joint, so the variables we are interested in are the fulcrum joint's position, velocity, and torque. These variables need to be taken from the robot object created based on the `SimplePendulumDefinition` in the `SimplePendulumController` and need to be passed as input to the `SimplePendulumController` in order to allow the controller to calculate the proper torque to approach the desired position. 
+Therefore, we generate a `Robot `object based on the `SimplePendulumDefinition`. The class `Robot` implements the `RobotInterface` and represents the actual model of the robot according to the definition in `SimplePendulumDefinition`. By that it also has access to the robot joints and their current state. To give the controller access to these variables and allow it to write to them to do feedback control (e.g., set a desired effort on a joint) we pass `pendulumRobot.getControllerInput()` and `pendulumRobot.getControllerOutput()` as input to setup the `SimplePendulumController`.
 
 **Note on naming:** By convention, adding a prefix of 'q', 'qd', and 'tau', refers to the joint angle, joint velocity, and joint torque, respectively. E.g. `q_fulcrum`, `qd_fulcrum`, `tau_fulcrum`.
-
-In `SimplePendulumRobot`, we also need to have some accessor methods in order to be able to use the variables in the `doControl()` method in `SimplePendulumController` and a mutator method to be able to set the torque in the `doControl()` method in `SimplePendulumController`.
-
-```sh
-public double getFulcrumAngularPosition();
-public double getFulcrumAngularVelocity();
-public double getFulcrumTorque();
-public void setFulcrumTorque(double tau);
-```
 
 **For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
@@ -61,16 +39,16 @@ Now let's get back to the `SimplePendulumController` components. In the construc
 
 #### doControl() Method
 
-Let's take a look at the `doControl()` method. The method is using a PID control law to evaluate the torque to apply. `postionError` is computed as the difference between the desired position of the pendulum and its current position. `integralError` is computed by summing the `positionError` multiplied by the duration of that error. Since the pendulum is swinging in the y-direction and not rotating around the joint, there should be no angular velocity. Thus, the derivative error is calculated as 0 - current angular velocity. These three components are summed in other to set the torque.
+Let's take a look at the `doControl()` method. This method will be called at every control-tick. The method is using a PID control law to evaluate the torque to apply. `postionError` is computed as the difference between the desired position of the pendulum and its current position. `integralError` is computed by summing the `positionError` multiplied by the duration of that error. Since the pendulum is swinging in the y-direction and not rotating around the joint, there should be no angular velocity. Thus, the derivative error is calculated as 0 - current angular velocity. These three components are summed in other to set the torque.
 
 **For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
 ### SimplePendulumSimulation.java
 
-The last step is to associate the controller to the robot in SCS.
+The last step is to associate the controller to the robot `pendulumRobot` in SCS2.
 
 ```sh
-robot.setController(new SimplePendulumController(robot));
+pendulumRobot.addController(penulumController);
 ```
 
 ## Run the Simulation
