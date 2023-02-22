@@ -14,7 +14,7 @@ Feedforward is a predictive action based on the model we want to follow. Feedbac
 
 ![image](https://user-images.githubusercontent.com/44913703/87106218-88526800-c222-11ea-99a8-08c61b0ce7f3.png)
 
-We challenge you to figure out what to do to cause the steady-state error to become virtually 0. For a refresher on steady-state error, I invite you to check out the [Steady-State Error Section of Example 2: Simple Pendulum With Controller](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Simple-Pendulum-With-Controller#steady-state-error) for a thorough explanation. First, set the integral gain to 0 so you aren't relying on that feedback. Then, use the information we've given you so far to edit the torque equation. If you would like some hints, check out these links.
+We challenge you to figure out what to do to cause the steady-state error to become virtually 0 (the steady-state error is the difference between desired and actual value of a variable we try to control as the time goes to infinity). Before you start experimenting, set the integral gain to 0 so you aren't relying on that feedback. Then, use the information we've given you so far to edit the torque equation. If you would like some hints, check out these links.
 
 * [Gravity Compensation in Robotics](https://www.tandfonline.com/doi/abs/10.1080/01691864.2015.1090334?scroll=top&needAccess=true&journalCode=tadr20): Abstract giving brief overview of gravity compensation in robotics
 * [The Simple Pendulum](https://courses.lumenlearning.com/physics/chapter/16-4-the-simple-pendulum/#:~:text=A%20mass%20m%20suspended%20by,the%20acceleration%20due%20to%20gravity): Article detailing the forces acting on a pendulum
