@@ -35,9 +35,17 @@ For a simple pendulum, the torque from the force of gravity is:
 If we add it to our equation for torque in `doControl()` in `simplePendulumController.java`, we have that 
 
 ```sh
-torque = p_gain.getDoubleValue() * positionError + i_gain.getDoubleValue() * integralError + d_gain.getDoubleValue() * (0 - robot.getFulcrumAngularVelocity()) - 
-    	 robot.BALL_MASS * robot.getGravityZ() * robot.ROD_LENGTH * Math.sin(desiredPositionRadians.getDoubleValue());
+ torque = p_gain.getDoubleValue() * positionError + i_gain.getDoubleValue() * integralError + d_gain.getDoubleValue() * (0 - fulcrumJoint.getQd())
+            + fulcrumJoint.getSuccessor().getInertia().getMass() * gravityZ * centerOfMassPosition.norm() * Math.sin(desiredPositionRadians.getDoubleValue());
+
 ```
+To get the centerOfMassPosition you will can use
+```sh
+FramePoint3D centerOfMassPosition = new FramePoint3D();
+fulcrumJoint.getSuccessor().getCenterOfMass(centerOfMassPosition);
+centerOfMassPosition.changeFrame(fulcrumJoint.getFrameAfterJoint());
+```
+
 Now, when running the simulation, the pendulum should appear ever so slightly closer to the horizontal position and hesitate much less. It should have a much lower steady-state error of about -4 x 10^-14.
 
 ![pendulumffwrd](https://user-images.githubusercontent.com/109972505/220770875-64418756-6c41-46e4-8eb0-684cbd4d9965.png)
