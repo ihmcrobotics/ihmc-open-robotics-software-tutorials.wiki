@@ -38,17 +38,17 @@ is commented out. In the newly opened Java editor, right click anywhere on the c
 
 ![image](https://user-images.githubusercontent.com/109972505/220689562-4598379b-9a37-498f-a683-582a986048bc.png)
 
-Soon enough, SCS should appear. In the Variable Search field press the space bar. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create a new graph and drag the `q_FulcrumPin` into it. This variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2.
+Soon enough, SCS2 should appear. Extend the variable and registry viewer by clicking on the three black bars on the top left of the window. This will show all ten variables in the SCS2 system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create two new graphs and drag the `q_FulcrumPin` and `time` into them. The `q_FulcrumPin` variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2.
 
-![start pend](https://user-images.githubusercontent.com/44913703/84707048-9f53b200-af23-11ea-8b42-893581442cfa.png)
+![pendulum](https://user-images.githubusercontent.com/109972505/220691172-89408983-d033-45ab-9710-bf2ea1213a4e.png)
 
-Now, press the _Simulate_ button. The pendulum should start swinging very rapidly as expected and damp out to its equilibrium position. SCS will run for 60 seconds as we defined in the code.
+Now, press the _Simulate_ button. The pendulum should start swinging as expected and damp out to its equilibrium position. 
 
-![pend](https://user-images.githubusercontent.com/44913703/84705113-83024600-af20-11ea-82b0-e9d1cf68aced.png)
+![pendulumSim](https://user-images.githubusercontent.com/109972505/220693093-18e3ef1c-39d0-4bd4-b0bf-1d6bd39990e5.png)
 
 ## Experiment with the Simulation
 
-You can now experiment with different robot initial parameters (lengths, masses, center of mass locations, etc.) and damping. Feel free to comment in and out the controller. For example first reset the sim to time 0, change a value such as `b_damp_FulcrumPinJoint` and press the Simulate button again to see how it affects the convergence time of the pendulum.
+You can now experiment with different robot initial parameters (lengths, masses, center of mass locations, etc.) and damping. For example, first reset the sim to time 0, change a value such as `damping_FulcrumPin` and press the Simulate button again to see how it affects the convergence time of the pendulum.
 
 ## Adding a Controller
 
