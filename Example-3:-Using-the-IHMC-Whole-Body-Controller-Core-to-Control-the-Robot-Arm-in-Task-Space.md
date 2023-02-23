@@ -20,6 +20,6 @@ If you launch the `RobotArmThreeSimulation.java` class (Right Click -> Run As ->
 
 ![robotArmThreeDoFVariables](https://user-images.githubusercontent.com/109972505/220804311-a011ae01-b246-43d3-9028-e8b3c5db7da4.gif)
 
-This example also highlights a feature of SCS2: the `YoGraphicDefinition`. These `YoGraphicDefinition`s can be used to dynamically display and update 3D graphics in the simulation's 3D view, which can be extremely useful in providing intuitive feedback while debugging a complicated controller. It is used here to display the trajectory that the robot is tracking and the end-effector coordinate system.
+This example also highlights a feature of SCS: the `YoGraphicDefinition`. These `YoGraphicDefinition`s can be used to dynamically display and update 3D graphics in the simulation's 3D view, which can be extremely useful in providing intuitive feedback while debugging a complicated controller. It is used here to display the trajectory that the robot is tracking and the end-effector coordinate system.
 
 When you're ready, let's keep going with the next and final example [Example 4: The Robot Walker](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-4:-The-Robot-Walker).
