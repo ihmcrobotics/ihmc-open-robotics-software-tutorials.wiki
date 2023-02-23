@@ -2,14 +2,15 @@
 
 This setup was tested with 
 * Windows 10
-* Ubuntu 16.04/18.04 (not yet tested, instructions copied from previous wiki)
+* Ubuntu 16.04/18.04 (OUTDATED: not tested, instructions copied from previous wiki)
 
 ## Install Java
 #### Windows 10/11
 If Java is already installed on your machine, ensure that it is at least Java 17. If you need to install Java, download it here: [Java 17 Download](https://www.azul.com/downloads/?version=java-17-lts&os=windows&package=jdk). **Make sure to install the Java Package JDK, NOT the JDK FX!**
-(Ubuntu users please check the Ubuntu specific instructions for a package source alternative)
 
->#### Ubuntu 16.04/18.04
+>#### Ubuntu 16.04/18.04 (OUTDATED)
+>
+>Please check the Ubuntu specific instructions for a package source alternative.
 >
 >**OpenJDK**
 > You may decide to skip everything else in the "Install Java" section and install OpenJDK. For 16.04, simply run the following in a terminal:
@@ -48,7 +49,7 @@ Everything in this project will require Eclipse, a free IDE that supports GUI in
 
 When launching Eclipse you must select a location for your new workspace before continuing. This folder will contain all projects and imports saved in the workspace. Once that's done, close the "Welcome" tab. Feel free to close the "Task List" and the "Outline" views as well to clear some space on your monitor.
 
->#### Ubuntu 16.04/18.04
+>#### Ubuntu 16.04/18.04 (OUTDATED)
 > To run the installer after the download execute the following commands:
 >
 >      cd ~/Downloads
