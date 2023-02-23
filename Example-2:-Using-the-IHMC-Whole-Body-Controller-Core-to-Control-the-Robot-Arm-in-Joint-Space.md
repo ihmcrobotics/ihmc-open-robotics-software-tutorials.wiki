@@ -1,6 +1,6 @@
 ## Introduction
 
-Now that we are familiar with the SCS2, we can introduce the IHMC whole-body Controller Core (WBCC) and replicate the same feedback control concepts using the IHMC WBCC. 
+Now that we are familiar with the SCS, we can introduce the IHMC whole-body Controller Core (WBCC) and replicate the same feedback control concepts using the IHMC WBCC. 
 
 ![robotArm2DoF](https://user-images.githubusercontent.com/109972505/220801397-81fd6a3f-edf5-4fd8-a7b7-e8ffb58172ea.gif)
 
@@ -36,13 +36,13 @@ Now would be a good time to examine the code to fully understand how the overall
 
 ## Run the Simulation
 
-Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS2 simulation. If you press the Simulate button, you should more or less see the same view as in the previous simulation, but now the arm is much more controlled:
+Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS simulation. If you press the Simulate button, you should more or less see the same view as in the previous simulation, but now the arm is much more controlled:
 
 ![robotArmTwoDoFwithVariables](https://user-images.githubusercontent.com/109972505/220802321-3f7ddaca-e727-4f64-9e0d-2ebc9aa3f2d0.gif)
 
 ## Experiment with the Simulation
 
-Feel free to study the code and play with the SCS2 GUI. For example, try observing the tracking of the elbow pitch joint. For this, add a new graph. Search for the elbow pitch desired position variable `desiredPositionElbowPitch` and drag it to the new graph, then do the same with the variable `q_elbowPitch` which represents the current joint position. The same variables are available for monitoring the joint velocity tracking: `desiredVelocityElbowPitch` and `qd_elbowPitch`.
+Feel free to study the code and play with the SCS GUI. For example, try observing the tracking of the elbow pitch joint. For this, add a new graph. Search for the elbow pitch desired position variable `desiredPositionElbowPitch` and drag it to the new graph, then do the same with the variable `q_elbowPitch` which represents the current joint position. The same variables are available for monitoring the joint velocity tracking: `desiredVelocityElbowPitch` and `qd_elbowPitch`.
 
 You can also try the other control modes and observe how the performance changes.
 
