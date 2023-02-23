@@ -10,7 +10,7 @@ If you haven't done so already, visit [Importing Simulation Construction Set Exa
 
 Now let's browse the `falling-brick` project. There are three Java files here:
 
-1. `FallingBrickSimulation.java`, which declares the simulation entrypoint. This sets up an SCS2 instance to simulate the robot defined in the `FallingBrickDefinition.java`.
+1. `FallingBrickSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the robot defined in the `FallingBrickDefinition.java`.
 2. `FallingBrickDefinition.java` defines the model of the falling brick.
 3. `ClutteredGroundDefinition.java`, defines the cluttered ground setup.
 
@@ -18,7 +18,7 @@ Let's take a deeper look at the contents of each file, starting with `FallingBri
 
 #### FallingBrickSimulation.java
 
-This class has a few new SCS2 tools implemented that we didn't see in `simple-pendulum`:
+This class has a few new SCS tools implemented that we didn't see in `simple-pendulum`:
 
 * `sim.setupEntryBox(String varname)`: This method adds an entry box for the specified variable `varname`.  Entry boxes appear at the bottom of the variable and registry section of the GUI.
 * `requestCameraRigidBodyTracking(String robotName, String rigidBodyName)`: The camera will move to keep the selected rigid body of the selected robot in focus.
@@ -85,12 +85,12 @@ addCollisionShapeDefinition(new CollisionShapeDefinition(boxPose, tiltedBoxOnGro
 
 ## Run the Simulation 
 
-Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS2 should appear. Now press the _Simulate_ button. 
+Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS should appear. Now press the _Simulate_ button. 
 
 ## Experiment with the Simulation
 
 #### Change the Velocity and Acceleration of the Brick
-Try experimenting with the variables in SCS2. For example, set `qd_x` to 0.5 and `qd_z` to 4.0 to change the velocity of the block in the x and z directions. Press enter when done entering each value, and then click the _Simulate_ button to observe the brick jump. Comment out the following line that sets the simulation in real-time: `scs.setRealTimeRateSimulation(true);`
+Try experimenting with the variables in SCS. For example, set `qd_x` to 0.5 and `qd_z` to 4.0 to change the velocity of the block in the x and z directions. Press enter when done entering each value, and then click the _Simulate_ button to observe the brick jump. Comment out the following line that sets the simulation in real-time: `scs.setRealTimeRateSimulation(true);`
 
 #### Change the Stiffness of the Ground
 The properties of all environment surfacse are defined in the ground contact parameters that are passed to the constructor for the `SimulationConstructionSet2` when the simulation is created:
