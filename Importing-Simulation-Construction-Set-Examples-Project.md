@@ -6,9 +6,9 @@ In the new window, select _existing Gradle Project_:
 
 ![ImportPopupSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-ImportPopup1.png)
 
-When prompted for the _Project root directory_ select the Browse option. Inside your eclipse workspace folder, find and open _ihmc-open-robotics-software-tutorials_:
+When prompted for the _Project root directory_ select the Browse option. **IMPORTANT**: Select the folder _simulation-construction-set-examples_ in the _ihmc-open-robotics-software-tutorials_ folder in your eclipse workspace folder:
 
-![new import scs](https://user-images.githubusercontent.com/44913703/87187519-e038af80-c2b2-11ea-9d76-f93cc6cc0e16.png)
+![image](https://user-images.githubusercontent.com/109972505/221023676-5315f726-8407-45f4-a597-d336c45d7cc4.png)
 
 Click _Next_, make sure the "Override workspace settings" is unchecked:
 
