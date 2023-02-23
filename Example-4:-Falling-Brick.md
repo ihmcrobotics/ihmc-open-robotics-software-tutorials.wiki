@@ -70,7 +70,16 @@ Notice that `ClutteredGroundDefinition()` is an instance of the class `Cluttered
 
 #### ClutteredGroundDefinition.java
 
-This class is responsible for defining the contour of the terrain. Different objects are added to the terrain. Each object consists of a `GeometryDefinition` (such as a box, a sphere, or the like) and a `VisualDefinition` and a `CollisionShapeDefinition `added to this geometry.
+This class is responsible for defining the terrain. Different objects are added to the terrain. Each object consists of a `GeometryDefinition` (such as a box, a sphere, or the like) and a `VisualDefinition` and a `CollisionShapeDefinition `added to this geometry. The object's pose can be defined by passing a `RigidBodyTransform` to the constructor of the `VisualDefinition`.
+
+```ssh
+  RigidBodyTransform boxPose = new RigidBodyTransform();
+      boxPose.getRotation().setToPitchOrientation(Math.toRadians(45));
+      boxPose.getTranslation().set(new Vector3D(0.1, 0.2, 0.8));
+      GeometryDefinition tiltedBoxOnGround = new Box3DDefinition(0.2, 0.5, 0.80);
+      addVisualDefinition(new VisualDefinition(boxPose, tiltedBoxOnGround, new MaterialDefinition(ColorDefinitions.DarkBlue())));
+      addCollisionShapeDefinition(new CollisionShapeDefinition(boxPose, tiltedBoxOnGround));
+```
 
 ## Run the Simulation 
 
