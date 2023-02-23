@@ -31,7 +31,7 @@ Now would be a good time to examine the code to fully understand how the the ove
 
 Now let's run the `RobotWalkerFourSimulation` class to obtain the following simulation:
 
-![javaw_qkxf6jaZ0X](https://user-images.githubusercontent.com/109972505/220929072-aebe6de7-9cd3-4de0-8df1-9a6021fd77e2.gif)
+![walker2](https://user-images.githubusercontent.com/109972505/220938934-b28924de-6353-4459-8d2c-c07f280e953e.gif)
 
 To make the robot to start walking, search for the variable `walk` and set it to `true`. To follow the robot as it moves out of frame, use the "A", "D", "W", and "S" keys to move the frame left, move the frame right, zoom in to the frame, and zoom out of the frame respectively. To see the state transitions, look up `stateMachineCurrentState` and drag into a graph. In the of the generated graph, you should see the state of the variable, i.e., the state name. By monitoring the current state, you can see the transitions between states. 
 
