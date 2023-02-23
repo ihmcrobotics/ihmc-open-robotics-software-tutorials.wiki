@@ -6,9 +6,11 @@ In the new window, select _existing Gradle Project_:
 
 ![ImportPopupSnapshot1](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-ImportPopup1.png)
 
-When prompted for the _Project root directory_ select the Browse option. Inside your eclipse workspace folder, find and open _ihmc-open-robotics-software-tutorials_, inside of which is the folder _whole-body-controller-core_:
+When prompted for the _Project root directory_ select the Browse option. 
 
-![newWBCCfolder](https://user-images.githubusercontent.com/44913703/83813675-6e51c280-a683-11ea-8007-653922fab63e.png)
+**IMPORTANT**: Select the folder _simulation-construction-set-examples_ in the _ihmc-open-robotics-software-tutorials_ folder in your eclipse workspace folder:
+
+![image](https://user-images.githubusercontent.com/109972505/221024403-d8e009f7-3a35-495a-b141-122d0cb9a509.png)
 
 Click _Next_. Ensure _Override workspace settings_ is unchecked (the _Specific Gradle version_ should be grayed out, note that the version may differ sometimes, it is fine).
 
