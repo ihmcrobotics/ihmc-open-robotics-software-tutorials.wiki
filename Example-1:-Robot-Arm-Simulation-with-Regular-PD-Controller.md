@@ -4,15 +4,15 @@ Before introducing the IHMC whole-body controller core, let's go through an exam
 
 ![robotArmOneDof](https://user-images.githubusercontent.com/109972505/220799519-c8db36a3-e783-45a8-9138-88e01d7fb9ae.gif)
 
-To understand a bit more about degrees of freedom and robot arm movement, I invite you to watch this [short video](https://www.youtube.com/watch?reload=9&v=EjvdpkX9fD8) on the topics. 
+To understand a bit more about degrees of freedom and robot arm movement, I invite you to watch this [short video](https://www.youtube.com/watch?reload=9&v=EjvdpkX9fD8) on the topic. 
 
 ## Understanding the Contents of the Project
 
 Now let's look at the `robot-arm-one` project. It contains the "meat" of this example. There are four Java files here:
 
-1. `RobotArmOne.java`, which declares the `RobotArmOne` class. This class represents the physical model of the robot arm, which has a fixed base and 7 degrees of freedom. It creates all the joints and then attaches the links between joints. 
+1. `RobotArmOneDefinition.java`, which declares the `RobotArmOneDefinition` class. This class defines the robot arm model, which has a fixed base and 7 degrees of freedom. It defines all the joints and links and how they are connected.
 2. `RobotArmOneController.java`, which declares the feedback controller for the robot arm. 
-3. `RobotArmOneSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the `RobotArmOne` model with the `RobotArmOneController` set up for feedback control.
+3. `RobotArmOneSimulation.java`, which declares the simulation entrypoint. This sets up an SCS2 instance to simulate the `RobotArmOne` model with the `RobotArmOneController` set up for feedback control.
 4. `SevenDoFArmParameters.java`, which defines several physical parameters for the robot arm model, such as mass properties and kinematic information.
 
 Again, for a more thorough explanation, I invite you to read through the code in the files. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations.
