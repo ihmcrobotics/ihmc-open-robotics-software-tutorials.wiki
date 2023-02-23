@@ -1,14 +1,14 @@
 ## Introduction
 
-In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait.
+In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait. Start the simulation by running the `RobotWalkerFourSimulation `as Java application.
 
-![SCS-RobotWalkerFour](https://user-images.githubusercontent.com/44913703/82708108-1bb7e580-9c43-11ea-97d5-963cbde6b5dc.gif)
+![javaw_qkxf6jaZ0X](https://user-images.githubusercontent.com/109972505/220929072-aebe6de7-9cd3-4de0-8df1-9a6021fd77e2.gif)
 
 ## Understanding the Contents of the Project
 
-Let's look at `Robot-arm-four` project in the package explorer. The files included in this project should be as follows:
+Let's look at `robot-walker-four` project in the package explorer. The files included in this project should be as follows:
 
-1. `M2Robot.java` creates the physical model of the simulated robot.
+1. `M2RobotDefinition.java` creates the physical model definition for the simulated robot.
 2. `RobotWalkerFour.java` converts the simulated robot from `M2Robot` into an "inverse dynamics robot". As you may recall from our Example 2 description, an inverse dynamics robot represents the same robot as the simulated robot but offers a different set of features.
 3. `RobotWalkerFourOptimizationSettings.java` contains all of the relevant parameters for configuring the optimization solver.
 4. `RobotWalkerFourSimulation.java` as always, sets up and starts the simulation environment.
