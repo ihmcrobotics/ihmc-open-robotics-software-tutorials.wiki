@@ -6,7 +6,8 @@ This setup was tested with
 
 ## Install Java
 #### Windows 10/11
-If Java is already installed on your machine, ensure that it is at least Java 17. If you need to install Java, download it here: [Java 17 Download](https://www.azul.com/downloads/?version=java-17-lts&os=windows&package=jdk). (Ubuntu users please check the Ubuntu specific instructions for a package source alternative)
+If Java is already installed on your machine, ensure that it is at least Java 17. If you need to install Java, download it here: [Java 17 Download](https://www.azul.com/downloads/?version=java-17-lts&os=windows&package=jdk). **Make sure to install the Java Package JDK, NOT the JDK FX!**
+(Ubuntu users please check the Ubuntu specific instructions for a package source alternative)
 
 >#### Ubuntu 16.04/18.04
 >
