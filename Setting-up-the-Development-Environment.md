@@ -96,4 +96,4 @@ When prompted for the "Project root directory" select the Browse option. Inside 
 
 Click OK and then Finish. We use Gradle to manage our dependencies, meaning that it'll find and download the Jars (compiled Java libraries) required for the project and automatically set them up. This might take several minutes. At the bottom right corner of the IDE, you can see that Gradle is setting up the project in the background. Once the progression bar is gone, you should see the imported project in the Package Explorer.
  
-Proceed to the next step of this tutorial [mobile-simulation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation).
+Proceed to the next step of this tutorial [import simulation construction set examples project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simulation-Construction-Set-Examples-Project).
