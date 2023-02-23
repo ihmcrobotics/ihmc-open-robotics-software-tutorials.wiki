@@ -24,7 +24,8 @@ Similarly to how we ran the Mobile simulation, open the `RobotArmOneSimulation` 
 ![image](https://user-images.githubusercontent.com/109972505/220799910-32e26060-f1c0-466f-8001-be4a77b82a7d.png)
 
 SCS2 should launch after a moment and present you with the simulation GUI. If you press the Simulate button  
-![image](https://user-images.githubusercontent.com/109972505/220800056-d8e1b9b0-cb2b-4028-9d05-a02d65ccc89d.png), you should see something similar to this:
+![image](https://user-images.githubusercontent.com/109972505/220800056-d8e1b9b0-cb2b-4028-9d05-a02d65ccc89d.png)
+you should see something similar to this:
 
 ![robotArmOneDofSimple](https://user-images.githubusercontent.com/109972505/220800161-56022ce8-8352-4d97-a95c-0506ee109d85.gif)
 
