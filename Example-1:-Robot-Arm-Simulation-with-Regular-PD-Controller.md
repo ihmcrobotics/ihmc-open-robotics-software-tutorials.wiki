@@ -45,4 +45,8 @@ Next, look for the variable `kpShoulderYaw` and reduce it by a factor of `10`. Y
 
 ![oneDofArmReducedKp](https://user-images.githubusercontent.com/109972505/220800721-b5b0ca90-2fe4-4305-92c6-ee6d47136858.png)
 
+Notice the performance of the controller. Some of the variables are not well tracked using this regular PD controller:
+
+![RobotArmOnePerformance](https://user-images.githubusercontent.com/109972505/221054688-be403e7a-83ad-4da8-9e4f-451d76542ccd.gif)
+
 Once you're ready, let's move onto the next example which introduces the IHMC whole-body controller core [Example 2: Using the IHMC Whole Body Controller Core to Control the Robot Arm in Joint Space](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Joint-Space).
