@@ -36,7 +36,7 @@ Now would be a good time to examine the code to fully understand how the overall
 
 ## Run the Simulation
 
-Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS simulation. If you press the Simulate button, you should more or less see the same view as in the previous simulation, but now the arm is much more controlled:
+Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS simulation. If you press the Simulate button, you should more or less see the same view as in the previous simulation, but now the tracking performance of the controller is much better:
 
 ![robotArmTwoDoFwithVariables](https://user-images.githubusercontent.com/109972505/220802321-3f7ddaca-e727-4f64-9e0d-2ebc9aa3f2d0.gif)
 
