@@ -24,20 +24,23 @@ Similarly to how we ran the Mobile simulation, open the `RobotArmOneSimulation` 
 ![image](https://user-images.githubusercontent.com/109972505/220799910-32e26060-f1c0-466f-8001-be4a77b82a7d.png)
 
 SCS2 should launch after a moment and present you with the simulation GUI. If you press the Simulate button  
-![SCS-SimulateButton](https://user-images.githubusercontent.com/44913703/82707399-9bdd4b80-9c41-11ea-8b85-a7bb1614914c.png), you should see something similar to this:
+![image](https://user-images.githubusercontent.com/109972505/220800056-d8e1b9b0-cb2b-4028-9d05-a02d65ccc89d.png), you should see something similar to this:
 
-![SCS-7DoFArmOne](https://user-images.githubusercontent.com/44913703/82707343-7e0fe680-9c41-11ea-8048-b07ed089cc43.gif)
+![robotArmOneDofSimple](https://user-images.githubusercontent.com/109972505/220800161-56022ce8-8352-4d97-a95c-0506ee109d85.gif)
 
-Similar to the simple pendulum with controller example, we have a controller class: `RobotArmOneController`, which implements the interface `RobotController`, which controls the robot arm movement. The `RobotConbtroller.doControl()` method is called every simulation tick, which can be implemented to do Proportional-Derivative (PD) control on each joint separately to calculate the position, velocity, acceleration, and torque of each joint. In this example, these PD controllers are used to get the shoulder yaw joint and the elbow pitch joint to follow two sine wave trajectories.
+Similar to the simple pendulum with controller example, we have a controller class: `RobotArmOneController`, which implements the interface `Controller`, which controls the robot arm movement. The `Controller.doControl()` method is called every simulation tick, which can be implemented to do Proportional-Derivative (PD) control on each joint separately to calculate the position, velocity, acceleration, and torque of each joint. In this example, these PD controllers are used to get the shoulder yaw joint and the elbow pitch joint to follow two sine wave trajectories.
 
 ## Experiment with the Simulation
 
-Feel free to play with some of the parameters. Click `New Graph` to create a graph in which we can plot both the desired and the actual shoulder yaw joint angle. Now, look for the variables `desiredPositionShoulderYaw` and `q_shoulderYaw` and drag them to the new plot. They both should describe a sine wave with the joint angle closely following the desired value. 
+Feel free to play with some of the parameters. Click on the button shown below to create a desired number of empty graphs.
+![image](https://user-images.githubusercontent.com/109972505/220800406-8e53da66-cc3e-4c1c-b55e-8c45a547ff91.png)
 
-![sineWave](https://user-images.githubusercontent.com/44913703/82940729-dbb27480-9f5a-11ea-95b7-3bb247baa99f.png)
+Extend the variable and registry section by clicking on the three red lines on the top left of the window and add variables to the graphs using drag and drop. Plot the desired and the actual shoulder yaw joint angle. Look for the variables `desiredPositionShoulderYaw` and `q_shoulderYaw` and drag them to the new plot. They both should describe a sine wave with the joint angle closely following the desired value. 
+
+![oneDofArmVariables](https://user-images.githubusercontent.com/109972505/220800636-ffa0c1a5-d6fd-468e-9159-46e053c619f7.png)
 
 Next, look for the variable `kpShoulderYaw` and reduce it by a factor of `10`. You should see the tracking get worse as you decrease the gain. You can also change the value of `kdShoulderYaw`.
 
-![SCS-7DoFArmOne_Tracking](https://user-images.githubusercontent.com/44913703/82707439-ab5c9480-9c41-11ea-8079-3350bfedb60e.png)
+![oneDofArmReducedKp](https://user-images.githubusercontent.com/109972505/220800721-b5b0ca90-2fe4-4305-92c6-ee6d47136858.png)
 
 Once you're ready, let's move onto the next example which introduces the IHMC whole-body controller core [Example 2: Using the IHMC Whole Body Controller Core to Control the Robot Arm in Joint Space](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-2:-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Joint-Space).
