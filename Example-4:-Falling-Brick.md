@@ -106,5 +106,7 @@ The properties of all environment surfacse are defined in the ground contact par
 
 Try experimenting with the damping and spring constants. Note that as you lower the stiffnesses, greater penetration into the ground will occur. As you lower the damping constants, vibrations occur longer. However, if you increase the stiffness or damping constants too much, instabilities can occur due to numerical instabilities. As a general rule of thumb, ground stiffness and damping are tuned experimentally until an acceptable ground penetration and bounce is achieved. Try tuning the ground parameters for different ground penetration and bounce.
 
+![brickfreakingout](https://user-images.githubusercontent.com/109972505/220795426-70da83d9-568f-414d-8bcf-5a2aaba1b8e5.gif)
+
 #### Change the Profile of the Terrain
 Try adding more clutter to the ground or into the air.
