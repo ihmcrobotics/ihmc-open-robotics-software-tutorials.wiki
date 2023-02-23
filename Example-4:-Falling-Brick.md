@@ -21,9 +21,10 @@ Let's take a deeper look at the contents of each file, starting with `FallingBri
 This class has a few new SCS2 tools implemented that we didn't see in `simple-pendulum`:
 
 * `sim.setupEntryBox(String varname)`: This method adds an entry box for the specified variable `varname`.  Entry boxes appear at the bottom of the main GUI frame and allow the user to modify variable values during simulation. This only occurs if a GUI is present and the specified variable exists.
-* `sim.setupGraph(String varname)`: This method adds a graph for the specified variable `varname`. Graphs show the relation between the specified variable and time. They appear above the entry boxes in SCS.
-* `sim.setCameraTracking(boolean track, boolean trackX, boolean trackY, boolean trackZ)`: This function modifies the camera tracking state for the selected viewport.  Tracking can be enabled or disabled in a general sense (`track`) as well as in a specific axis (`trackX`, `trackY`, `trackZ`. For example, assuming track were enabled, if `trackx` were disabled the camera would not follow a target with a changing x co-ordinate. A camera set to track will not move. Instead it will rotate to keep the target in view.
-* `sim.setCameraDolly(boolean track, boolean trackX, boolean trackY, boolean trackZ)`: This function modifies the camera dolly state for the selected viewport.  Dolly can be enabled or disabled in a general sense (`dolly`) and in terms of specific axis (`dollyX`, `dollyY`, `dollyZ`. For example, if dolly were enabled overall but disabled in the x direction the camera would not follow if its target moved on the x axis. A camera with dolly enabled will move to keep its target in view from the same orientation. 
+* `requestCameraRigidBodyTracking(String robotName, String rigidBodyName)`: The camera will move to keep the selected rigid body of the selected robot in focus.
+
+![fallingBrickVisuals](https://user-images.githubusercontent.com/109972505/221027817-e6a0bfd4-d4eb-45cd-aac8-fb93a8f0323d.gif)
+
 
 **For a more thorough explanation, I invite you to read through the code in the file**. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the project works, it would be good practice to read through the provided class files before or after running the simulations.
 
