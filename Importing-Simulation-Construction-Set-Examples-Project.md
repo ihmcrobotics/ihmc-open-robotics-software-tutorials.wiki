@@ -2,11 +2,7 @@
 
 This page will help you import the `simulation-construction-set-examples` project in Eclipse. 
 
-## Step 1: Setup Environment for Tutorials 
-
-Go to [Setting up the Development Environment for Tutorials](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Setting-up-the-Development-Environment-for-Tutorials) to properly install Java and Eclipse, clone the `ihmc-open-source-software-tutorials` repository, and set up the Gradle.
-
-## Step 2: Import `simulation-construction-set-examples` Project
+## Import `simulation-construction-set-examples` Project
 Open Eclipse and go to the Java perspective. In the top right corner of the screen click on the button: ![JavaPerspectiveButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-JavaPerspectiveButton.png).
 
 Go to: _File -> Import..._
