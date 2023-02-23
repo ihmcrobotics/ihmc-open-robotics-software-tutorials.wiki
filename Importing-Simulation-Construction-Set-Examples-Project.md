@@ -1,7 +1,3 @@
-## Introduction
-
-This page will help you import the `simulation-construction-set-examples` project in Eclipse. 
-
 ## Import `simulation-construction-set-examples` Project
 Open Eclipse and go to the Java perspective. In the top right corner of the screen click on the button: ![JavaPerspectiveButtonSnapshot](https://github.com/ihmcrobotics/dynamic-walking-2018/wiki/images/Eclipse-JavaPerspectiveButton.png).
 
