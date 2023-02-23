@@ -10,7 +10,7 @@ If you haven't done so already, visit [Importing Simulation Construction Set Pro
 
 Now let's browse the `simple-pendulum` project. There are three Java files here:
 
-1. `SimplePendulumSimulation.java`, which declares the simulation entrypoint. This sets up an SCS2 instance to simulate the model of the simple pendulum defined in `SimplePendulumDefinition` with the `SimplePendulumController` set up for feedback control.
+1. `SimplePendulumSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the model of the simple pendulum defined in `SimplePendulumDefinition` with the `SimplePendulumController` set up for feedback control.
 2. `SimplePendulumDefinition.java` defines the physical model of the simple pendulum.
 3. `SimplePendulumController.java`, which declares the feedback controller for the simple pendulum.
 
@@ -22,7 +22,7 @@ We will heavily walk through the creation of one of the simplest robots possible
 
 ![pendulum](https://user-images.githubusercontent.com/44913703/84695233-2303a380-af10-11ea-8439-1c53624cff58.png)
 
-In order to build this pendulum for our simulation, we will use only two SCS2 objects: one `JointDefinition` and one `RigidBodyDefinition`.
+In order to build this pendulum for our simulation, we will use only two SCS objects: one `JointDefinition` and one `RigidBodyDefinition`.
 
 As described in [Example 1: Mobile Simulation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation), the `RigidBodyDefinition` object defines the physical properties (`Mass`, `Center of Mass offset` vector, `Moment of Inertia`, ...) of a robot link and the `JointDefintion` object is used to define the connections between robot links. To represent the pendulum's pivot, we will use a `RevoluteJointDefinition` which is a rotational joint with a single degree of freedom. Revolute joints (also called hinge joints) allow rotation around a single axis specified upon creation (the Y-axis in this case). 
 
@@ -38,7 +38,7 @@ is commented out. In the newly opened Java editor, right click anywhere on the c
 
 ![image](https://user-images.githubusercontent.com/109972505/220689562-4598379b-9a37-498f-a683-582a986048bc.png)
 
-Soon enough, SCS2 should appear. Extend the variable and registry viewer by clicking on the three black bars on the top left of the window. This will show all ten variables in the SCS2 system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create two new graphs and drag the `q_FulcrumPin` and `time` into them. The `q_FulcrumPin` variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2.
+Soon enough, SCS should appear. Extend the variable and registry viewer by clicking on the three black bars on the top left of the window. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create two new graphs and drag the `q_FulcrumPin` and `time` into them. The `q_FulcrumPin` variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2.
 
 ![pendulum](https://user-images.githubusercontent.com/109972505/220691172-89408983-d033-45ab-9710-bf2ea1213a4e.png)
 
