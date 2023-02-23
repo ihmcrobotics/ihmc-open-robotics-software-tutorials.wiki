@@ -107,3 +107,5 @@ Try experimenting with the damping and spring constants. Note that as you lower 
 
 #### Change the Profile of the Terrain
 Try adding more clutter to the ground or into the air.
+
+Continue learning with with [Whole-Body-Controller-Core-Tutorial](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Whole-Body-Controller-Core-Introduction)
