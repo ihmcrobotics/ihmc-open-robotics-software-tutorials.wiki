@@ -67,7 +67,7 @@ The layout will change to include several new views, one of which is "Git Reposi
 
 ![image](https://user-images.githubusercontent.com/109972505/219815318-ffd5c25e-115f-4fa7-ac7d-a952997b02d4.png)
 
-In the third step of this process, make sure the repo is cloned at the desired location. The repo can be cloned inside the eclipse workspace directory. This is the directory you selected when starting up eclipse (e.g. `/home/user/eclipse-workspace` on Ubuntu or `C:\EclipseWorkspace\ihmcTutorials` on Windows).
+In the third step of this process, make sure the repo is cloned at the desired location. The repo can be cloned inside the eclipse workspace directory. This is the directory you selected when starting up eclipse (e.g. `/home/user/EclipseWorkspace/ihmcTutorials` on Ubuntu or `C:\EclipseWorkspace\ihmcTutorials` on Windows).
 
 ![image](https://user-images.githubusercontent.com/109972505/219815830-f00af75a-b1b7-40f4-8433-dd979524a31e.png)
 
@@ -76,7 +76,11 @@ Your Git Repositories view should look something (depending on your folder name 
 ![image](https://user-images.githubusercontent.com/109972505/219816035-b2e92a79-9811-44d0-a088-ab5440fc16cc.png)
 
 ## Specify Gradle version
-This specification is necessary for smooth progression through this tutorial. Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 7.5.1 as shown below. Also, make sure to set the Java home folder correctly:
+This specification is necessary for smooth progression through this tutorial.
+
+**Every single is required to build the tutorials!**
+
+Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 7.5.1 as shown below. Also, make sure to set the Java home folder correctly:
 
 ![image](https://user-images.githubusercontent.com/109972505/219816212-6b5fb56d-3c7e-4033-8afe-6deaf497f22b.png)
 
