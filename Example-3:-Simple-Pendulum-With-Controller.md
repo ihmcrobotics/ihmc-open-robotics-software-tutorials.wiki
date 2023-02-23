@@ -19,7 +19,7 @@ Now let's break down `SimplePendulumController` before jumping back into the sim
 * `initialize()`: initializes the controller. We will not be using it in this example.
 * `doControl()`: This is where the meat of the controller code is written. The function is called each update, thus, constantly updating the actual values to match the desired values.
 * `pause()`: park the controller jobs when pausing the simulation.
-* `getYoRegistry()`: returns a YoVariable registry object that you need to instantiate the controller. This object gives you access to the control variables. YoVariables are variables that act the same as regular primitive types, but they are able to be monitored in SCS2.
+* `getYoRegistry()`: returns a YoVariable registry object that you need to instantiate the controller. This object gives you access to the control variables. YoVariables are variables that act the same as regular primitive types, but they are able to be monitored in SCS.
 * `getName()`: returns the name of the robot controller. We will not be using it in this example.
 * `emptyController()`: returns an empty controller.
 
@@ -52,7 +52,7 @@ Let's take a look at the `doControl()` method. This method will be called at eve
 
 ### SimplePendulumSimulation.java
 
-The last step is to associate the controller to the robot `pendulumRobot` in SCS2.
+The last step is to associate the controller to the robot `pendulumRobot` in SCS.
 
 ```sh
 pendulumRobot.addController(penulumController);
@@ -64,7 +64,7 @@ Open `SimplePendulumSimulation.java`. Ensure that the line
 
 `pendulumRobot.addController(penulumController);;` 
 
-is no longer commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS2 should appear. As before, look for the `q_fulcrumPin` variable in the search tab of the Variable Viewer. Create a new graph and drag the `q_fulcrumPin` into it. Also, look for the `tau_fulcrumPin` variable and add it to a new graph. This latter variable represents the torque calculated by the controller to set the pendulum to its desired horizontal position. Set the `DesiredPosRad` to the desired joint angle in radians.
+is no longer commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS should appear. As before, look for the `q_fulcrumPin` variable in the search tab of the Variable Viewer. Create a new graph and drag the `q_fulcrumPin` into it. Also, look for the `tau_fulcrumPin` variable and add it to a new graph. This latter variable represents the torque calculated by the controller to set the pendulum to its desired horizontal position. Set the `DesiredPosRad` to the desired joint angle in radians.
 
 Now press the _Simulate_ button. This time the pendulum should start moving and very rapidly stabilize toward its desired angle position value.
 
