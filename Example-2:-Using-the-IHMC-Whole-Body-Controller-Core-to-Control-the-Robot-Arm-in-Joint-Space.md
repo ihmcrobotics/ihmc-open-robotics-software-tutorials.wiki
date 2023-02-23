@@ -44,4 +44,6 @@ Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Rig
 
 Feel free to study the code and play with the SCS2 GUI. For example, try observing the tracking of the elbow pitch joint. For this, add a new graph. Search for the elbow pitch desired position variable `desiredPositionElbowPitch` and drag it to the new graph, then do the same with the variable `q_elbowPitch` which represents the current joint position. The same variables are available for monitoring the joint velocity tracking: `desiredVelocityElbowPitch` and `qd_elbowPitch`.
 
+You can also try the other control modes and observe how the performance changes.
+
 When you are ready, let's go on with the next example that introduces how to achieve an objective in taskspace [Example 3: Using the IHMC Whole Body Controller Core to Control the Robot Arm in Task Space](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-3:-Using-the-IHMC-Whole-Body-Controller-Core-to-Control-the-Robot-Arm-in-Task-Space).
