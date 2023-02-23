@@ -39,8 +39,8 @@ The creation of a point definition requires a name and an offset. The offset ref
 A real robot model is generated from this definition and added to the simulation:
 
 ```sh
- FallingBrickDefinition fallingBrick = new FallingBrickDefinition();
- SimulationConstructionSet2 scs = new SimulationConstructionSet2(SimulationConstructionSet2.contactPointBasedPhysicsEngineFactory(contact));
+FallingBrickDefinition fallingBrick = new FallingBrickDefinition();
+SimulationConstructionSet2 scs = new SimulationConstructionSet2(SimulationConstructionSet2.contactPointBasedPhysicsEngineFactory(contact));
 scs.addRobot(fallingBrick);
 ```
 
@@ -63,7 +63,7 @@ The forces applied to a `GroundContactPoint` are determined by the contact-point
 The environment is set by adding a `TerrainObject` to the simulation
 
 ```sh
- scs.addTerrainObject(new ClutteredGroundDefinition());
+scs.addTerrainObject(new ClutteredGroundDefinition());
 ```
 
 Notice that `ClutteredGroundDefinition()` is an instance of the class `ClutteredGroundDefinition`, which extends `TerrainObjectDefinition`.
@@ -73,19 +73,17 @@ Notice that `ClutteredGroundDefinition()` is an instance of the class `Cluttered
 This class is responsible for defining the terrain. Different objects are added to the terrain. Each object consists of a `GeometryDefinition` (such as a box, a sphere, or the like) and a `VisualDefinition` and a `CollisionShapeDefinition `added to this geometry. The object's pose can be defined by passing a `RigidBodyTransform` to the constructor of the `VisualDefinition`.
 
 ```ssh
-  RigidBodyTransform boxPose = new RigidBodyTransform();
-      boxPose.getRotation().setToPitchOrientation(Math.toRadians(45));
-      boxPose.getTranslation().set(new Vector3D(0.1, 0.2, 0.8));
-      GeometryDefinition tiltedBoxOnGround = new Box3DDefinition(0.2, 0.5, 0.80);
-      addVisualDefinition(new VisualDefinition(boxPose, tiltedBoxOnGround, new MaterialDefinition(ColorDefinitions.DarkBlue())));
-      addCollisionShapeDefinition(new CollisionShapeDefinition(boxPose, tiltedBoxOnGround));
+RigidBodyTransform boxPose = new RigidBodyTransform();
+boxPose.getRotation().setToPitchOrientation(Math.toRadians(45));
+boxPose.getTranslation().set(new Vector3D(0.1, 0.2, 0.8));
+GeometryDefinition tiltedBoxOnGround = new Box3DDefinition(0.2, 0.5, 0.80);
+addVisualDefinition(new VisualDefinition(boxPose, tiltedBoxOnGround, new MaterialDefinition(ColorDefinitions.DarkBlue())));
+addCollisionShapeDefinition(new CollisionShapeDefinition(boxPose, tiltedBoxOnGround));
 ```
 
 ## Run the Simulation 
 
-Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS should appear. Now press the _Simulate_ button. 
-
-![fallingbrick](https://user-images.githubusercontent.com/44913703/86272628-7fafc100-bb94-11ea-82c6-58ec11cda06a.gif)
+Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS2 should appear. Now press the _Simulate_ button. 
 
 ## Experiment with the Simulation
 
@@ -95,13 +93,12 @@ Try experimenting with the variables in SCS2. For example, set `qd_x` to 0.5 and
 #### Change the Stiffness of the Ground
 The properties of all environment surfacse are defined in the ground contact parameters that are passed to the constructor for the `SimulationConstructionSet2` when the simulation is created:
 ```ssh
- ContactPointBasedContactParameters contact = ContactPointBasedContactParameters.defaultParameters();
-      contact.setKxy(40000.0);
-      contact.setBxy(100.0);
-      contact.setKz(500.0);
-      contact.setBz(250.0);
-
-      SimulationConstructionSet2 scs = new SimulationConstructionSet2(SimulationConstructionSet2.contactPointBasedPhysicsEngineFactory(contact));
+ContactPointBasedContactParameters contact = ContactPointBasedContactParameters.defaultParameters();
+contact.setKxy(40000.0);
+contact.setBxy(100.0);
+contact.setKz(500.0);
+contact.setBz(250.0);
+SimulationConstructionSet2 scs = new SimulationConstructionSet2(SimulationConstructionSet2.contactPointBasedPhysicsEngineFactory(contact));
 ```
 
 Try experimenting with the damping and spring constants. Note that as you lower the stiffnesses, greater penetration into the ground will occur. As you lower the damping constants, vibrations occur longer. However, if you increase the stiffness or damping constants too much, instabilities can occur due to numerical instabilities. As a general rule of thumb, ground stiffness and damping are tuned experimentally until an acceptable ground penetration and bounce is achieved. Try tuning the ground parameters for different ground penetration and bounce.
