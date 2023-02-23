@@ -12,7 +12,7 @@ Now let's look at the `robot-arm-one` project. It contains the "meat" of this ex
 
 1. `RobotArmOneDefinition.java`, which declares the `RobotArmOneDefinition` class. This class defines the robot arm model, which has a fixed base and 7 degrees of freedom. It defines all the joints and links and how they are connected.
 2. `RobotArmOneController.java`, which declares the feedback controller for the robot arm. 
-3. `RobotArmOneSimulation.java`, which declares the simulation entrypoint. This sets up an SCS2 instance to simulate the `RobotArmOne` model with the `RobotArmOneController` set up for feedback control.
+3. `RobotArmOneSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the `RobotArmOne` model with the `RobotArmOneController` set up for feedback control.
 4. `SevenDoFArmParameters.java`, which defines several physical parameters for the robot arm model, such as mass properties and kinematic information.
 
 Again, for a more thorough explanation, I invite you to read through the code in the files. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations.
@@ -23,7 +23,7 @@ Similarly to how we ran the Mobile simulation, open the `RobotArmOneSimulation` 
 
 ![image](https://user-images.githubusercontent.com/109972505/220799910-32e26060-f1c0-466f-8001-be4a77b82a7d.png)
 
-SCS2 should launch after a moment and present you with the simulation GUI. If you press the Simulate button  
+SCS should launch after a moment and present you with the simulation GUI. If you press the Simulate button  
 ![image](https://user-images.githubusercontent.com/109972505/220800056-d8e1b9b0-cb2b-4028-9d05-a02d65ccc89d.png)
 
 you should see something similar to this:
