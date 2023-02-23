@@ -2,7 +2,7 @@
 
 Now that we are familiar with the SCS2, we can introduce the IHMC whole-body Controller Core (WBCC) and replicate the same feedback control concepts using the IHMC WBCC. 
 
-![SCS-7DoFArmTwo](https://user-images.githubusercontent.com/44913703/82707770-54a38a80-9c42-11ea-874a-558bf104ee53.gif)
+![robotArm2DoF](https://user-images.githubusercontent.com/109972505/220801397-81fd6a3f-edf5-4fd8-a7b7-e8ffb58172ea.gif)
 
 As in the `robot-arm-one` example, we will use the same 7-DoF robot arm which is now controlled using the IHMC WBCC to track the same sine wave trajectories for the shoulder yaw and elbow pitch. This example highlights the protocol for setting the controller core and the possibility to run it with 3 different modes: 
 
@@ -15,10 +15,22 @@ Even though this example applies the controller core on a simple system, the pro
 ## Understanding the Contents of the Project
 
 Now let's take a look at the `robot-arm-two` project in the package explorer. Here is the set of classes you should see in this project:
-1. `RobotArmTwo.java` reuses the physical model from `RobotArmOne`, but now includes an additional representation of the robot: "inverse dynamics robot model" that is used by the IHMC WBCC. The variable `inverseDynamicsRobot` of type `InverseDynamicsJointsFromSCSRobotGenerator` is a generation tool used by the controller core that can convert the simulated robot into an "inverse dynamics robot", which represents the same robot but offers a different set of features. A `SCSToInverseDynamicsJointMap jointMap` is used to retrieve the joints in the inverse dynamics robot given a joint from the simulated robot. 
+1.  We reuse the robot definition from the last example to define the robot -> `RobotArmOneDefinition`. 
+
+but now includes an additional representation of the robot: "inverse dynamics robot model" that is used by the IHMC WBCC. The variable `inverseDynamicsRobot` of type `InverseDynamicsJointsFromSCSRobotGenerator` is a generation tool used by the controller core that can convert the simulated robot into an "inverse dynamics robot", which represents the same robot but offers a different set of features. A `SCSToInverseDynamicsJointMap jointMap` is used to retrieve the joints in the inverse dynamics robot given a joint from the simulated robot. 
+
 2. `RobotArmTwoOptimizationSettings.java` contains all of the relevant parameters for configuring the optimization solver.
 3. `RobotArmTwoSimulation.java` sets up and starts the simulation environment. The `controlMode` variable of type `WholeBodyControllerCoreMode` in this class allows for the switching between the three control frameworks highlighted above (inverse dynamics, inverse kinematics, and virtual model).
-4. `RobotArmTwoController.java` defines a feedback controller similar to the previous example, but this time using the controller core. The way the controller core knows what to do is through the sending of commands to it. It is kind of like how your brain tells you to stand up, walk two paces, etc. and your muscles must react by executing the commands. The controller core is sent the commands in `RobotArmTwoController`, and relays that information to the joints of the robot arm. Upon instantiation of the controller core, it tries to make all the `YoVariable`s needed for monitoring, so a template of all the feedback commands that it will receive is provided as the first step (see lines 156 to 165). In this example, we are only interested in controlling the robot in jointspace, so we make a template of seven `JointspaceFeedbackControlCommand`s, one per joint, and then send that template when creating the controller core (line 168). Then, in `RobotArmTwoController.doControl()`, the specific joint commands are calculated and sent to the controller core.
+4. `RobotArmTwoController.java` defines a feedback controller similar to the previous example, but this time using the controller core. The way the controller core knows what to do is through the sending of commands to it. It is kind of like how your brain tells you to stand up, walk two paces, etc. and your muscles must react by executing the commands. The controller core is sent the commands in `RobotArmTwoController`, and relays that information to the joints of the robot arm. In this example, we are only interested in controlling the robot in jointspace, so we make a template of seven `JointspaceFeedbackControlCommand`s, one per joint, and then send that template when creating the controller core. Then, in `RobotArmTwoController.doControl()`, the specific joint commands are calculated and sent to the controller core:
+
+```ssh
+for (OneDoFJointBasics joint : controlledJoints)
+ {
+jointCommands.addJointCommand(joint);
+}
+allPossibleCommands.addCommand(jointCommands);
+return new WholeBodyControllerCore(toolbox, new FeedbackControllerTemplate(allPossibleCommands), registry);
+```
 
 Now would be a good time to examine the code to fully understand how the the overall project is working.
 
