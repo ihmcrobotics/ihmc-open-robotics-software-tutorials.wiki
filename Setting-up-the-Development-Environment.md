@@ -78,7 +78,7 @@ Your Git Repositories view should look something (depending on your folder name 
 ## Specify Gradle version
 This specification is necessary for smooth progression through this tutorial.
 
-**Every single is required to build the tutorials!**
+**Every single step is required to build the tutorials!**
 
 Open the preferences dialog using the menus: Window > Preferences, then go to Gradle section and select the version 7.5.1 as shown below. Also, make sure to set the Java home folder correctly:
 
