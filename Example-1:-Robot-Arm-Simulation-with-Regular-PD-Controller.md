@@ -21,9 +21,9 @@ Again, for a more thorough explanation, I invite you to read through the code in
 
 Similarly to how we ran the Mobile simulation, open the `RobotArmOneSimulation` class, right-click in the code editor, and go down to Run As > Java Application:
 
-![Eclipse-RunAsRobotArmOne](https://user-images.githubusercontent.com/44913703/82707378-9253e380-9c41-11ea-803e-cb6158421381.png)
+![image](https://user-images.githubusercontent.com/109972505/220799910-32e26060-f1c0-466f-8001-be4a77b82a7d.png)
 
-SCS should launch after a moment and present you with the simulation GUI. If you press the Simulate button  
+SCS2 should launch after a moment and present you with the simulation GUI. If you press the Simulate button  
 ![SCS-SimulateButton](https://user-images.githubusercontent.com/44913703/82707399-9bdd4b80-9c41-11ea-8b85-a7bb1614914c.png), you should see something similar to this:
 
 ![SCS-7DoFArmOne](https://user-images.githubusercontent.com/44913703/82707343-7e0fe680-9c41-11ea-8048-b07ed089cc43.gif)
