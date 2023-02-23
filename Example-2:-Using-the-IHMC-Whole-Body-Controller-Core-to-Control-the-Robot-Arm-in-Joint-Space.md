@@ -38,7 +38,7 @@ Now would be a good time to examine the code to fully understand how the overall
 
 Now let's run the simulation. Launch the `RobotArmTwoSimulation.java` class (Right Click -> Run As -> Java Application)to enter the SCS2 simulation. If you press the Simulate button, you should more or less see the same view as in the previous simulation, but now the arm is much more controlled:
 
-![SCS-7DoFArmTwo](https://user-images.githubusercontent.com/44913703/82707770-54a38a80-9c42-11ea-874a-558bf104ee53.gif)
+![robotArmTwoDoFwithVariables](https://user-images.githubusercontent.com/109972505/220802321-3f7ddaca-e727-4f64-9e0d-2ebc9aa3f2d0.gif)
 
 ## Experiment with the Simulation
 
