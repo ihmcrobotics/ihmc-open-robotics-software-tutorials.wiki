@@ -1,6 +1,6 @@
 ## Introduction
 
-Now that we are familiar with the SCS, we can introduce the IHMC whole-body Controller Core (WBCC), and replicate the same feedback control concepts using the IHMC WBCC. 
+Now that we are familiar with the SCS2, we can introduce the IHMC whole-body Controller Core (WBCC) and replicate the same feedback control concepts using the IHMC WBCC. 
 
 ![SCS-7DoFArmTwo](https://user-images.githubusercontent.com/44913703/82707770-54a38a80-9c42-11ea-874a-558bf104ee53.gif)
 
