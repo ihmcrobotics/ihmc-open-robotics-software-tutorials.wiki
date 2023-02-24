@@ -40,11 +40,11 @@ The class `Robot` implements the `RobotInterface` and represents an actual robot
 
 ### SimplePendulumController.java
 
-Now let's get back to the `SimplePendulumController` components. In the constructor, we instantiate and initialize control variables: proportional gain `ProportionalGain`, derivative gain `DerivativeGain`, and integral gain `IntegralGain`, and set them to 250, 100, and 10 respectively.
+Now let's get back to the `SimplePendulumController` components. In the constructor, we instantiate and initialize control variables: proportional gain `p_gain`, derivative gain `d_gain`, and integral gain `i_gain`, and set them to 250, 100, and 10 respectively.
 
 #### doControl() Method
 
-Let's take a look at the `doControl()` method. This method will be called at every control-tick. The method is using a PID control law to evaluate the torque to apply. `postionError` is computed as the difference between the desired position of the pendulum joint and its current position. `integralError` is computed by summing the `positionError` multiplied by the duration of that error. Since the pendulum is swinging in the y-direction and not rotating around the joint, there should be no angular velocity. Thus, the derivative error is calculated as 0 - current angular velocity. These three components are summed in other to set the torque.
+Let's take a look at the `doControl()` method. This method will be called at every control-tick. The method is using a PID control law to evaluate the torque to apply. `postionError` is computed as the difference between the desired position of the pendulum joint and its current position. `integralError` is computed by summing the `positionError` multiplied by the duration of that error. Since we want to control the pendulum to stay at a certain angle, our desired angular velocity is 0. Thus, the derivative error is calculated as 0 - current angular velocity. These three components are summed in other to set the torque.
 
 ```sh
 // P.I.D control law
