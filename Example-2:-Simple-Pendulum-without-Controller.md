@@ -12,9 +12,9 @@ Now let's browse the `simple-pendulum` project. There are three Java files here:
 
 1. `SimplePendulumSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the model of the simple pendulum defined in `SimplePendulumDefinition` with the `SimplePendulumController` set up for feedback control.
 2. `SimplePendulumDefinition.java` defines the physical model of the simple pendulum.
-3. `SimplePendulumController.java`, which declares the feedback controller for the simple pendulum.
+3. `SimplePendulumController.java` declares the feedback controller for the simple pendulum.
 
-`SimplePendulumSimulation.java` will look similar to `MobileSimulation.java`, so if you would like a deeper understanding of how to simulate a project, I invite  you to check out [Example 1: Mobile Simulation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation). We will be going over `SimplePendulumController.java` in the next example, so let's hop into `SimplePendulumDefinition.java`.
+`SimplePendulumSimulation.java` will look similar to `MobileSimulation.java`, so if you would like a deeper understanding of how to simulate a project, I invite you to check out [Example 1: Mobile Simulation](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Example-1:-The-Mobile-Simulation). We will be going over `SimplePendulumController.java` in the next example, so let's hop into `SimplePendulumDefinition.java`.
 
 #### SimplePendulumDefinition.java
 
