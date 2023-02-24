@@ -4,7 +4,7 @@ Welcome! In this tutorial, we will create a simulation of a simple pendulum.
 
 ![simplePendulum](https://user-images.githubusercontent.com/109972505/220685864-7bd1399e-9bb1-45e6-a5cd-eba6d3c575ed.gif)
 
-If you haven't done so already, visit [Importing Simulation Construction Set Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simulation-Construction-Set-Examples-Project) to set up the project in your development environment.
+If you haven't done so already, visit [Importing Simulation Construction Set (SCS) Project](https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials/wiki/Importing-Simulation-Construction-Set-Examples-Project) to set up the project in your development environment.
 
 ## Understanding the Contents of the Project
 
@@ -33,7 +33,6 @@ As described in [Example 1: Mobile Simulation](https://github.com/ihmcrobotics/i
 Before implementing the controller, let's see what happens when we simulate it. Open `SimplePendulumSimulation.java`. Ensure that the line 
 
 `pendulumRobot.addController(penulumController);` 
-
 is commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_:
 
 ![image](https://user-images.githubusercontent.com/109972505/220689562-4598379b-9a37-498f-a683-582a986048bc.png)
