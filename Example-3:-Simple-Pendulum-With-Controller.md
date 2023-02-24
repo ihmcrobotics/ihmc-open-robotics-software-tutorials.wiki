@@ -65,7 +65,7 @@ pendulumRobot.addController(penulumController);
 
 Open `SimplePendulumSimulation.java`. Ensure that the line 
 
-`pendulumRobot.addController(penulumController);;` 
+`pendulumRobot.addController(penulumController);` 
 
 is no longer commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_. Soon enough, SCS should appear. As before, look for the `q_fulcrumPin` variable in the search tab of the Variable Viewer. Create a new graph and drag the `q_fulcrumPin` into it. Also, look for the `tau_fulcrumPin` variable and add it to a new graph. This latter variable represents the torque calculated by the controller to set the pendulum to its desired horizontal position. Set the `DesiredPosRad` to the desired joint angle in radians.
 
