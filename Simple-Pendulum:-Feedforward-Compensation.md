@@ -2,7 +2,7 @@
 
 In the last example, we proposed a control method with a feedback PID controller that properly stabilized the pendulum at an almost horizontal position. While this feedback controller has a very low amount of steady state error (1 x 10^-6), fast responses haven't been obtained because effective control is achieved by the integral feedback that accompanies a time delay necessary for error accumulation. Notice how when running the simulation with the controller, the pendulum doesn't reach the desired position fully. (Click _Simulate_, then pull the black line back to the start and press _Play_. See how the pendulum moves in real-time).
 
-![pendulumPID](https://user-images.githubusercontent.com/109972505/221238641-c398e192-32b4-4933-a0c6-944d3bb1ddbd.gif)
+![pendulumPIDControlled](https://user-images.githubusercontent.com/109972505/221239472-4d32da8d-0568-4eb4-9ccb-190046f6580b.gif)
 
 To improve this response, we can use a concept called feedforward compensation. 
 
