@@ -72,7 +72,7 @@ Notice that the class `ClutteredGroundDefinition` extends `TerrainObjectDefiniti
 
 #### ClutteredGroundDefinition.java
 
-This class is responsible for defining the terrain. Different objects are added to the terrain. Each object consists of a `GeometryDefinition` (such as a box, a sphere, or the like) and a `VisualDefinition` and a `CollisionShapeDefinition `added to this geometry. The object's pose can be defined by passing a `RigidBodyTransform` to the constructor of the `VisualDefinition`.
+This class is responsible for defining the terrain. Different objects are added to the terrain. Each object consists of a `GeometryDefinition` (such as a box, a sphere, or the like), a `VisualDefinition`, and a `CollisionShapeDefinition `added to this geometry. The object's pose can be defined by passing a `RigidBodyTransform` to the constructor of the `VisualDefinition`.
 
 ```ssh
 RigidBodyTransform boxPose = new RigidBodyTransform();
