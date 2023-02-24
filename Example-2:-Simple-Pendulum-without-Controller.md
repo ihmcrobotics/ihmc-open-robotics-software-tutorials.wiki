@@ -38,7 +38,7 @@ is commented out. In the newly opened Java editor, right click anywhere on the c
 
 ![image](https://user-images.githubusercontent.com/109972505/220689562-4598379b-9a37-498f-a683-582a986048bc.png)
 
-Soon enough, SCS should appear. Extend the variable and registry viewer by clicking on the three black bars on the top left of the window. This will show all ten variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create two new graphs and drag the `q_FulcrumPin` and `time` into them. The `q_FulcrumPin` variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2.
+Soon enough, SCS should appear. Extend the variable and registry viewer by clicking on the three black bars on the top left of the window. This will show all the variables in the SCS system. Look for the `q_FulcrumPin` variable in the search tab of the Variable Viewer, create two new graphs and drag the `q_FulcrumPin` and `time` into them. The `q_FulcrumPin` variable represents the value of the pivot angle in radians and should oscillate between -π/2 and π/2.
 
 ![pendulum](https://user-images.githubusercontent.com/109972505/220691172-89408983-d033-45ab-9710-bf2ea1213a4e.png)
 
