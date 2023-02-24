@@ -90,7 +90,8 @@ Open `FallingBrickSimulation.java`. In the newly opened Java editor, right click
 ## Experiment with the Simulation
 
 #### Change the Velocity and Acceleration of the Brick
-Try experimenting with the variables in SCS. For example, set `q_rootJoint_x` to 0.5 and `q_rootJoint_z` to 1.0 to change the position of the block in the x and z directions. Press enter when done entering each value, and then click the _Simulate_ button to observe the brick jump. Comment out the following line that sets the simulation in real-time: `scs.setRealTimeRateSimulation(true);`
+Try experimenting with the variables in SCS. For example, set `q_rootJoint_x` to 0.5 and `q_rootJoint_z` to 1.0 to change the position of the block in the x and z directions. Click the _Simulate_ button to observe the brick fall again. 
+Comment out the following line that sets the simulation in real-time: `scs.setRealTimeRateSimulation(true);`
 
 #### Change the Stiffness of the Ground
 The properties of all environment surfacse are defined in the ground contact parameters that are passed to the constructor for the `SimulationConstructionSet2` when the simulation is created:
