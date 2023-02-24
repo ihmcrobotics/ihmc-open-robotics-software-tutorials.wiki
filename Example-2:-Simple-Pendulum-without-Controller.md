@@ -33,6 +33,7 @@ As described in [Example 1: Mobile Simulation](https://github.com/ihmcrobotics/i
 Before implementing the controller, let's see what happens when we simulate it. Open `SimplePendulumSimulation.java`. Ensure that the line 
 
 `pendulumRobot.addController(penulumController);` 
+
 is commented out. In the newly opened Java editor, right click anywhere on the code then in the context menu select _Run As_ > _Java Application_:
 
 ![image](https://user-images.githubusercontent.com/109972505/220689562-4598379b-9a37-498f-a683-582a986048bc.png)
