@@ -33,7 +33,7 @@ When a robot is added in the simulation, graphs and buttons appear to set some S
 
 ![snapshot](https://user-images.githubusercontent.com/109972505/220417184-75ed2510-3dc0-4182-a931-21cb6b780d08.png)
 
-We'll go into these a bit more when we need them during simulation. Before adding a robot, there are some basic parameters and settings for SCS that we should get familiar with. **For a more thorough explanation, I invite you to read through the code in the files.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations. 
+We'll go into these a bit more when we need them during simulation. Before adding a robot, there are some basic parameters and settings for SCS that you should get familiar with. For that, I invite you to read through the code in the files. The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the controllers work, it would be good practice to read through the provided class files before or after running the simulations. 
 
 #### MobileRobot.java
 
