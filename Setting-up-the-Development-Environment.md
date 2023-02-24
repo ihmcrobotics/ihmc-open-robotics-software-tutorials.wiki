@@ -65,7 +65,7 @@ In the top right corner, click on the "Open Perspective" button and select Git.
 
 ![image](https://user-images.githubusercontent.com/109972505/219814468-56d35b0f-b355-463d-9b7a-879146632e61.png)
 
-The layout will change to include several new views, one of which is "Git Repositories". We need to clone this repository to access our tutorial materials; get the clone link and copy it: https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials.git In Eclipse, select "Clone a Git repository", a pop-up window should show up with the address to the repo already populated. Note, that you can leave the `Authentication `block blank since the repository is public.
+The layout will change to include several new views, one of which is "Git Repositories". We need to clone a repository to access our tutorial materials; get the clone link and copy it: https://github.com/ihmcrobotics/ihmc-open-robotics-software-tutorials.git In Eclipse, select "Clone a Git repository", a pop-up window should show up with the address to the repo already populated. Note, that you can leave the `Authentication `block blank since the repository is public.
 
 ![image](https://user-images.githubusercontent.com/109972505/219815318-ffd5c25e-115f-4fa7-ac7d-a952997b02d4.png)
 
