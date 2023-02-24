@@ -8,7 +8,7 @@ In the new window, select _existing Gradle Project_:
 
 When prompted for the _Project root directory_ select the Browse option. 
 
-**IMPORTANT**: Select the folder _whole-body-controller-core_ in the _ihmc-open-robotics-software-tutorials_ folder in your eclipse workspace folder:
+**IMPORTANT**: Select the folder _whole-body-controller-core_ inside the _ihmc-open-robotics-software-tutorials_ folder inside your eclipse workspace folder:
 
 ![image](https://user-images.githubusercontent.com/109972505/221024403-d8e009f7-3a35-495a-b141-122d0cb9a509.png)
 
