@@ -37,7 +37,7 @@ We'll go into these a bit more when we need them during simulation. Before addin
 
 #### MobileRobot.java
 
-Let's add a robot definition to the mix. Robot definitions in SCS extend the `us.ihmc.scs2.definition.robot` class and are made up of joints and rigid bodies. The class Robot is included in Simulation Construction Set 2 and has built in graphics, dynamics, etc. Extending the class is an easy way to make a new type of robot. The robot is defined and added to the simulations using:
+Let's add a robot to the mix. We first setup the definition of the robot using the class `RobotDefinition` in SCS, which allows to define robots based on joints and rigid bodies. The class is included in Simulation Construction Set 2 and allows to setup `VisualDefinition`s, define properties such as mass and inertia, define controllers, and more. Extending the class is an easy way to make a new type of robot. The robot is created and added to the simulations using:
 ```
 MobileDefinition mobile = new MobileDefinition();
 scs.addRobot(mobile);
