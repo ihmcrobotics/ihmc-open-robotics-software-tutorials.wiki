@@ -1,6 +1,6 @@
 ## Introduction 
 
-Welcome! In this tutorial, we will create a simple simulation of a simple pendulum. 
+Welcome! In this tutorial, we will create a simulation of a simple pendulum. 
 
 ![simplePendulum](https://user-images.githubusercontent.com/109972505/220685864-7bd1399e-9bb1-45e6-a5cd-eba6d3c575ed.gif)
 
