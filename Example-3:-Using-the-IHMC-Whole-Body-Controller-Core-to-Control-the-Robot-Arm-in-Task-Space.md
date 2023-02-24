@@ -1,6 +1,6 @@
 ## Introduction
 
-The next technique we're going to explore is how to use the Whole-Body Controller Core (WBCC) for task space control of the arm end effector. As in the `robot-arm-one` and `robot-arm-two` examples, this example uses the same 7-DoF robot arm which is controlled using the IHMC WBCC. As with the `robot-arm-two` example, this example highlights the protocol for setting the controller and possibly running it with 3 different modes: inverse dynamics, inverse kinematics, and virtual model control. This time, the end-effector is controlled in taskspace to follow a 3D position and orientation trajectory. 
+The next technique we're going to explore is how to use the Whole-Body Controller Core (WBCC) for task space control of the robot arm's end effector. As in the `robot-arm-one` and `robot-arm-two` examples, this example uses the same 7-DoF robot arm which is controlled using the IHMC WBCC. As with the `robot-arm-two` example, this example highlights the protocol for setting the controller and possibly running it with 3 different modes: inverse dynamics, inverse kinematics, and virtual model control. This time, the end-effector is controlled in taskspace to follow a 3D position and orientation trajectory. 
 
 ![robotArmThreeDoF](https://user-images.githubusercontent.com/109972505/220802989-8cd93443-b085-4d5d-9d51-742f1f75f3ed.gif)
 
