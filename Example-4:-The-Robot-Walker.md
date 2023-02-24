@@ -33,6 +33,6 @@ Now let's run the `RobotWalkerFourSimulation` class to obtain the following simu
 
 ![walker2](https://user-images.githubusercontent.com/109972505/220938934-b28924de-6353-4459-8d2c-c07f280e953e.gif)
 
-To make the robot to start walking, search for the variable `walk` and set it to `true`. To follow the robot as it moves out of frame, use the "A", "D", "W", and "S" keys to move the frame left, move the frame right, zoom in to the frame, and zoom out of the frame respectively. To see the state transitions, look up `stateMachineCurrentState` and drag into a graph. In the of the generated graph, you should see the state of the variable, i.e., the state name. By monitoring the current state, you can see the transitions between states. 
+To make the robot to start walking, search for the variable `walk` and set it to `true`. To follow the robot as it moves out of frame, use the "A", "D", "W", and "S" keys to move the frame left, move the frame right, zoom in to the frame, and zoom out of the frame respectively. To see the state transitions, look up `stateMachineCurrentState` and drag it into a graph. In the bottom of the generated graph, you should see the current value of the variable, i.e., the state name. By monitoring the current state, you can see the transitions between states. 
 
 This walking controller is obviously far from being natural looking, dynamic, or robust, but its implementation is very simple and a great starting point for those interested in creating more complex controllers! 
