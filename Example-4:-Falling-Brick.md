@@ -10,7 +10,7 @@ If you haven't done so already, visit [Importing Simulation Construction Set Exa
 
 Now let's browse the `falling-brick` project. There are three Java files here:
 
-1. `FallingBrickSimulation.java`, which declares the simulation entrypoint. This sets up an SCS instance to simulate the robot defined in the `FallingBrickDefinition.java`.
+1. `FallingBrickSimulation.java`, which declares the simulation entry point. This sets up a Simulation Construction Set (SCS) instance to simulate the robot defined in the `FallingBrickDefinition.java`.
 2. `FallingBrickDefinition.java` defines the model of the falling brick.
 3. `ClutteredGroundDefinition.java`, defines the cluttered ground setup.
 
