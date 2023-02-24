@@ -1,6 +1,6 @@
 ## Introduction
 
-In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait. Start the simulation by running the `RobotWalkerFourSimulation `as Java application.
+In this final example we will be looking at a bipedal robot simulation as it moves through a quasi-static gait. Start the simulation by running the `RobotWalkerFourSimulation` as Java application.
 
 ![walker](https://user-images.githubusercontent.com/109972505/220929072-aebe6de7-9cd3-4de0-8df1-9a6021fd77e2.gif)
 
