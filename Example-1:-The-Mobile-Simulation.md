@@ -37,7 +37,7 @@ We'll go into these a bit more when we need them during simulation. Before addin
 
 #### MobileRobot.java
 
-Let's add a robot to the mix. We first setup the definition of the robot using the class `RobotDefinition` in SCS, which allows to define robots based on joints and rigid bodies. The class is included in Simulation Construction Set 2 and allows to setup `VisualDefinition`s, define properties such as mass and inertia, define controllers, and more. Extending the class is an easy way to make a new type of robot. The robot is created and added to the simulations using:
+Let's add a robot to the mix. We first setup the definition of the robot using the class `RobotDefinition` in SCS, which allows to define robots based on joints and rigid bodies. The class is included in SCS and allows to setup `VisualDefinition`s, define properties such as mass and inertia, define controllers, and more. Extending the class is an easy way to make a new type of robot. The robot is created and added to the simulations using:
 ```
 MobileDefinition mobile = new MobileDefinition();
 scs.addRobot(mobile);
@@ -73,7 +73,7 @@ Here are some SCS tools to experiment with:
 * Press the _Play_ button to playback the simulation in real-time from the current index.
 * To get a closer look at the movement in the graphs, click on the _Zoom in_ button (plus sign).
 ![moiblezoom](https://user-images.githubusercontent.com/109972505/220437329-6480325e-ec4c-4f9c-a8a4-8dffd86cbd47.png)
-* In the variable list, variables can be searched for by name and added to a graph (drag and drop). SCS has a variety of useful features dedicated to efficiently debugging controllers. As part of a user-friendly feedback process, many classes create tons of `YoVariable`s that are available via the Simulation Construction Set GUI. `YoVariable`s act just like regular variables, such as a `double` but is called `YoDouble`. The real difference is that YoVariables can be monitored in SCS, allowing for the tracking of individual objectives and thus ensuring that every stage inside the program is behaving as expected. As an example, try searching for one of the joint positions by typing `q_joint&X` to find all joint positions for X and then drag and drop one of the variables into any one of the graphs. For reference, the notation of variable is as follows: 
+* In the variable list, variables can be searched for by name and added to a graph (drag and drop). SCS has a variety of useful features dedicated to efficiently debugging controllers. As part of a user-friendly feedback process, many classes create tons of `YoVariable`s that are available via the SCS GUI. `YoVariable`s act just like regular variables, such as a `double` but is called `YoDouble`. The real difference is that YoVariables can be monitored in SCS, allowing for the tracking of individual objectives and thus ensuring that every stage inside the program is behaving as expected. As an example, try searching for one of the joint positions by typing `q_joint&X` to find all joint positions for X and then drag and drop one of the variables into any one of the graphs. For reference, the notation of variable is as follows: 
 
 For the joint state: 
 - q: position or angle of a joint
