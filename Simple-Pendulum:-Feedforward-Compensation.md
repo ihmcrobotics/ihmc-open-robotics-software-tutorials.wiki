@@ -35,13 +35,13 @@ For a simple pendulum, the torque from the force of gravity is:
 If we add it to our equation for torque in `doControl()` in `simplePendulumController.java`, we have that 
 
 ```sh
- torque = p_gain.getDoubleValue() * positionError + i_gain.getDoubleValue() * integralError + d_gain.getDoubleValue() * (0 - fulcrumJoint.getQd())
+torque = p_gain.getDoubleValue() * positionError + i_gain.getDoubleValue() * integralError + d_gain.getDoubleValue() * (0 - fulcrumJoint.getQd())
             + fulcrumJoint.getSuccessor().getInertia().getMass() * gravityZ * centerOfMassPosition.norm() * Math.sin(desiredPositionRadians.getDoubleValue());
 
 ```
 To get the `centerOfMassPosition `and `gravityZ `you can use
 ```sh
-  double gravityZ = 9.81;
+double gravityZ = 9.81;
 FramePoint3D centerOfMassPosition = new FramePoint3D();
 fulcrumJoint.getSuccessor().getCenterOfMass(centerOfMassPosition);
 centerOfMassPosition.changeFrame(fulcrumJoint.getFrameAfterJoint());
