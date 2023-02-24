@@ -68,7 +68,7 @@ The environment is set by adding a `TerrainObject` to the simulation
 scs.addTerrainObject(new ClutteredGroundDefinition());
 ```
 
-Notice that `ClutteredGroundDefinition()` is an instance of the class `ClutteredGroundDefinition`, which extends `TerrainObjectDefinition`.
+Notice that the class `ClutteredGroundDefinition` extends `TerrainObjectDefinition`.
 
 #### ClutteredGroundDefinition.java
 
