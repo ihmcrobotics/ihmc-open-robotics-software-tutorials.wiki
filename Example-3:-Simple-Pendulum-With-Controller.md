@@ -46,6 +46,11 @@ Now let's get back to the `SimplePendulumController` components. In the construc
 
 Let's take a look at the `doControl()` method. This method will be called at every control-tick. The method is using a PID control law to evaluate the torque to apply. `postionError` is computed as the difference between the desired position of the pendulum joint and its current position. `integralError` is computed by summing the `positionError` multiplied by the duration of that error. Since the pendulum is swinging in the y-direction and not rotating around the joint, there should be no angular velocity. Thus, the derivative error is calculated as 0 - current angular velocity. These three components are summed in other to set the torque.
 
+```sh
+// P.I.D control law
+torque = p_gain.getDoubleValue() * positionError + i_gain.getDoubleValue() * integralError + d_gain.getDoubleValue() * (0 - fulcrumJoint.getQd());
+```
+
 **For a more thorough explanation, I invite you to read through the code in the file.** The code in each project of this tutorial has been notated heavily for user clarification, and to fully understand how the robot is built (both in the simulation and on the controller side), it would be good practice to read through the provided class files before or after running the simulations.
 
 ### SimplePendulumSimulation.java
