@@ -20,7 +20,7 @@ Let's take a deeper look at the contents of each file, starting with `FallingBri
 
 This class has a few new SCS tools implemented that we didn't see in `simple-pendulum`:
 
-* `sim.setupEntryBox(String varname)`: This method adds an entry box for the specified variable `varname`.  Entry boxes appear at the bottom of the variable and registry section of the GUI.
+* `scs.addYoEntry(String varname)`: This method adds an entry box for the specified variable `varname`.  Entry boxes appear at the bottom of the variable and registry section of the GUI.
 * `requestCameraRigidBodyTracking(String robotName, String rigidBodyName)`: The camera will move to keep the selected rigid body of the selected robot in focus.
 
 ![fallingBrickVisuals](https://user-images.githubusercontent.com/109972505/221027817-e6a0bfd4-d4eb-45cd-aac8-fb93a8f0323d.gif)
