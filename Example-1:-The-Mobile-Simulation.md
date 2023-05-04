@@ -10,7 +10,7 @@ Going through this tutorial will help familiarize yourself with the structure of
 
 Before we hop into the simulation, let's try to understand the code a bit better. 
 
-1. `MobileDefinition.java`(mobilerobot?) defines the child's mobile toy using a tree structure of 21 gimbal joints (63 degrees of freedom total). The class creates a top (fixed) link that serves as the base of the mobile, and then creates a gimbal joint at the top of the mobile, attaches a crossbar to the top gimbal joint, and proceeds to attach a new gimbal joint on each point of the cross bar. On each point of the smaller crossbar, another gimbal joint is added with a toy link attached. 
+1. `MobileDefinition.java` defines the child's mobile toy using a tree structure of 21 gimbal joints (63 degrees of freedom total). The class creates a top (fixed) link that serves as the base of the mobile, and then creates a gimbal joint at the top of the mobile, attaches a crossbar to the top gimbal joint, and proceeds to attach a new gimbal joint on each point of the cross bar. On each point of the smaller crossbar, another gimbal joint is added with a toy link attached. 
 
 2. `MobileSimulation.java` sets up and starts (launches SCS) the simulation environment where we can add the mobile toy defined in `MobileDefinition.java`.
 
